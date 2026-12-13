@@ -16,7 +16,7 @@ TEMPLATE.innerHTML = `
       align-items: center;
       justify-content: center;
       gap: var(--misty-space-2);
-      border-radius: var(--misty-radius-sm);
+      border-radius: var(--misty-radius-lg);
       font-family: inherit;
       font-weight: var(--misty-font-weight-medium);
       letter-spacing: 0.01em;
@@ -51,59 +51,44 @@ TEMPLATE.innerHTML = `
       font-size: var(--misty-font-size-lg);
     }
 
-    /* Variant: Primary (Aero tinted luminous glass + Material elevation) */
+    /* Variant: Primary (weightless flat frosted-tinted pill harmonized with badge + ghost:hover) */
     :host(:not([variant])) button,
     :host([variant="primary"]) button {
-      color: var(--misty-text-on-accent);
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 52%, rgba(0, 0, 0, 0.06) 100%),
-        rgba(var(--misty-accent-rgb), 0.90);
+      color: color-mix(in srgb, var(--misty-accent-base) 78%, #0F172A);
+      background: rgba(var(--misty-accent-rgb), 0.16);
       -webkit-backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
       backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(var(--misty-accent-rgb), 0.30);
       box-shadow:
-        0 4px 12px rgba(var(--misty-accent-rgb), calc(0.28 * var(--misty-glass-shadow-strength))),
-        0 1px 3px rgba(15, 23, 42, calc(0.16 * var(--misty-glass-shadow-strength))),
-        inset 0 1px 0 rgba(255, 255, 255, calc(var(--misty-glass-specular-opacity) * 0.72));
+        inset 0 1px 0 rgba(255, 255, 255, calc(var(--misty-glass-specular-opacity) * 0.6)),
+        0 0 0 1px rgba(var(--misty-accent-rgb), 0.06);
     }
 
     :host(:not([variant])) button:hover:not(:disabled),
     :host([variant="primary"]) button:hover:not(:disabled) {
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.06) 52%, rgba(0, 0, 0, 0.04) 100%),
-        rgba(var(--misty-accent-rgb), 0.98);
-      transform: translateY(-1px);
+      background: rgba(var(--misty-accent-rgb), 0.24);
+      border-color: rgba(var(--misty-accent-rgb), 0.42);
       box-shadow:
-        0 6px 16px rgba(var(--misty-accent-rgb), calc(0.36 * var(--misty-glass-shadow-strength))),
-        0 2px 4px rgba(15, 23, 42, calc(0.18 * var(--misty-glass-shadow-strength))),
-        inset 0 1px 0 rgba(255, 255, 255, calc(var(--misty-glass-specular-opacity) * 0.85));
+        inset 0 1px 0 rgba(255, 255, 255, calc(var(--misty-glass-specular-opacity) * 0.6)),
+        0 0 0 1px rgba(var(--misty-accent-rgb), 0.10);
     }
 
-    /* Variant: Glass (dense frosted white glass) */
+    /* Variant: Glass (airy shadowless frosted glass adopting ghost:hover recipe) */
     :host([variant="glass"]) button {
       color: var(--misty-text-primary);
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 60%),
-        rgba(var(--misty-glass-rgb), var(--misty-glass-opacity-base));
+      background: rgba(var(--misty-glass-rgb), max(0.35, calc(var(--misty-glass-opacity-base) - 0.15)));
       -webkit-backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
       backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-      border: 1px solid rgba(255, 255, 255, var(--misty-glass-border-opacity));
+      border: 1px solid rgba(255, 255, 255, calc(var(--misty-glass-border-opacity) * 0.7));
       box-shadow:
-        0 var(--misty-elevation-1-ambient-y) var(--misty-elevation-1-ambient-blur) rgba(15, 23, 42, calc(var(--misty-elevation-1-ambient-alpha) * var(--misty-glass-shadow-strength))),
-        0 var(--misty-elevation-1-contact-y) var(--misty-elevation-1-contact-blur) rgba(15, 23, 42, calc(var(--misty-elevation-1-contact-alpha) * var(--misty-glass-shadow-strength))),
-        inset 0 1px 0 rgba(255, 255, 255, var(--misty-glass-specular-opacity)),
-        0 0 0 1px rgba(15, 23, 42, 0.08);
+        inset 0 1px 0 rgba(255, 255, 255, calc(var(--misty-glass-specular-opacity) * 0.6)),
+        0 0 0 1px rgba(15, 23, 42, 0.06);
     }
 
     :host([variant="glass"]) button:hover:not(:disabled) {
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.05) 60%),
-        rgba(var(--misty-glass-rgb), min(0.95, calc(var(--misty-glass-opacity-base) + 0.10)));
-      transform: translateY(-1px);
+      background: rgba(var(--misty-glass-rgb), min(0.75, calc(var(--misty-glass-opacity-base) + 0.08)));
       box-shadow:
-        0 var(--misty-elevation-2-ambient-y) var(--misty-elevation-2-ambient-blur) rgba(15, 23, 42, calc(var(--misty-elevation-2-ambient-alpha) * var(--misty-glass-shadow-strength))),
-        0 var(--misty-elevation-2-contact-y) var(--misty-elevation-2-contact-blur) rgba(15, 23, 42, calc(var(--misty-elevation-2-contact-alpha) * var(--misty-glass-shadow-strength))),
-        inset 0 1px 0 rgba(255, 255, 255, min(1, calc(var(--misty-glass-specular-opacity) * 1.1))),
+        inset 0 1px 0 rgba(255, 255, 255, calc(var(--misty-glass-specular-opacity) * 0.6)),
         0 0 0 1px rgba(15, 23, 42, 0.10);
     }
 
@@ -124,15 +109,19 @@ TEMPLATE.innerHTML = `
         0 0 0 1px rgba(15, 23, 42, 0.05);
     }
 
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
     button:active:not(:disabled) {
-      transform: translateY(0px) scale(0.985);
+      transform: translateY(0px);
     }
 
     button:focus-visible {
       outline: none;
       box-shadow:
-        0 0 0 3px rgba(var(--misty-accent-rgb), 0.35),
-        0 2px 6px rgba(15, 23, 42, 0.14);
+        0 0 0 3px rgba(var(--misty-accent-rgb), 0.30),
+        0 1px 3px rgba(15, 23, 42, 0.10);
     }
 
     button:disabled {
@@ -142,24 +131,24 @@ TEMPLATE.innerHTML = `
       transform: none;
     }
 
-    /* Material tactile ripple */
+    /* Gentle tactile ripple */
     .ripple {
       position: absolute;
       border-radius: 50%;
       transform: scale(0);
       pointer-events: none;
-      background: rgba(255, 255, 255, 0.45);
-      animation: misty-ripple 520ms cubic-bezier(0.2, 0, 0, 1) forwards;
+      background: rgba(var(--misty-accent-rgb), 0.16);
+      animation: misty-ripple 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     :host([variant="glass"]) .ripple,
     :host([variant="ghost"]) .ripple {
-      background: rgba(var(--misty-accent-rgb), 0.22);
+      background: rgba(var(--misty-accent-rgb), 0.12);
     }
 
     @keyframes misty-ripple {
       to {
-        transform: scale(2.8);
+        transform: scale(2.2);
         opacity: 0;
       }
     }
