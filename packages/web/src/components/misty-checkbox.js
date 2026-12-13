@@ -27,27 +27,34 @@ TEMPLATE.innerHTML = `
     .box {
       width: 20px;
       height: 20px;
-      border-radius: var(--misty-radius-sm);
+      border-radius: 5px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(var(--misty-glass-rgb), max(0.55, calc(var(--misty-glass-opacity-base) - 0.05)));
+      background: rgba(var(--misty-glass-rgb), max(0.35, calc(var(--misty-glass-opacity-base) - 0.15)));
       -webkit-backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
       backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-      border: 1px solid rgba(15, 23, 42, 0.18);
-      box-shadow:
-        inset 0 1px 2px rgba(15, 23, 42, 0.08),
-        0 1px 0 rgba(255, 255, 255, var(--misty-glass-specular-opacity));
+      border: 1px solid rgba(255, 255, 255, calc(var(--misty-glass-border-opacity) * 0.7));
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.10);
       transition:
+        transform var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
         background var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
         border-color var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
         box-shadow var(--misty-motion-duration-fast) var(--misty-motion-easing-standard);
     }
 
+    .control:hover:not([aria-disabled="true"]) .box {
+      transform: translateY(-1px);
+    }
+
+    .control:active:not([aria-disabled="true"]) .box {
+      transform: translateY(0px);
+    }
+
     svg {
       width: 13px;
       height: 13px;
-      stroke: var(--misty-text-on-accent);
+      stroke: color-mix(in srgb, var(--misty-accent-base) 78%, #0F172A);
       stroke-width: 2.5;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -58,13 +65,9 @@ TEMPLATE.innerHTML = `
     }
 
     :host([checked]) .box {
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 60%),
-        rgba(var(--misty-accent-rgb), 0.92);
-      border-color: rgba(255, 255, 255, 0.35);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, calc(var(--misty-glass-specular-opacity) * 0.65)),
-        0 2px 6px rgba(var(--misty-accent-rgb), 0.28);
+      background: rgba(var(--misty-accent-rgb), 0.18);
+      border-color: rgba(var(--misty-accent-rgb), 0.38);
+      box-shadow: 0 0 0 1px rgba(var(--misty-accent-rgb), 0.08);
     }
 
     :host([checked]) svg {

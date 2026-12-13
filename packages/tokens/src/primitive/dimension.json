@@ -9,9 +9,9 @@
     "8": { "$value": "32px", "$type": "dimension" }
   },
   "radius": {
-    "sm": { "$value": "6px", "$type": "dimension" },
-    "md": { "$value": "12px", "$type": "dimension" },
-    "lg": { "$value": "18px", "$type": "dimension" },
+    "sm": { "$value": "3px", "$type": "dimension" },
+    "md": { "$value": "4px", "$type": "dimension" },
+    "lg": { "$value": "8px", "$type": "dimension" },
     "pill": { "$value": "9999px", "$type": "dimension" }
   }
 }

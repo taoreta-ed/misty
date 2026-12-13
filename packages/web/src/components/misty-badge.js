@@ -29,7 +29,7 @@ TEMPLATE.innerHTML = `
     }
 
     :host([variant="accent"]) {
-      color: var(--misty-accent-active);
+      color: color-mix(in srgb, var(--misty-accent-base) 78%, #0F172A);
       background: rgba(var(--misty-accent-rgb), 0.16);
       border: 1px solid rgba(var(--misty-accent-rgb), 0.30);
     }

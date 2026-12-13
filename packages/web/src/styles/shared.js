@@ -22,11 +22,9 @@ export const BASE_RESET = `
  */
 export function glassSurfaceRules(level = 2) {
   const opacityExpr =
-    level === 1
-      ? 'max(0.40, calc(var(--misty-glass-opacity-base) - 0.10))'
-      : level === 3
-        ? 'min(0.95, calc(var(--misty-glass-opacity-base) + 0.12))'
-        : 'var(--misty-glass-opacity-base)';
+    level === 3
+      ? 'var(--misty-glass-opacity-base)'
+      : 'max(0.30, calc(var(--misty-glass-opacity-base) - 0.10))';
 
   const ambientY = `var(--misty-elevation-${level}-ambient-y)`;
   const ambientBlur = `var(--misty-elevation-${level}-ambient-blur)`;

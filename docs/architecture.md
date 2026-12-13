@@ -1,0 +1,37 @@
+# Arquitectura Agnóstica a la Tecnología
+
+En la industria, un sistema de diseño independiente del framework o lenguaje se estructura como **documentación y tokens como código (*docs-as-code*)** en **3 capas**:
+
+```mermaid
+flowchart LR
+    T["1. Design Tokens\npackages/tokens/src/*.json\n(Estándar W3C DTCG)"]
+    C["2. Compilador\nStyle Dictionary v4"]
+    CSS["Web / Tauri / Electron\ndist/css/tokens.css\n(--misty-*)"]
+    RS["(Fase 4) Rust Nativo\ndist/rust/tokens.rs\n(iced / GPUI / Slint)"]
+    WC["3. Adaptador Web\npackages/web\n(Web Components estándar)"]
+    LAB["Laboratorio Visual\napps/lab (Vite)"]
+
+    T --> C
+    C --> CSS
+    C -.-> RS
+    CSS --> WC
+    CSS --> LAB
+    WC --> LAB
+```
+
+---
+
+## Las 3 Capas
+
+### 1. Fuente de Verdad en Tokens (`packages/tokens`)
+Todos los valores visuales (colores, opacidades, blur, radios, sombras, espaciados y tipografía) viven en archivos JSON siguiendo el formato **W3C Design Tokens Community Group (DTCG)**. No contienen lógica de CSS ni de ningún lenguaje concreto.
+
+### 2. Compilador Multi-plataforma (`Style Dictionary v4`)
+Traduce los JSON a artefactos consumibles por cada plataforma:
+- **Hoy:** `dist/css/tokens.css` (variables CSS `--misty-*`) y `dist/json/tokens.json` (mapa plano).
+- **Futuro (Rust):** Al registrar un `format` personalizado en [style-dictionary.config.mjs](file:///Users/admin/dev/misty/packages/tokens/style-dictionary.config.mjs), el mismo árbol de tokens generará `dist/rust/tokens.rs` con constantes tipadas (`pub const GLASS_OPACITY_BASE: f32 = 0.5;`, colores RGBA, radios y elevaciones) listas para frameworks como `iced`, `GPUI` o `Slint`.
+
+### 3. Especificación + Adaptadores por Plataforma
+- **Especificación agnóstica** ([components.md](components.md)): define anatomía, variantes, estados y accesibilidad sin amarrarse a un framework.
+- **Adaptador Web (`@misty/web`)**: implementado con **Web Components nativos** (`HTMLElement` + Shadow DOM) sin dependencias externas, utilizable en HTML plano, React, Vue, Svelte o Tauri.
+- **Laboratorio Visual (`apps/lab`)**: entorno interactivo para calibrar materiales en vivo antes de congelar valores en los tokens.

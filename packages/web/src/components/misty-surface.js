@@ -38,12 +38,12 @@ TEMPLATE.innerHTML = `
     }
 
     :host([interactive]:hover) {
-      transform: translateY(-2px);
-      background: rgba(var(--misty-glass-rgb), min(0.95, calc(var(--misty-glass-opacity-base) + 0.08)));
+      transform: translateY(-1px);
+      background: rgba(var(--misty-glass-rgb), min(0.70, var(--misty-glass-opacity-base)));
       box-shadow:
-        0 var(--misty-elevation-3-ambient-y) var(--misty-elevation-3-ambient-blur) rgba(15, 23, 42, calc(var(--misty-elevation-3-ambient-alpha) * var(--misty-glass-shadow-strength))),
-        0 var(--misty-elevation-3-contact-y) var(--misty-elevation-3-contact-blur) rgba(15, 23, 42, calc(var(--misty-elevation-3-contact-alpha) * var(--misty-glass-shadow-strength))),
-        inset 0 1px 0 rgba(255, 255, 255, min(1, calc(var(--misty-glass-specular-opacity) * 1.1))),
+        0 var(--misty-elevation-2-ambient-y) var(--misty-elevation-2-ambient-blur) rgba(15, 23, 42, calc(var(--misty-elevation-2-ambient-alpha) * var(--misty-glass-shadow-strength))),
+        0 var(--misty-elevation-2-contact-y) var(--misty-elevation-2-contact-blur) rgba(15, 23, 42, calc(var(--misty-elevation-2-contact-alpha) * var(--misty-glass-shadow-strength))),
+        inset 0 1px 0 rgba(255, 255, 255, min(1, calc(var(--misty-glass-specular-opacity) * 1.05))),
         0 0 0 1px rgba(15, 23, 42, 0.08);
     }
 

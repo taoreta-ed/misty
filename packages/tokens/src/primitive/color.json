@@ -16,6 +16,12 @@
       "blue-700": { "$value": "#09559B", "$type": "color" },
       "blue-rgb": { "$value": "14, 120, 213", "$type": "string" }
     },
+    "iris": {
+      "iris-500": { "$value": "#5B5CE6", "$type": "color" },
+      "iris-600": { "$value": "#4A4BD4", "$type": "color" },
+      "iris-700": { "$value": "#3D3EC0", "$type": "color" },
+      "iris-rgb": { "$value": "91, 92, 230", "$type": "string" }
+    },
     "status": {
       "success": { "$value": "#0F9D58", "$type": "color" },
       "success-rgb": { "$value": "15, 157, 88", "$type": "string" },
