@@ -1,0 +1,34 @@
+import { MistySurface } from './components/misty-surface.js';
+import { MistyButton } from './components/misty-button.js';
+import { MistyInput } from './components/misty-input.js';
+import { MistyToggle } from './components/misty-toggle.js';
+import { MistyCheckbox } from './components/misty-checkbox.js';
+import { MistyBadge } from './components/misty-badge.js';
+
+const COMPONENTS = {
+  'misty-surface': MistySurface,
+  'misty-button': MistyButton,
+  'misty-input': MistyInput,
+  'misty-toggle': MistyToggle,
+  'misty-checkbox': MistyCheckbox,
+  'misty-badge': MistyBadge,
+};
+
+export function registerMistyComponents() {
+  for (const [tag, ctor] of Object.entries(COMPONENTS)) {
+    if (!customElements.get(tag)) {
+      customElements.define(tag, ctor);
+    }
+  }
+}
+
+registerMistyComponents();
+
+export {
+  MistySurface,
+  MistyButton,
+  MistyInput,
+  MistyToggle,
+  MistyCheckbox,
+  MistyBadge,
+};

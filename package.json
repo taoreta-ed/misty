@@ -1,0 +1,11 @@
+{
+  "name": "misty-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Misty — Technology-agnostic design system blending Aero frosted opaque glass with Material Design elevation.",
+  "scripts": {
+    "tokens:build": "pnpm --filter @misty/tokens build",
+    "dev": "pnpm tokens:build && pnpm --filter @misty/lab dev",
+    "build": "pnpm tokens:build && pnpm --filter @misty/lab build"
+  }
+}

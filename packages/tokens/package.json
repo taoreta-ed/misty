@@ -1,0 +1,15 @@
+{
+  "name": "@misty/tokens",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./css": "./dist/css/tokens.css",
+    "./json": "./dist/json/tokens.json"
+  },
+  "scripts": {
+    "build": "node style-dictionary.config.mjs"
+  },
+  "devDependencies": {
+    "style-dictionary": "^4.3.0"
+  }
+}

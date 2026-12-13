@@ -1,0 +1,20 @@
+{
+  "text": {
+    "primary": { "$value": "{color.neutral.mist-900}", "$type": "color" },
+    "secondary": { "$value": "{color.neutral.mist-700}", "$type": "color" },
+    "muted": { "$value": "{color.neutral.mist-500}", "$type": "color" },
+    "on-accent": { "$value": "{color.neutral.snow}", "$type": "color" }
+  },
+  "accent": {
+    "base": { "$value": "{color.aero.blue-500}", "$type": "color" },
+    "rgb": { "$value": "{color.aero.blue-rgb}", "$type": "string" },
+    "hover": { "$value": "{color.aero.blue-600}", "$type": "color" },
+    "active": { "$value": "{color.aero.blue-700}", "$type": "color" }
+  },
+  "focus": {
+    "ring": { "$value": "rgba(14, 120, 213, 0.35)", "$type": "string" }
+  },
+  "border": {
+    "outer": { "$value": "rgba(15, 23, 42, 0.12)", "$type": "string" }
+  }
+}
