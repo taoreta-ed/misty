@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Misty — Laboratorio Visual (Fase 1)</title>
+  </head>
+  <body data-scene="sky">
+    <div class="lab-backdrop" aria-hidden="true"></div>
+
+    <div class="lab-shell">
+      <header class="lab-header">
+        <misty-surface elevation="2" padding="sm">
+          <div class="header-bar">
+            <div class="brand">
+              <span class="brand-orb" aria-hidden="true"></span>
+              <div>
+                <h1>Misty Design System</h1>
+                <p>Fase 1 · Calibración de cristal opaco (Aero + Material)</p>
+              </div>
+              <misty-badge variant="accent">v0.1 Light</misty-badge>
+            </div>
+
+            <div class="scene-switcher" role="group" aria-label="Fondos de prueba">
+              <span class="scene-label">Fondo:</span>
+              <misty-button size="sm" variant="primary" data-scene-btn="sky">Misty Sky</misty-button>
+              <misty-button size="sm" variant="glass" data-scene-btn="meadow">Frosted Meadow</misty-button>
+              <misty-button size="sm" variant="glass" data-scene-btn="grid">Geometric Grid</misty-button>
+              <misty-button size="sm" variant="glass" data-scene-btn="neutral">Clean Neutral</misty-button>
+            </div>
+          </div>
+        </misty-surface>
+      </header>
+
+      <div class="lab-layout">
+        <main class="lab-showcase">
+          <!-- 1. Superficies y Elevación -->
+          <section class="showcase-section">
+            <div class="section-head">
+              <h2>1. Superficies y Elevación</h2>
+              <p>Cristal esmerilado denso con bisel especular Aero + sombras físicas en capas Material.</p>
+            </div>
+
+            <div class="grid-3">
+              <misty-surface elevation="1">
+                <div class="card-stack">
+                  <misty-badge variant="neutral">Elevation 1</misty-badge>
+                  <h3>Base / Contenedor</h3>
+                  <p class="muted">Opacidad sutil y sombra ambiental suave para agrupar secciones.</p>
+                </div>
+              </misty-surface>
+
+              <misty-surface elevation="2" interactive>
+                <div class="card-stack">
+                  <misty-badge variant="accent">Elevation 2 · Interactive</misty-badge>
+                  <h3>Tarjeta Estándar</h3>
+                  <p class="muted">Pasa el cursor encima para probar la respuesta física al elevarse.</p>
+                </div>
+              </misty-surface>
+
+              <misty-surface elevation="3">
+                <div class="card-stack">
+                  <misty-badge variant="success">Elevation 3</misty-badge>
+                  <h3>Panel Flotante</h3>
+                  <p class="muted">Mayor densidad opaca, borde especular brillante y sombra profunda.</p>
+                </div>
+              </misty-surface>
+            </div>
+
+            <misty-surface elevation="1" class="nested-demo">
+              <div class="nested-row">
+                <div>
+                  <h3>Prueba Cristal sobre Cristal</h3>
+                  <p class="muted">Un contenedor Elevation 2 anidado dentro de Elevation 1 debe distinguirse claramente sin perder contraste.</p>
+                </div>
+                <misty-surface elevation="2" padding="sm" class="nested-inner">
+                  <div class="card-stack-tight">
+                    <strong>Capa anidada (Level 2)</strong>
+                    <span class="muted">Borde especular + sombra de contacto</span>
+                  </div>
+                </misty-surface>
+              </div>
+            </misty-surface>
+          </section>
+
+          <!-- 2. Botones -->
+          <section class="showcase-section">
+            <div class="section-head">
+              <h2>2. Botones y Respuesta Táctil</h2>
+              <p>Haz clic para probar el efecto ripple de Material combinado con el reflejo superior Aero.</p>
+            </div>
+
+            <misty-surface elevation="2">
+              <div class="button-matrix">
+                <div class="button-row">
+                  <span class="row-label">Primary</span>
+                  <misty-button variant="primary" size="sm">Pequeño</misty-button>
+                  <misty-button variant="primary" size="md">Acción Principal</misty-button>
+                  <misty-button variant="primary" size="lg">Grande</misty-button>
+                  <misty-button variant="primary" disabled>Deshabilitado</misty-button>
+                </div>
+
+                <div class="button-row">
+                  <span class="row-label">Glass</span>
+                  <misty-button variant="glass" size="sm">Pequeño</misty-button>
+                  <misty-button variant="glass" size="md">Cristal Opaco</misty-button>
+                  <misty-button variant="glass" size="lg">Grande</misty-button>
+                  <misty-button variant="glass" disabled>Deshabilitado</misty-button>
+                </div>
+
+                <div class="button-row">
+                  <span class="row-label">Ghost</span>
+                  <misty-button variant="ghost" size="sm">Pequeño</misty-button>
+                  <misty-button variant="ghost" size="md">Secundario</misty-button>
+                  <misty-button variant="ghost" size="lg">Grande</misty-button>
+                  <misty-button variant="ghost" disabled>Deshabilitado</misty-button>
+                </div>
+              </div>
+            </misty-surface>
+          </section>
+
+          <!-- 3. Controles de Entrada -->
+          <section class="showcase-section">
+            <div class="section-head">
+              <h2>3. Controles de Entrada</h2>
+              <p>Campos rehundidos en cristal esmerilado y controles con estados accesibles por teclado.</p>
+            </div>
+
+            <div class="grid-2">
+              <misty-surface elevation="2">
+                <div class="card-stack">
+                  <misty-input
+                    label="Nombre del proyecto"
+                    placeholder="ej. Misty Desktop Shell"
+                    helper="Al hacer foco el cristal aumenta su opacidad para facilitar la lectura."
+                  ></misty-input>
+
+                  <misty-input
+                    label="Token de acceso"
+                    value="invalid-token-99"
+                    error="Formato de token inválido."
+                  ></misty-input>
+
+                  <misty-input
+                    label="Campo deshabilitado"
+                    value="Solo lectura"
+                    disabled
+                  ></misty-input>
+                </div>
+              </misty-surface>
+
+              <misty-surface elevation="2">
+                <div class="card-stack">
+                  <h3>Toggles y Checkboxes</h3>
+                  <div class="controls-list">
+                    <misty-toggle checked label="Efecto de cristal esmerilado activo"></misty-toggle>
+                    <misty-toggle label="Animaciones reducidas"></misty-toggle>
+                    <misty-toggle disabled label="Opción bloqueada"></misty-toggle>
+                  </div>
+                  <hr class="divider" />
+                  <div class="controls-list">
+                    <misty-checkbox checked label="Incluir sombras multicapa Material"></misty-checkbox>
+                    <misty-checkbox label="Exportar variables CSS"></misty-checkbox>
+                    <misty-checkbox disabled label="Sincronizar con Rust (Fase futura)"></misty-checkbox>
+                  </div>
+                </div>
+              </misty-surface>
+            </div>
+          </section>
+
+          <!-- 4. Badges y Widget Compuesto -->
+          <section class="showcase-section">
+            <div class="section-head">
+              <h2>4. Badges y Vista Compuesta</h2>
+              <p>Todos los elementos conviviendo en un mini-panel de configuración realista.</p>
+            </div>
+
+            <div class="grid-2">
+              <misty-surface elevation="2">
+                <div class="card-stack">
+                  <h3>Variantes de Badge</h3>
+                  <div class="badge-row">
+                    <misty-badge variant="neutral">Neutral</misty-badge>
+                    <misty-badge variant="accent">Aero Accent</misty-badge>
+                    <misty-badge variant="success">Listo</misty-badge>
+                    <misty-badge variant="warning">Calibrando</misty-badge>
+                    <misty-badge variant="danger">Error</misty-badge>
+                  </div>
+                </div>
+              </misty-surface>
+
+              <misty-surface elevation="3">
+                <div class="card-stack">
+                  <div class="widget-head">
+                    <div>
+                      <h3>Preferencias de Ventana</h3>
+                      <p class="muted">Vista previa compuesta</p>
+                    </div>
+                    <misty-badge variant="accent">En vivo</misty-badge>
+                  </div>
+                  <misty-input label="Título de la barra" value="Misty Workspace"></misty-input>
+                  <misty-toggle checked label="Translucidez adaptativa"></misty-toggle>
+                  <div class="widget-actions">
+                    <misty-button variant="ghost" size="sm">Cancelar</misty-button>
+                    <misty-button variant="primary" size="sm">Aplicar cambios</misty-button>
+                  </div>
+                </div>
+              </misty-surface>
+            </div>
+          </section>
+        </main>
+
+        <!-- Panel de Calibración Flotante -->
+        <aside class="lab-calibrator">
+          <misty-surface elevation="3" class="calibrator-card">
+            <div class="calibrator-head">
+              <h2>Calibrador</h2>
+              <misty-badge variant="neutral">En vivo</misty-badge>
+            </div>
+            <p class="muted calibrator-desc">
+              Ajusta la densidad del cristal y la elevación física hasta encontrar el punto exacto.
+            </p>
+
+            <div class="slider-group" id="calibrator-sliders"></div>
+
+            <div class="accent-group">
+              <div class="slider-header">
+                <span>Color de acento</span>
+                <code id="accent-hex">#0E78D5</code>
+              </div>
+              <div class="accent-swatches">
+                <button class="swatch" type="button" data-accent="#0E78D5" style="background:#0E78D5" title="Aero Blue"></button>
+                <button class="swatch" type="button" data-accent="#0D9488" style="background:#0D9488" title="Teal Mist"></button>
+                <button class="swatch" type="button" data-accent="#5B5CE6" style="background:#5B5CE6" title="Iris"></button>
+                <button class="swatch" type="button" data-accent="#334155" style="background:#334155" title="Slate"></button>
+                <input type="color" id="accent-picker" value="#0E78D5" aria-label="Color de acento personalizado" />
+              </div>
+            </div>
+
+            <div class="calibrator-actions">
+              <misty-button variant="glass" size="sm" id="btn-reset">Resetear</misty-button>
+              <misty-button variant="primary" size="sm" id="btn-copy">Copiar tokens</misty-button>
+            </div>
+            <div class="copy-status" id="copy-status" aria-live="polite"></div>
+          </misty-surface>
+        </aside>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

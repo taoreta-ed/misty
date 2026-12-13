@@ -1,0 +1,28 @@
+{
+  "elevation": {
+    "1": {
+      "ambient-y": { "$value": "2px", "$type": "dimension" },
+      "ambient-blur": { "$value": "8px", "$type": "dimension" },
+      "ambient-alpha": { "$value": 0.08, "$type": "number" },
+      "contact-y": { "$value": "1px", "$type": "dimension" },
+      "contact-blur": { "$value": "2px", "$type": "dimension" },
+      "contact-alpha": { "$value": 0.06, "$type": "number" }
+    },
+    "2": {
+      "ambient-y": { "$value": "8px", "$type": "dimension" },
+      "ambient-blur": { "$value": "24px", "$type": "dimension" },
+      "ambient-alpha": { "$value": 0.12, "$type": "number" },
+      "contact-y": { "$value": "2px", "$type": "dimension" },
+      "contact-blur": { "$value": "6px", "$type": "dimension" },
+      "contact-alpha": { "$value": 0.08, "$type": "number" }
+    },
+    "3": {
+      "ambient-y": { "$value": "18px", "$type": "dimension" },
+      "ambient-blur": { "$value": "42px", "$type": "dimension" },
+      "ambient-alpha": { "$value": 0.16, "$type": "number" },
+      "contact-y": { "$value": "4px", "$type": "dimension" },
+      "contact-blur": { "$value": "10px", "$type": "dimension" },
+      "contact-alpha": { "$value": 0.1, "$type": "number" }
+    }
+  }
+}

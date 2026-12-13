@@ -1,0 +1,47 @@
+{
+  "glass": {
+    "rgb": {
+      "$value": "255, 255, 255",
+      "$type": "string",
+      "$description": "Base RGB triplet for milky frosted glass in light mode"
+    },
+    "opacity": {
+      "base": {
+        "$value": 0.74,
+        "$type": "number",
+        "$description": "Base opaque-frosted glass alpha (level 2); level 1 & 3 derive via calc()"
+      }
+    },
+    "blur": {
+      "$value": "18px",
+      "$type": "dimension",
+      "$description": "Backdrop blur radius"
+    },
+    "saturate": {
+      "$value": "145%",
+      "$type": "string",
+      "$description": "Backdrop saturation boost for Aero-like color richness behind frost"
+    },
+    "specular": {
+      "opacity": {
+        "$value": 0.85,
+        "$type": "number",
+        "$description": "Top 1px inner specular highlight opacity"
+      }
+    },
+    "border": {
+      "opacity": {
+        "$value": 0.55,
+        "$type": "number",
+        "$description": "Crisp 1px glass edge highlight opacity"
+      }
+    },
+    "shadow": {
+      "strength": {
+        "$value": 1,
+        "$type": "number",
+        "$description": "Multiplier for Material Design layered elevation shadows"
+      }
+    }
+  }
+}
