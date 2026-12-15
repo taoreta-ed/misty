@@ -68,7 +68,7 @@ Etiqueta tipo píldora en cristal tintado.
 | `variant` | `neutral` (por defecto) · `accent` · `info` · `success` · `warning` · `danger` |
 | `dot` | booleano: muestra un punto de estado |
 
-Receta de color: fondo `*-light-2`, borde `*-light-3` y texto `*-text`.
+Receta de color: fondo `*-light-2`, borde `*-light-3` y texto `*-text`. El borde se controla con `--misty-badge-outline` (`1`/`0`). Al desactivarlo, el borde se vuelve transparente pero conserva su píxel, así que el badge no cambia de tamaño.
 
 ```html
 <misty-badge variant="success" dot>Listo</misty-badge>

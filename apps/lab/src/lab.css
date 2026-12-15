@@ -431,6 +431,10 @@ input[type='range'] {
 }
 
 .switch-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
   margin-bottom: 16px;
   font-size: var(--misty-font-size-xs);
 }

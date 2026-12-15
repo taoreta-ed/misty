@@ -34,7 +34,7 @@ export class MistyBadge extends LitElement {
         white-space: nowrap;
         color: var(--_fg);
         background: var(--_bg);
-        border: 1px solid var(--_bd);
+        border: 1px solid color-mix(in srgb, var(--_bd) calc(var(--misty-badge-outline, 1) * 100%), transparent);
         -webkit-backdrop-filter: var(--misty-glass-effect-filter);
         backdrop-filter: var(--misty-glass-effect-filter);
       }

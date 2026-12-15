@@ -9,7 +9,7 @@ packages/tokens/
 ├── scripts/check-contrast.mjs # Verificación WCAG de texto sobre cristal
 └── src/
     ├── primitive/  palette.json (generado) · glass.json · dimension.json
-    └── semantic/   light.json · elevation.json · motion.json · typography.json
+    └── semantic/   light.json · elevation.json · motion.json · typography.json · components.json
 ```
 
 ---
@@ -69,6 +69,7 @@ Las transparencias usan `color-mix(in srgb, <color> N%, transparent)`, así que 
 | `--misty-glass-edge` | `0` | Alfa del canto blanco de 1 px |
 | `--misty-glass-outline` | `1` | Contorno oscuro de 1 px que separa los paneles del fondo (`1` = activado, `0` = desactivado) |
 | `--misty-glass-shadow-strength` | `0` | Multiplicador global de las sombras |
+| `--misty-badge-outline` | `1` | Borde tintado de 1 px en los badges, que los distingue de los botones (`1` = activado, `0` = desactivado; en `semantic/components.json`) |
 | `--misty-radius-sm / md / lg` | `11 / 15 / 30px` | Controles / superficies / botones |
 
 ---

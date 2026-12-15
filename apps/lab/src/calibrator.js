@@ -91,6 +91,21 @@ const SLIDERS = [
   },
 ];
 
+const SWITCHES = [
+  {
+    id: 'panelOutline',
+    cssVar: '--misty-glass-outline',
+    defaultValue: tokens.GlassOutline !== 0,
+    token: ['glass', 'outline'],
+  },
+  {
+    id: 'badgeOutline',
+    cssVar: '--misty-badge-outline',
+    defaultValue: tokens.BadgeOutline !== 0,
+    token: ['badge', 'outline'],
+  },
+];
+
 const PALETTE_STEPS = Array.from({ length: 10 }, (_, i) => i + 1);
 
 export function initCalibrator({ onAccentChange } = {}) {
@@ -135,15 +150,17 @@ export function initCalibrator({ onAccentChange } = {}) {
     setSlider(def, def.defaultValue);
   }
 
-  // Panel outline: binary, so it is a switch rather than a slider.
-  const outlineToggle = document.getElementById('toggle-outline');
-  const outlineDefault = tokens.GlassOutline !== 0;
-  function setOutline(on) {
-    outlineToggle.checked = on;
-    set('--misty-glass-outline', on ? 1 : 0);
-  }
-  outlineToggle.addEventListener('change', () => setOutline(outlineToggle.checked));
-  setOutline(outlineDefault);
+  // On/off material options: switches rather than sliders. Each maps to a 1/0 token.
+  const switches = SWITCHES.map((def) => {
+    const toggle = document.querySelector(`[data-switch="${def.id}"]`);
+    const apply = (on) => {
+      toggle.checked = on;
+      set(def.cssVar, on ? 1 : 0);
+    };
+    toggle.addEventListener('change', () => apply(toggle.checked));
+    apply(def.defaultValue);
+    return { def, toggle, apply };
+  });
 
   function applyAccent(hex) {
     accent = hex.toUpperCase();
@@ -171,7 +188,7 @@ export function initCalibrator({ onAccentChange } = {}) {
 
   document.getElementById('btn-reset').addEventListener('click', () => {
     for (const def of SLIDERS) setSlider(def, def.defaultValue);
-    setOutline(outlineDefault);
+    for (const { def, apply } of switches) apply(def.defaultValue);
     applyAccent(DEFAULT_ACCENT);
     flash('Valores restaurados.');
   });
@@ -187,7 +204,11 @@ export function initCalibrator({ onAccentChange } = {}) {
         for (const [k, r] of Object.entries(def.radii(value))) snapshot.radius[k] = { $value: `${r}px` };
       }
     }
-    snapshot.glass.outline = { $value: outlineToggle.checked ? 1 : 0 };
+    for (const { def, toggle } of switches) {
+      const [group, key] = def.token;
+      snapshot[group] ??= {};
+      snapshot[group][key] = { $value: toggle.checked ? 1 : 0 };
+    }
     snapshot.$palette = {
       $description: 'Pon este color como base de "iris" en packages/tokens/scripts/build-palettes.mjs',
       iris: accent,
