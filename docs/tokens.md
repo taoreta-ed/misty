@@ -83,6 +83,22 @@ Las capas translúcidas se suman: un surface-3 (64 %) sobre un surface-1 (40 %) 
 
 Las superficies de primer nivel (header, tarjetas, calibrador) no cambian.
 
+## Tipografía
+
+| Token CSS | Familia | Uso |
+| :--- | :--- | :--- |
+| `--misty-font-family-sans` | **Figtree** (variable, 300–900) | Toda la interfaz |
+| `--misty-font-family-mono` | **JetBrains Mono** (variable) | Código, nombres de tokens y datos |
+
+Ambas son OFL y vienen alojadas en el propio paquete (Fontsource). La aplicación debe cargarlas una vez:
+
+```js
+import '@misty/tokens/css';
+import '@misty/tokens/fonts';
+```
+
+Si no se cargan, los tokens caen a la fuente del sistema. Escala de tamaños: `2xs` 11 px (badges), `xs` 12, `sm` 13, `md` 14, `lg` 16 y `xl` 20 px.
+
 ## 4. Contraste garantizado
 
 `pnpm tokens:check` compone cada superficie translúcida sobre seis fondos representativos (blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. También comprueba el texto de cada badge sobre su propio tinte (`*-light-2`) encima del cristal. Se ejecuta automáticamente dentro de `pnpm build`.

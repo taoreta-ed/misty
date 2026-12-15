@@ -19,7 +19,7 @@
 ---
 
 ## Fase 2 — Tipografía y Componentes de Navegación / Composición
-- Selección de familias tipográficas definitivas (sans-serif de interfaz + monoespaciada para datos/código) y escala tipográfica completa.
+- ~~Selección de familias tipográficas~~ ✔ Figtree + JetBrains Mono, alojadas en `@misty/tokens/fonts`. Falta la escala tipográfica completa (alturas de línea y estilos de título).
 - Nuevos componentes:
   - Barra superior / navegación estilo ventana (`<misty-navbar>`).
   - Pestañas (`<misty-tabs>`).
@@ -36,4 +36,5 @@
 
 ## Fase 4 — Target Nativo para Rust (`packages/rust`)
 - Extensión en [style-dictionary.config.mjs](../packages/tokens/style-dictionary.config.mjs) para generar `dist/rust/tokens.rs` automáticamente desde los mismos JSON.
+- Incluir los archivos TTF de Figtree y JetBrains Mono (Fontsource solo distribuye `woff2`), descargados de sus repositorios oficiales, para incrustarlos en la app nativa.
 - Guía y adaptador de ejemplo para frameworks de UI en Rust (`iced`, `GPUI` o `Slint`).

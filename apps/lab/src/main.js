@@ -1,4 +1,5 @@
 import '@misty/tokens/css';
+import '@misty/tokens/fonts';
 import '@misty/web';
 import './lab.css';
 import { initCalibrator, PALETTE_STEPS } from './calibrator.js';

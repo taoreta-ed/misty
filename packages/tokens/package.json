@@ -5,7 +5,8 @@
   "exports": {
     "./css": "./dist/css/tokens.css",
     "./json": "./dist/json/tokens.json",
-    "./palette": "./lib/palette.mjs"
+    "./palette": "./lib/palette.mjs",
+    "./fonts": "./fonts.css"
   },
   "scripts": {
     "palettes": "node scripts/build-palettes.mjs",
@@ -17,6 +18,11 @@
   },
   "files": [
     "dist",
-    "lib"
-  ]
+    "lib",
+    "fonts.css"
+  ],
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1"
+  }
 }

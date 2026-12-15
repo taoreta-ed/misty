@@ -21,7 +21,10 @@ Misty busca una interfaz luminosa, serena y legible: superficies translúcidas c
 5. **Legibilidad verificada**
    El contraste se **mide**, no se supone: `pnpm tokens:check` garantiza WCAG AA para el texto sobre cada superficie, compuesta sobre los fondos más saturados del laboratorio. Al enfocar un campo, su cristal se vuelve más opaco.
 
-6. **Movimiento suave**
+6. **Tipografía con personalidad**
+   **Figtree**: geométrica y amable, aporta calidez frente a la neutralidad de Inter sin perder legibilidad sobre cristal. Se combina con **JetBrains Mono** para código y datos.
+
+7. **Movimiento suave**
    Transiciones cortas (120 y 220 ms), *ripple* de baja opacidad y respeto a `prefers-reduced-motion`.
 
 ---

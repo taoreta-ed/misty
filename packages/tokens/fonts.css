@@ -1,0 +1,8 @@
+/*
+ * Misty typefaces, self-hosted from Fontsource (SIL Open Font License 1.1).
+ * Import once in the app entry (bundlers resolve the bare specifiers):
+ *   import '@misty/tokens/fonts';
+ * The --misty-font-family-* tokens name these families first and fall back to the system stack.
+ */
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/jetbrains-mono';

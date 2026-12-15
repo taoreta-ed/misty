@@ -2,13 +2,14 @@
   "font": {
     "family": {
       "sans": {
-        "$value": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+        "$value": "'Figtree Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
         "$type": "fontFamily",
-        "$description": "Provisional system stack until Phase 2 picks a UI typeface"
+        "$description": "Figtree: friendly geometric UI face. Load it with @misty/tokens/fonts."
       },
       "mono": {
-        "$value": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-        "$type": "fontFamily"
+        "$value": "'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "$type": "fontFamily",
+        "$description": "JetBrains Mono for code, tokens and data. Load it with @misty/tokens/fonts."
       }
     },
     "size": {
