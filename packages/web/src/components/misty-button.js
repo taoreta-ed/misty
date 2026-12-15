@@ -1,204 +1,200 @@
-import { BASE_RESET } from '../styles/shared.js';
+import { html, css } from 'lit';
+import { MistyFormControl } from '../base/form-control.js';
+import { reset, motion, focusRing } from '../styles/shared.js';
 
-const TEMPLATE = document.createElement('template');
-TEMPLATE.innerHTML = `
-  <style>
-    ${BASE_RESET}
+/**
+ * Action button with a soft ripple.
+ * @attr {'primary'|'tinted'|'glass'|'ghost'} variant - default primary
+ * @attr {'sm'|'md'|'lg'} size - default md
+ * @attr {'button'|'submit'|'reset'} type - submit/reset act on the parent <form>
+ * @attr {boolean} disabled
+ * @csspart button - the native button
+ */
+export class MistyButton extends MistyFormControl {
+  static properties = {
+    variant: { reflect: true },
+    size: { reflect: true },
+    type: { reflect: true },
+    value: {},
+  };
 
-    :host {
-      display: inline-block;
-    }
-
-    button {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--misty-space-2);
-      border-radius: var(--misty-radius-lg);
-      font-family: inherit;
-      font-weight: var(--misty-font-weight-medium);
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      transition:
-        transform var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
-        box-shadow var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
-        background var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
-        border-color var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
-        opacity var(--misty-motion-duration-fast) var(--misty-motion-easing-standard);
-    }
-
-    /* Sizes */
-    :host([size="sm"]) button {
-      height: 30px;
-      padding: 0 var(--misty-space-3);
-      font-size: var(--misty-font-size-xs);
-    }
-
-    :host(:not([size])) button,
-    :host([size="md"]) button {
-      height: 38px;
-      padding: 0 var(--misty-space-4);
-      font-size: var(--misty-font-size-md);
-    }
-
-    :host([size="lg"]) button {
-      height: 46px;
-      padding: 0 var(--misty-space-6);
-      font-size: var(--misty-font-size-lg);
-    }
-
-    /* Variant: Primary (weightless flat frosted-tinted pill harmonized with badge + ghost:hover) */
-    :host(:not([variant])) button,
-    :host([variant="primary"]) button {
-      color: color-mix(in srgb, var(--misty-accent-base) 78%, #0F172A);
-      background: rgba(var(--misty-accent-rgb), 0.16);
-      -webkit-backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-      backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-      border: 1px solid rgba(var(--misty-accent-rgb), 0.30);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, calc(var(--misty-glass-specular-opacity) * 0.6)),
-        0 0 0 1px rgba(var(--misty-accent-rgb), 0.06);
-    }
-
-    :host(:not([variant])) button:hover:not(:disabled),
-    :host([variant="primary"]) button:hover:not(:disabled) {
-      background: rgba(var(--misty-accent-rgb), 0.24);
-      border-color: rgba(var(--misty-accent-rgb), 0.42);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, calc(var(--misty-glass-specular-opacity) * 0.6)),
-        0 0 0 1px rgba(var(--misty-accent-rgb), 0.10);
-    }
-
-    /* Variant: Glass (airy shadowless frosted glass adopting ghost:hover recipe) */
-    :host([variant="glass"]) button {
-      color: var(--misty-text-primary);
-      background: rgba(var(--misty-glass-rgb), max(0.35, calc(var(--misty-glass-opacity-base) - 0.15)));
-      -webkit-backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-      backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-      border: 1px solid rgba(255, 255, 255, calc(var(--misty-glass-border-opacity) * 0.7));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, calc(var(--misty-glass-specular-opacity) * 0.6)),
-        0 0 0 1px rgba(15, 23, 42, 0.06);
-    }
-
-    :host([variant="glass"]) button:hover:not(:disabled) {
-      background: rgba(var(--misty-glass-rgb), min(0.75, calc(var(--misty-glass-opacity-base) + 0.08)));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, calc(var(--misty-glass-specular-opacity) * 0.6)),
-        0 0 0 1px rgba(15, 23, 42, 0.10);
-    }
-
-    /* Variant: Ghost */
-    :host([variant="ghost"]) button {
-      color: var(--misty-text-secondary);
-      background: transparent;
-      border: 1px solid transparent;
-      box-shadow: none;
-    }
-
-    :host([variant="ghost"]) button:hover:not(:disabled) {
-      color: var(--misty-text-primary);
-      background: rgba(var(--misty-glass-rgb), max(0.35, calc(var(--misty-glass-opacity-base) - 0.25)));
-      border-color: rgba(255, 255, 255, calc(var(--misty-glass-border-opacity) * 0.7));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, calc(var(--misty-glass-specular-opacity) * 0.6)),
-        0 0 0 1px rgba(15, 23, 42, 0.05);
-    }
-
-    button:hover:not(:disabled) {
-      transform: translateY(-1px);
-    }
-
-    button:active:not(:disabled) {
-      transform: translateY(0px);
-    }
-
-    button:focus-visible {
-      outline: none;
-      box-shadow:
-        0 0 0 3px rgba(var(--misty-accent-rgb), 0.30),
-        0 1px 3px rgba(15, 23, 42, 0.10);
-    }
-
-    button:disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-      box-shadow: none;
-      transform: none;
-    }
-
-    /* Gentle tactile ripple */
-    .ripple {
-      position: absolute;
-      border-radius: 50%;
-      transform: scale(0);
-      pointer-events: none;
-      background: rgba(var(--misty-accent-rgb), 0.16);
-      animation: misty-ripple 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    :host([variant="glass"]) .ripple,
-    :host([variant="ghost"]) .ripple {
-      background: rgba(var(--misty-accent-rgb), 0.12);
-    }
-
-    @keyframes misty-ripple {
-      to {
-        transform: scale(2.2);
-        opacity: 0;
+  static styles = [
+    reset,
+    motion,
+    focusRing,
+    css`
+      :host {
+        display: inline-block;
+        --_h: 36px;
+        --_px: var(--misty-space-4);
+        --_fs: var(--misty-font-size-md);
       }
-    }
-  </style>
-  <button type="button" part="button">
-    <slot></slot>
-  </button>
-`;
 
-export class MistyButton extends HTMLElement {
-  static get observedAttributes() {
-    return ['disabled', 'type'];
-  }
+      :host([size='sm']) { --_h: 28px; --_px: var(--misty-space-3); --_fs: var(--misty-font-size-xs); }
+      :host([size='lg']) { --_h: 44px; --_px: var(--misty-space-6); --_fs: var(--misty-font-size-lg); }
+
+      button {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--misty-space-2);
+        width: 100%;
+        height: var(--_h);
+        padding: 0 var(--_px);
+        border-radius: var(--misty-radius-lg);
+        border: 1px solid var(--_bd);
+        background: var(--_bg);
+        color: var(--_fg);
+        box-shadow: var(--_shadow, none);
+        font: inherit;
+        font-size: var(--_fs);
+        font-weight: var(--misty-font-weight-medium);
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: var(--_transition);
+      }
+
+      /* primary (default) — solid accent, white text */
+      button {
+        --_fg: var(--misty-text-on-accent);
+        --_bg: var(--misty-accent-6);
+        --_bd: transparent;
+        --_ripple: color-mix(in srgb, white 28%, transparent);
+        --_shadow: var(--misty-elevation-1);
+      }
+      :host([variant='primary']) button:hover:not(:disabled) { --_bg: var(--misty-accent-5); }
+      :host([variant='primary']) button:active:not(:disabled) { --_bg: var(--misty-accent-7); --_shadow: none; }
+
+      /* tinted — translucent accent glass */
+      :host([variant='tinted']) button {
+        --_fg: var(--misty-accent-text);
+        --_bg: var(--misty-accent-light-2);
+        --_bd: var(--misty-accent-light-3);
+        --_ripple: var(--misty-accent-light-3);
+        --_shadow: none;
+        -webkit-backdrop-filter: var(--misty-glass-effect-filter);
+        backdrop-filter: var(--misty-glass-effect-filter);
+      }
+      :host([variant='tinted']) button:hover:not(:disabled) { --_bg: var(--misty-accent-light-3); --_bd: var(--misty-accent-light-4); }
+      :host([variant='tinted']) button:active:not(:disabled) { --_bg: var(--misty-accent-light-4); }
+
+      /* glass — neutral frosted */
+      :host([variant='glass']) button {
+        --_fg: var(--misty-text-1);
+        --_bg: var(--misty-surface-1);
+        --_bd: var(--misty-glass-effect-edge);
+        --_ripple: var(--misty-fill-3);
+        --_shadow: 0 0 0 1px var(--misty-border-2);
+        -webkit-backdrop-filter: var(--misty-glass-effect-filter);
+        backdrop-filter: var(--misty-glass-effect-filter);
+      }
+      :host([variant='glass']) button:hover:not(:disabled) { --_bg: var(--misty-surface-3); --_shadow: 0 0 0 1px var(--misty-border-3); }
+      :host([variant='glass']) button:active:not(:disabled) { --_bg: var(--misty-surface-2); }
+
+      /* ghost — invisible until hovered */
+      :host([variant='ghost']) button {
+        --_fg: var(--misty-text-2);
+        --_bg: transparent;
+        --_bd: transparent;
+        --_ripple: var(--misty-fill-3);
+        --_shadow: none;
+      }
+      :host([variant='ghost']) button:hover:not(:disabled) { --_fg: var(--misty-text-1); --_bg: var(--misty-fill-2); }
+      :host([variant='ghost']) button:active:not(:disabled) { --_bg: var(--misty-fill-3); }
+
+      button:focus-visible {
+        outline: none;
+        box-shadow: var(--_focus-ring);
+      }
+
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+
+      .ripple {
+        position: absolute;
+        z-index: -1;
+        border-radius: 50%;
+        transform: scale(0);
+        pointer-events: none;
+        background: var(--_ripple);
+        animation: ripple 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @keyframes ripple {
+        to {
+          transform: scale(2.2);
+          opacity: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ripple { display: none; }
+      }
+    `,
+  ];
 
   constructor() {
     super();
-    this.attachShadow({ mode: 'open' }).appendChild(TEMPLATE.content.cloneNode(true));
-    this._button = this.shadowRoot.querySelector('button');
-    this._onPointerDown = this._onPointerDown.bind(this);
+    this.variant = 'primary';
+    this.size = 'md';
+    this.type = 'button';
+    this.value = '';
   }
 
-  connectedCallback() {
-    this._syncAttributes();
-    this._button.addEventListener('pointerdown', this._onPointerDown);
+  focus(options) {
+    this.renderRoot.querySelector('button')?.focus(options);
   }
 
-  disconnectedCallback() {
-    this._button.removeEventListener('pointerdown', this._onPointerDown);
+  render() {
+    return html`
+      <button
+        part="button"
+        type="button"
+        ?disabled=${this.isDisabled}
+        @pointerdown=${this._ripple}
+        @click=${this._onClick}
+      >
+        <slot></slot>
+      </button>
+    `;
   }
 
-  attributeChangedCallback() {
-    if (this._button) this._syncAttributes();
+  _onClick() {
+    const form = this.form;
+    if (!form || this.isDisabled) return;
+    if (this.type === 'submit') {
+      // Mirror the native submitter so FormData includes this button's name/value.
+      if (this.name) this.internals.setFormValue(this.value);
+      form.requestSubmit();
+      this.internals.setFormValue(null);
+    } else if (this.type === 'reset') {
+      form.reset();
+    }
   }
 
-  _syncAttributes() {
-    this._button.disabled = this.hasAttribute('disabled');
-    this._button.type = this.getAttribute('type') || 'button';
-  }
-
-  _onPointerDown(e) {
-    if (this._button.disabled) return;
-    const rect = this._button.getBoundingClientRect();
+  _ripple(e) {
+    if (this.isDisabled) return;
+    const btn = e.currentTarget;
+    const rect = btn.getBoundingClientRect();
     const size = Math.max(rect.width, rect.height);
     const ripple = document.createElement('span');
     ripple.className = 'ripple';
-    ripple.style.width = `${size}px`;
-    ripple.style.height = `${size}px`;
-    ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
-    ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
-    this._button.appendChild(ripple);
+    Object.assign(ripple.style, {
+      width: `${size}px`,
+      height: `${size}px`,
+      left: `${e.clientX - rect.left - size / 2}px`,
+      top: `${e.clientY - rect.top - size / 2}px`,
+    });
+    btn.appendChild(ripple);
     ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
   }
 }

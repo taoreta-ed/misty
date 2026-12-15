@@ -1,34 +1,37 @@
-# Principios de Diseño
+# Principios de diseño
 
-Misty busca una interfaz luminosa, serena y legible: superficies translúcidas con carácter de cristal ligero, ordenadas físicamente mediante sombras suaves y acentos limpios sin artificios 3D.
-
----
-
-## Pilares Visuales
-
-1. **Cristal Ligero y Esmerilado (*Crisp Light Frost*)**
-   - Las superficies dejan respirar el fondo con una opacidad base calibrada (`0.50`), blur contenido (`4px`) y un realce de saturación (`145%`) que mantiene vivos los tonos detrás del cristal.
-   - Borde especular desactivado por defecto (`0` de opacidad en el bisel superior) y radios nítidos (`4px`) en contenedores con botones tipo píldora que evitan una apariencia pesada o "burbujeante".
-
-2. **Jerarquía Física Sutil (*Quiet Elevation*)**
-   - Las capas se distinguen por 3 niveles de elevación con sombras suaves (`strength: 0.4`) y densidad progresiva, tomando como ancla visual la ligereza del contenedor **Elevation 1**.
-
-3. **Acentos Planos Tintados (*Flat Tinted Accents*)**
-   - El color de acento (`#5B5CE6` Iris por defecto) se aplica como cristal tintado plano o semitransparente (como en los `<misty-badge>`), sin biseles 3D, reflejos plásticos ni brillos neón.
-
-4. **Interacción Suave (*Gentle Tactile Motion*)**
-   - El feedback al hacer clic debe acompañar sin distraer: ondas *ripple* de baja opacidad y curvas suaves, evitando rebotes bruscos o encogimientos agresivos.
-
-5. **Alta Legibilidad**
-   - En Modo Claro, el texto principal (`#0F172A`) y secundario (`#334155`) mantienen alto contraste sobre cualquier fondo (*Misty Sky*, *Frosted Meadow*, etc.). Al enfocar un campo de entrada, el cristal aumenta su opacidad automáticamente para priorizar la lectura.
+Misty busca una interfaz luminosa, serena y legible: superficies translúcidas con carácter de cristal ligero, ordenadas por elevación y coloreadas con **capas translúcidas** al estilo de Arco Design.
 
 ---
 
-## Guía Rápida: Qué Hacer y Qué Evitar
+## Pilares visuales
 
-| Hacer (Do) | Evitar (Don't) |
+1. **Cristal ligero y esmerilado (*Crisp Light Frost*)**
+   Las superficies dejan respirar el fondo (`glass.opacity` 0.5, blur 4 px y saturación 145 %), con esquinas generosas (radio 15 px en superficies y 30 px, tipo píldora, en botones) y sin canto blanco (`glass.edge: 0`). Hay cuatro densidades (`surface-1/2/3/popup`) que suben en escalones fijos desde la opacidad base, así que un solo parámetro recalibra todo el sistema.
+
+2. **Color en capas translúcidas (*Layered Translucent Color*)**
+   Inspirado en Arco: cada color nace de una **paleta de 10 pasos** y se aplica en niveles semánticos (`fill-1…4`, `border-1…4`, `accent-light-1…4`). En Misty esos niveles **son alfa, no grises opacos**: un hover o un botón tintado se ven como una veladura sobre el cristal, nunca como un parche sólido.
+
+3. **Jerarquía física sutil (*Quiet Elevation*)**
+   Tres elevaciones se distinguen por la densidad del cristal (`surface-1/2/3`). Las sombras de dos capas existen como tokens, pero la calibración actual las desactiva (`glass.shadow-strength: 0`) para un look plano: la profundidad la da solo la opacidad. La interacción **no desplaza** elementos: una superficie interactiva sube de nivel (más densa y con más sombra) en lugar de saltar.
+
+4. **Acentos limpios (*Clean Accents*)**
+   El acento (Iris `#5B5CE6`) aparece sólido solo en la acción principal y en los estados activados (toggle o checkbox marcados). Todo lo demás usa sus tintes translúcidos. Sin biseles 3D, reflejos plásticos ni halos neón.
+
+5. **Legibilidad verificada**
+   El contraste se **mide**, no se supone: `pnpm tokens:check` garantiza WCAG AA para el texto sobre cada superficie, compuesta sobre los fondos más saturados del laboratorio. Al enfocar un campo, su cristal se vuelve más opaco.
+
+6. **Movimiento suave**
+   Transiciones cortas (120 y 220 ms), *ripple* de baja opacidad y respeto a `prefers-reduced-motion`.
+
+---
+
+## Qué hacer y qué evitar
+
+| Hacer | Evitar |
 | :--- | :--- |
-| Usar superficies planas tintadas para el color de acento. | Agregar gradientes 3D brillantes (*glossy bevels*) sobre botones `primary`, toggles o checkboxes. |
-| Mantener sombras suaves (`strength: 0.4`) y radios contenidos (`4px`). | Usar sombras negras densas o halos de color neón alrededor de controles. |
-| Usar `elevation="1"` como base para agrupar contenido sobre fondos ricos. | Apilar más de 2 niveles de cristal uno encima de otro sin contraste claro. |
-| Aplicar ondas de clic sutiles y transiciones calmadas. | Animaciones de rebote exagerado o saltos verticales bruscos en `:hover`. |
+| Usar `fill-*` y `accent-light-*` para hover, selección y fondos de color. | Usar colores hex fijos o grises opacos dentro de componentes. |
+| Una sola acción `primary` por vista; `tinted`, `glass` o `ghost` para el resto. | Varias acciones sólidas compitiendo entre sí. |
+| `elevation="1"` para agrupar y `3` para lo que flota (cabeceras fijas, paneles). | Apilar más de dos niveles de cristal sin cambiar de elevación. |
+| Cambiar el color base en `build-palettes.mjs` y regenerar. | Editar pasos sueltos de una paleta a mano. |
+| Ejecutar `pnpm tokens:check` tras tocar opacidades o colores de texto. | Bajar `glass.opacity` sin verificar el contraste. |

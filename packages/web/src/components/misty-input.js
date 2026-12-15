@@ -1,164 +1,212 @@
-import { BASE_RESET } from '../styles/shared.js';
+import { html, css, nothing } from 'lit';
+import { live } from 'lit/directives/live.js';
+import { MistyFormControl } from '../base/form-control.js';
+import { reset, motion, focusRing } from '../styles/shared.js';
 
-const TEMPLATE = document.createElement('template');
-TEMPLATE.innerHTML = `
-  <style>
-    ${BASE_RESET}
+/**
+ * Text field set slightly into the glass; its surface densifies on focus for legibility.
+ * @attr label, placeholder, value, helper, error, type, name, required, disabled
+ * @fires input, change
+ * @csspart field - the glass wrapper
+ * @csspart input - the native input
+ */
+export class MistyInput extends MistyFormControl {
+  static properties = {
+    label: {},
+    placeholder: {},
+    value: {},
+    helper: {},
+    error: { reflect: true },
+    type: {},
+    autocomplete: {},
+  };
 
-    :host {
-      display: block;
-    }
+  static styles = [
+    reset,
+    motion,
+    focusRing,
+    css`
+      :host {
+        display: block;
+      }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
 
-    label {
-      font-size: var(--misty-font-size-sm);
-      font-weight: var(--misty-font-weight-medium);
-      color: var(--misty-text-secondary);
-      padding-left: 2px;
-    }
+      label {
+        font-size: var(--misty-font-size-sm);
+        font-weight: var(--misty-font-weight-medium);
+        color: var(--misty-text-2);
+        padding-left: 2px;
+      }
 
-    .input-wrap {
-      position: relative;
-      border-radius: var(--misty-radius-sm);
-      background: rgba(var(--misty-glass-rgb), max(0.50, calc(var(--misty-glass-opacity-base) - 0.08)));
-      -webkit-backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-      backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      box-shadow:
-        inset 0 1px 2px rgba(15, 23, 42, 0.08),
-        0 1px 0 rgba(255, 255, 255, var(--misty-glass-specular-opacity));
-      transition:
-        background var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
-        border-color var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
-        box-shadow var(--misty-motion-duration-fast) var(--misty-motion-easing-standard);
-    }
+      .required {
+        color: var(--misty-danger-6);
+        margin-left: 2px;
+      }
 
-    .input-wrap:focus-within {
-      background: rgba(var(--misty-glass-rgb), min(0.96, calc(var(--misty-glass-opacity-base) + 0.16)));
-      border-color: rgba(var(--misty-accent-rgb), 0.75);
-      box-shadow:
-        inset 0 1px 2px rgba(15, 23, 42, 0.04),
-        0 0 0 3px rgba(var(--misty-accent-rgb), 0.24),
-        0 2px 8px rgba(15, 23, 42, 0.08);
-    }
+      .wrap {
+        border-radius: var(--misty-radius-sm);
+        background: var(--misty-surface-field);
+        -webkit-backdrop-filter: var(--misty-glass-effect-filter);
+        backdrop-filter: var(--misty-glass-effect-filter);
+        border: 1px solid var(--misty-border-3);
+        box-shadow: inset 0 1px 2px var(--misty-fill-2);
+        transition: var(--_transition);
+      }
 
-    :host([error]) .input-wrap {
-      border-color: rgba(var(--misty-color-status-danger-rgb), 0.75);
-    }
+      .wrap:hover {
+        border-color: var(--misty-border-4);
+      }
 
-    :host([error]) .input-wrap:focus-within {
-      box-shadow:
-        inset 0 1px 2px rgba(15, 23, 42, 0.04),
-        0 0 0 3px rgba(var(--misty-color-status-danger-rgb), 0.22);
-    }
+      .wrap:focus-within {
+        background: var(--misty-surface-field-focus);
+        border-color: var(--misty-accent-6);
+        box-shadow: var(--_focus-ring);
+      }
 
-    :host([disabled]) .input-wrap {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+      :host([error]) .wrap {
+        border-color: var(--misty-danger-6);
+      }
 
-    input {
-      width: 100%;
-      height: 38px;
-      padding: 0 var(--misty-space-3);
-      border: 0;
-      outline: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: var(--misty-font-size-md);
-      color: var(--misty-text-primary);
-    }
+      :host([error]) .wrap:focus-within {
+        box-shadow: 0 0 0 3px var(--misty-danger-light-3);
+      }
 
-    input::placeholder {
-      color: var(--misty-text-muted);
-    }
+      :host([disabled]) .wrap {
+        background: var(--misty-fill-1);
+        border-color: var(--misty-border-2);
+        box-shadow: none;
+      }
 
-    input:disabled {
-      cursor: not-allowed;
-    }
+      input {
+        width: 100%;
+        height: 36px;
+        padding: 0 var(--misty-space-3);
+        border: 0;
+        outline: none;
+        background: transparent;
+        font: inherit;
+        font-size: var(--misty-font-size-md);
+        color: var(--misty-text-1);
+      }
 
-    .message {
-      font-size: var(--misty-font-size-xs);
-      color: var(--misty-text-muted);
-      padding-left: 2px;
-      min-height: 16px;
-    }
+      input::placeholder {
+        color: var(--misty-text-3);
+        opacity: 1;
+      }
 
-    :host([error]) .message {
-      color: var(--misty-color-status-danger);
-      font-weight: var(--misty-font-weight-medium);
-    }
+      input:disabled {
+        color: var(--misty-text-4);
+        cursor: not-allowed;
+      }
 
-    [hidden] {
-      display: none !important;
-    }
-  </style>
-  <div class="field">
-    <label id="label"></label>
-    <div class="input-wrap">
-      <input id="input" />
-    </div>
-    <div class="message" id="message"></div>
-  </div>
-`;
+      .message {
+        font-size: var(--misty-font-size-xs);
+        color: var(--misty-text-3);
+        padding-left: 2px;
+      }
 
-export class MistyInput extends HTMLElement {
-  static get observedAttributes() {
-    return ['label', 'placeholder', 'value', 'helper', 'error', 'disabled', 'type'];
-  }
+      :host([error]) .message {
+        color: var(--misty-danger-text);
+        font-weight: var(--misty-font-weight-medium);
+      }
+    `,
+  ];
+
+  static shadowRootOptions = { ...MistyFormControl.shadowRootOptions, delegatesFocus: true };
 
   constructor() {
     super();
-    this.attachShadow({ mode: 'open' }).appendChild(TEMPLATE.content.cloneNode(true));
-    this._label = this.shadowRoot.getElementById('label');
-    this._input = this.shadowRoot.getElementById('input');
-    this._message = this.shadowRoot.getElementById('message');
+    this.label = '';
+    this.placeholder = '';
+    this.value = '';
+    this.helper = '';
+    this.error = null;
+    this.type = 'text';
+    this.autocomplete = undefined;
+    this._defaultValue = '';
   }
 
   connectedCallback() {
-    this._sync();
-    this._input.addEventListener('input', () => {
-      this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-    });
-    this._input.addEventListener('change', () => {
-      this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
-    });
+    super.connectedCallback();
+    this._defaultValue = this.getAttribute('value') ?? '';
   }
 
-  attributeChangedCallback() {
-    if (this._input) this._sync();
+  get _input() {
+    return this.renderRoot.querySelector('input');
   }
 
-  get value() {
-    return this._input.value;
+  updated(changed) {
+    super.updated(changed);
+    this.internals.setFormValue(this.value);
+    this._syncValidity();
   }
 
-  set value(val) {
-    this._input.value = val ?? '';
-  }
-
-  _sync() {
-    const labelText = this.getAttribute('label');
-    this._label.textContent = labelText || '';
-    this._label.hidden = !labelText;
-
-    this._input.placeholder = this.getAttribute('placeholder') || '';
-    this._input.type = this.getAttribute('type') || 'text';
-    this._input.disabled = this.hasAttribute('disabled');
-
-    if (this.hasAttribute('value') && this._input.value !== this.getAttribute('value')) {
-      this._input.value = this.getAttribute('value') || '';
+  _syncValidity() {
+    const input = this._input;
+    if (!input) return;
+    if (this.error) {
+      this.internals.setValidity({ customError: true }, this.error, input);
+    } else if (!input.validity.valid) {
+      this.internals.setValidity(input.validity, input.validationMessage, input);
+    } else {
+      this.internals.setValidity({});
     }
+  }
 
-    const errorText = this.getAttribute('error');
-    const helperText = this.getAttribute('helper');
-    const msg = errorText || helperText || '';
-    this._message.textContent = msg;
-    this._message.hidden = !msg;
+  formResetCallback() {
+    this.value = this._defaultValue;
+  }
+
+  formStateRestoreCallback(state) {
+    this.value = state ?? '';
+  }
+
+  select() {
+    this._input?.select();
+  }
+
+  render() {
+    const message = this.error || this.helper;
+    const invalid = Boolean(this.error);
+    return html`
+      <div class="field">
+        <label for="input" ?hidden=${!this.label}>
+          ${this.label}${this.required ? html`<span class="required" aria-hidden="true">*</span>` : nothing}
+        </label>
+        <div class="wrap" part="field">
+          <input
+            id="input"
+            part="input"
+            type=${this.type}
+            .value=${live(this.value ?? '')}
+            placeholder=${this.placeholder || nothing}
+            autocomplete=${this.autocomplete ?? nothing}
+            ?disabled=${this.isDisabled}
+            ?required=${this.required}
+            aria-invalid=${invalid ? 'true' : 'false'}
+            aria-describedby=${message ? 'message' : nothing}
+            @input=${this._onInput}
+            @change=${this._onChange}
+          />
+        </div>
+        <div class="message" id="message" ?hidden=${!message}>${message}</div>
+      </div>
+    `;
+  }
+
+  _onInput(e) {
+    e.stopPropagation();
+    this.value = e.target.value;
+    this.emit('input');
+  }
+
+  _onChange(e) {
+    e.stopPropagation();
+    this.emit('change');
   }
 }

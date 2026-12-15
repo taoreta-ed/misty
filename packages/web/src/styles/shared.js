@@ -1,55 +1,62 @@
+import { css } from 'lit';
+
 /**
- * Shared CSS helpers for Misty Web Components (Shadow DOM).
- * Consumes `--misty-*` CSS custom properties so live calibration updates propagate immediately.
+ * Shared Lit styles for Misty components.
+ * Components read only semantic `--misty-*` tokens, so live calibration on :root
+ * (and future themes) propagate through every Shadow DOM.
  */
 
-export const BASE_RESET = `
-  *, *::before, *::after {
+export const reset = css`
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
   }
 
   :host {
     font-family: var(--misty-font-family-sans);
-    color: var(--misty-text-primary);
+    color: var(--misty-text-1);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  [hidden] {
+    display: none !important;
+  }
 `;
 
-/**
- * Generates elevation + dense frosted glass CSS rules for a target selector.
- * Combines Aero-style top specular rim & outer glass edge with Material multi-layer shadows.
- */
-export function glassSurfaceRules(level = 2) {
-  const opacityExpr =
-    level === 3
-      ? 'var(--misty-glass-opacity-base)'
-      : 'max(0.30, calc(var(--misty-glass-opacity-base) - 0.10))';
+/** Standard transition list; elements opt in with `transition: var(--_transition)`. */
+export const motion = css`
+  :host {
+    --_ease: var(--misty-motion-easing-standard);
+    --_fast: var(--misty-motion-duration-fast);
+    --_normal: var(--misty-motion-duration-normal);
+    --_transition: background-color var(--_fast) var(--_ease), border-color var(--_fast) var(--_ease),
+      box-shadow var(--_fast) var(--_ease), color var(--_fast) var(--_ease), opacity var(--_fast) var(--_ease);
+  }
 
-  const ambientY = `var(--misty-elevation-${level}-ambient-y)`;
-  const ambientBlur = `var(--misty-elevation-${level}-ambient-blur)`;
-  const ambientAlpha = `calc(var(--misty-elevation-${level}-ambient-alpha) * var(--misty-glass-shadow-strength))`;
+  @media (prefers-reduced-motion: reduce) {
+    :host {
+      --_fast: 0ms;
+      --_normal: 0ms;
+    }
+  }
+`;
 
-  const contactY = `var(--misty-elevation-${level}-contact-y)`;
-  const contactBlur = `var(--misty-elevation-${level}-contact-blur)`;
-  const contactAlpha = `calc(var(--misty-elevation-${level}-contact-alpha) * var(--misty-glass-shadow-strength))`;
+/** Frosted glass material: apply the `.glass` class and set `--_surface` / `--_shadow`. */
+export const glass = css`
+  .glass {
+    background: var(--_surface, var(--misty-surface-2));
+    -webkit-backdrop-filter: var(--misty-glass-effect-filter);
+    backdrop-filter: var(--misty-glass-effect-filter);
+    border: 1px solid var(--misty-glass-effect-edge);
+    box-shadow: var(--_shadow, none), inset 0 1px 0 var(--misty-glass-effect-highlight), 0 0 0 1px var(--misty-border-1);
+  }
+`;
 
-  const specularAlpha =
-    level === 1
-      ? 'calc(var(--misty-glass-specular-opacity) * 0.75)'
-      : level === 3
-        ? 'min(1, calc(var(--misty-glass-specular-opacity) * 1.1))'
-        : 'var(--misty-glass-specular-opacity)';
-
-  return `
-    background: rgba(var(--misty-glass-rgb), ${opacityExpr});
-    -webkit-backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-    backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-    border: 1px solid rgba(255, 255, 255, var(--misty-glass-border-opacity));
-    box-shadow:
-      0 ${ambientY} ${ambientBlur} rgba(15, 23, 42, ${ambientAlpha}),
-      0 ${contactY} ${contactBlur} rgba(15, 23, 42, ${contactAlpha}),
-      inset 0 1px 0 rgba(255, 255, 255, ${specularAlpha}),
-      0 0 0 1px rgba(15, 23, 42, 0.06);
-  `;
-}
+/** Focus ring used by every interactive control. */
+export const focusRing = css`
+  :host {
+    --_focus-ring: 0 0 0 3px var(--misty-focus-ring);
+  }
+`;

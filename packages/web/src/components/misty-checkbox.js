@@ -1,159 +1,140 @@
-import { BASE_RESET } from '../styles/shared.js';
+import { html, css } from 'lit';
+import { MistyCheckable } from '../base/checkable.js';
+import { reset, motion, focusRing } from '../styles/shared.js';
 
-const TEMPLATE = document.createElement('template');
-TEMPLATE.innerHTML = `
-  <style>
-    ${BASE_RESET}
+/**
+ * Checkbox (`role="checkbox"`) with a tinted fill when checked.
+ * @attr checked, indeterminate, label, name, value, required, disabled
+ * @fires input, change
+ */
+export class MistyCheckbox extends MistyCheckable {
+  static properties = {
+    indeterminate: { type: Boolean, reflect: true },
+  };
 
-    :host {
-      display: inline-flex;
-      align-items: center;
-      user-select: none;
-    }
+  static styles = [
+    reset,
+    motion,
+    focusRing,
+    css`
+      :host {
+        display: inline-flex;
+        user-select: none;
+      }
 
-    .control {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--misty-space-2);
-      cursor: pointer;
-      outline: none;
-    }
+      .control {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--misty-space-2);
+        cursor: pointer;
+        outline: none;
+      }
 
-    :host([disabled]) .control {
-      opacity: 0.48;
-      cursor: not-allowed;
-    }
+      .control[aria-disabled='true'] {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
 
-    .box {
-      width: 20px;
-      height: 20px;
-      border-radius: 5px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(var(--misty-glass-rgb), max(0.35, calc(var(--misty-glass-opacity-base) - 0.15)));
-      -webkit-backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-      backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-      border: 1px solid rgba(255, 255, 255, calc(var(--misty-glass-border-opacity) * 0.7));
-      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.10);
-      transition:
-        transform var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
-        background var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
-        border-color var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
-        box-shadow var(--misty-motion-duration-fast) var(--misty-motion-easing-standard);
-    }
+      .box {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        border-radius: var(--misty-radius-sm);
+        display: inline-grid;
+        place-items: center;
+        background: var(--misty-surface-field);
+        border: 1px solid var(--misty-border-4);
+        -webkit-backdrop-filter: var(--misty-glass-effect-filter);
+        backdrop-filter: var(--misty-glass-effect-filter);
+        transition: var(--_transition);
+      }
 
-    .control:hover:not([aria-disabled="true"]) .box {
-      transform: translateY(-1px);
-    }
+      .control:hover:not([aria-disabled='true']) .box {
+        border-color: var(--misty-accent-6);
+      }
 
-    .control:active:not([aria-disabled="true"]) .box {
-      transform: translateY(0px);
-    }
+      svg {
+        width: 12px;
+        height: 12px;
+        fill: none;
+        stroke: var(--misty-text-on-accent);
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
 
-    svg {
-      width: 13px;
-      height: 13px;
-      stroke: color-mix(in srgb, var(--misty-accent-base) 78%, #0F172A);
-      stroke-width: 2.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-      stroke-dasharray: 20;
-      stroke-dashoffset: 20;
-      transition: stroke-dashoffset var(--misty-motion-duration-fast) var(--misty-motion-easing-standard);
-    }
+      .check {
+        stroke-dasharray: 20;
+        stroke-dashoffset: 20;
+        transition: stroke-dashoffset var(--_fast) var(--_ease);
+      }
 
-    :host([checked]) .box {
-      background: rgba(var(--misty-accent-rgb), 0.18);
-      border-color: rgba(var(--misty-accent-rgb), 0.38);
-      box-shadow: 0 0 0 1px rgba(var(--misty-accent-rgb), 0.08);
-    }
+      :host([checked]) .box,
+      :host([indeterminate]) .box {
+        background: var(--misty-accent-6);
+        border-color: var(--misty-accent-6);
+      }
 
-    :host([checked]) svg {
-      stroke-dashoffset: 0;
-    }
+      :host([checked]) .control:hover:not([aria-disabled='true']) .box,
+      :host([indeterminate]) .control:hover:not([aria-disabled='true']) .box {
+        background: var(--misty-accent-5);
+        border-color: var(--misty-accent-5);
+      }
 
-    .control:focus-visible .box {
-      box-shadow: 0 0 0 3px rgba(var(--misty-accent-rgb), 0.32);
-    }
+      :host([checked]:not([indeterminate])) .check {
+        stroke-dashoffset: 0;
+      }
 
-    .label-text {
-      font-size: var(--misty-font-size-md);
-      color: var(--misty-text-primary);
-    }
+      .dash {
+        display: none;
+      }
 
-    .label-text:empty {
-      display: none;
-    }
-  </style>
-  <div class="control" role="checkbox" tabindex="0" aria-checked="false">
-    <span class="box">
-      <svg viewBox="0 0 16 16" aria-hidden="true">
-        <polyline points="3.2 8.5 6.6 11.8 12.8 4.4"></polyline>
-      </svg>
-    </span>
-    <span class="label-text" id="label"></span>
-  </div>
-`;
+      :host([indeterminate]) .dash {
+        display: inline;
+      }
 
-export class MistyCheckbox extends HTMLElement {
-  static get observedAttributes() {
-    return ['checked', 'label', 'disabled'];
-  }
+      .control:focus-visible .box {
+        box-shadow: var(--_focus-ring);
+      }
+
+      .label {
+        font-size: var(--misty-font-size-md);
+        color: var(--misty-text-1);
+      }
+    `,
+  ];
 
   constructor() {
     super();
-    this.attachShadow({ mode: 'open' }).appendChild(TEMPLATE.content.cloneNode(true));
-    this._control = this.shadowRoot.querySelector('.control');
-    this._label = this.shadowRoot.getElementById('label');
-    this._toggle = this._toggle.bind(this);
-    this._onKeyDown = this._onKeyDown.bind(this);
+    this.indeterminate = false;
   }
 
-  connectedCallback() {
-    this._sync();
-    this._control.addEventListener('click', this._toggle);
-    this._control.addEventListener('keydown', this._onKeyDown);
+  /** Clicking an indeterminate checkbox resolves it, like the native element. */
+  onUserToggle() {
+    this.indeterminate = false;
   }
 
-  disconnectedCallback() {
-    this._control.removeEventListener('click', this._toggle);
-    this._control.removeEventListener('keydown', this._onKeyDown);
-  }
-
-  attributeChangedCallback() {
-    if (this._control) this._sync();
-  }
-
-  get checked() {
-    return this.hasAttribute('checked');
-  }
-
-  set checked(val) {
-    if (val) this.setAttribute('checked', '');
-    else this.removeAttribute('checked');
-  }
-
-  _toggle() {
-    if (this.hasAttribute('disabled')) return;
-    this.checked = !this.checked;
-    this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
-  }
-
-  _onKeyDown(e) {
-    if (e.key === ' ') {
-      e.preventDefault();
-      this._toggle();
-    }
-  }
-
-  _sync() {
-    const isChecked = this.hasAttribute('checked');
-    const isDisabled = this.hasAttribute('disabled');
-    this._control.setAttribute('aria-checked', String(isChecked));
-    this._control.setAttribute('aria-disabled', String(isDisabled));
-    this._control.tabIndex = isDisabled ? -1 : 0;
-    this._label.textContent = this.getAttribute('label') || '';
+  render() {
+    return html`
+      <div
+        class="control"
+        role="checkbox"
+        tabindex=${this.isDisabled ? -1 : 0}
+        aria-checked=${this.indeterminate ? 'mixed' : String(this.checked)}
+        aria-disabled=${String(this.isDisabled)}
+        aria-required=${String(this.required)}
+        @click=${this.toggle}
+        @keydown=${this.handleKeyDown}
+      >
+        <span class="box">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <polyline class="check" points="3.2 8.5 6.6 11.8 12.8 4.4"></polyline>
+            <line class="dash" x1="4" y1="8" x2="12" y2="8"></line>
+          </svg>
+        </span>
+        <span class="label" id="label" ?hidden=${!this.label}>${this.label}</span>
+        <slot></slot>
+      </div>
+    `;
   }
 }

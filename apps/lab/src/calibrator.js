@@ -1,179 +1,197 @@
+import tokens from '@misty/tokens/json';
+import { generatePalette } from '@misty/tokens/palette';
+
+const px = (v) => parseFloat(v);
+const DEFAULT_ACCENT = tokens.ColorIris6.toUpperCase();
+
+/**
+ * Live controls. Defaults come from the compiled tokens, so the lab never drifts
+ * from the source of truth. `apply` writes CSS variables on :root.
+ */
 const SLIDERS = [
   {
     id: 'opacity',
     label: 'Opacidad del cristal',
-    cssVar: '--misty-glass-opacity-base',
-    min: 0.3,
-    max: 0.92,
+    min: 0.2,
+    max: 0.9,
     step: 0.01,
-    unit: '',
-    defaultValue: 0.5,
+    defaultValue: tokens.GlassOpacity,
+    format: (v) => v.toFixed(2),
+    apply: (v, set) => set('--misty-glass-opacity', v),
+    token: ['glass', 'opacity'],
   },
   {
     id: 'blur',
     label: 'Blur (esmerilado)',
-    cssVar: '--misty-glass-blur',
     min: 0,
     max: 32,
     step: 1,
-    unit: 'px',
-    defaultValue: 4,
+    defaultValue: px(tokens.GlassBlur),
+    format: (v) => `${v}px`,
+    apply: (v, set) => set('--misty-glass-blur', `${v}px`),
+    token: ['glass', 'blur'],
   },
   {
     id: 'saturate',
-    label: 'Saturación de fondo',
-    cssVar: '--misty-glass-saturate',
+    label: 'Saturación del fondo',
     min: 100,
     max: 200,
     step: 5,
-    unit: '%',
-    defaultValue: 145,
+    defaultValue: px(tokens.GlassSaturate),
+    format: (v) => `${v}%`,
+    apply: (v, set) => set('--misty-glass-saturate', `${v}%`),
+    token: ['glass', 'saturate'],
+  },
+  {
+    id: 'edge',
+    label: 'Borde de cristal',
+    min: 0,
+    max: 1,
+    step: 0.05,
+    defaultValue: tokens.GlassEdge,
+    format: (v) => v.toFixed(2),
+    apply: (v, set) => set('--misty-glass-edge', v),
+    token: ['glass', 'edge'],
   },
   {
     id: 'specular',
     label: 'Brillo especular Aero',
-    cssVar: '--misty-glass-specular-opacity',
     min: 0,
-    max: 1.0,
+    max: 1,
     step: 0.05,
-    unit: '',
-    defaultValue: 0,
+    defaultValue: tokens.GlassSpecular,
+    format: (v) => v.toFixed(2),
+    apply: (v, set) => set('--misty-glass-specular', v),
+    token: ['glass', 'specular'],
+  },
+  {
+    id: 'shadow',
+    label: 'Intensidad de sombra',
+    min: 0,
+    max: 2,
+    step: 0.1,
+    defaultValue: tokens.GlassShadowStrength,
+    format: (v) => `${v.toFixed(1)}×`,
+    apply: (v, set) => set('--misty-glass-shadow-strength', v),
+    token: ['glass', 'shadow-strength'],
   },
   {
     id: 'radius',
     label: 'Radio de esquinas',
-    cssVar: '--misty-radius-md',
     min: 0,
-    max: 20,
+    max: 16,
     step: 1,
-    unit: 'px',
-    defaultValue: 4,
-  },
-  {
-    id: 'shadow',
-    label: 'Intensidad sombra Material',
-    cssVar: '--misty-glass-shadow-strength',
-    min: 0,
-    max: 1.8,
-    step: 0.1,
-    unit: 'x',
-    formatValue: (val) => `${val}`,
-    cssValue: (val) => `${val}`,
-    defaultValue: 0.4,
+    defaultValue: px(tokens.RadiusMd),
+    format: (v) => `${v}px`,
+    // One knob scales the whole radius family, keeping the sm < md < lg rhythm.
+    radii: (v) => ({ sm: Math.round(v * 0.75), md: v, lg: v * 2 }),
+    apply(v, set) {
+      for (const [k, r] of Object.entries(this.radii(v))) set(`--misty-radius-${k}`, `${r}px`);
+    },
   },
 ];
 
-const DEFAULT_ACCENT = '#5B5CE6';
+const PALETTE_STEPS = Array.from({ length: 10 }, (_, i) => i + 1);
 
-function hexToRgbTriplet(hex) {
-  const clean = hex.replace('#', '');
-  const full = clean.length === 3
-    ? clean.split('').map((c) => c + c).join('')
-    : clean;
-  const num = parseInt(full, 16);
-  const r = (num >> 16) & 255;
-  const g = (num >> 8) & 255;
-  const b = num & 255;
-  return `${r}, ${g}, ${b}`;
-}
-
-export function initCalibrator() {
+export function initCalibrator({ onAccentChange } = {}) {
   const root = document.documentElement;
-  const container = document.getElementById('calibrator-sliders');
-  const accentHexLabel = document.getElementById('accent-hex');
-  const accentPicker = document.getElementById('accent-picker');
-  const copyStatus = document.getElementById('copy-status');
-  const inputs = new Map();
+  const set = (name, value) => root.style.setProperty(name, String(value));
 
-  function setSliderVar(def, rawVal) {
-    const cssVal = def.cssValue ? def.cssValue(rawVal) : `${rawVal}${def.unit}`;
-    root.style.setProperty(def.cssVar, cssVal);
+  const container = document.getElementById('calibrator-sliders');
+  const accentHex = document.getElementById('accent-hex');
+  const accentPicker = document.getElementById('accent-picker');
+  const accentRamp = document.getElementById('accent-ramp');
+  const status = document.getElementById('copy-status');
+  const state = new Map();
+  let accent = DEFAULT_ACCENT;
+
+  function flash(message) {
+    status.textContent = message;
+    clearTimeout(flash.timer);
+    flash.timer = setTimeout(() => (status.textContent = ''), 2500);
+  }
+
+  function setSlider(def, value) {
+    const entry = state.get(def.id);
+    entry.value = value;
+    entry.input.value = String(value);
+    entry.readout.textContent = def.format(value);
+    def.apply(value, set);
   }
 
   for (const def of SLIDERS) {
-    const item = document.createElement('div');
+    const item = document.createElement('label');
     item.className = 'slider-item';
+    item.innerHTML = `<span class="slider-header"><span></span><code></code></span><input type="range" />`;
+    item.querySelector('.slider-header span').textContent = def.label;
 
-    const header = document.createElement('div');
-    header.className = 'slider-header';
+    const input = item.querySelector('input');
+    Object.assign(input, { min: def.min, max: def.max, step: def.step });
+    const readout = item.querySelector('code');
 
-    const label = document.createElement('span');
-    label.textContent = def.label;
-
-    const readout = document.createElement('code');
-    readout.textContent = def.formatValue
-      ? `${def.formatValue(def.defaultValue)}${def.unit}`
-      : `${def.defaultValue}${def.unit}`;
-
-    header.append(label, readout);
-
-    const input = document.createElement('input');
-    input.type = 'range';
-    input.min = String(def.min);
-    input.max = String(def.max);
-    input.step = String(def.step);
-    input.value = String(def.defaultValue);
-    input.setAttribute('aria-label', def.label);
-
-    input.addEventListener('input', () => {
-      const val = input.value;
-      readout.textContent = `${val}${def.unit}`;
-      setSliderVar(def, val);
-    });
-
-    item.append(header, input);
+    state.set(def.id, { input, readout, value: def.defaultValue });
+    input.addEventListener('input', () => setSlider(def, Number(input.value)));
     container.appendChild(item);
-    inputs.set(def.id, { def, input, readout });
+    setSlider(def, def.defaultValue);
   }
 
   function applyAccent(hex) {
-    const normalized = hex.toUpperCase();
-    const rgb = hexToRgbTriplet(normalized);
-    root.style.setProperty('--misty-accent-base', normalized);
-    root.style.setProperty('--misty-accent-rgb', rgb);
-    accentHexLabel.textContent = normalized;
-    accentPicker.value = normalized;
+    accent = hex.toUpperCase();
+    const ramp = generatePalette(accent);
+    ramp.forEach((c, i) => set(`--misty-color-iris-${i + 1}`, c));
+    accentHex.textContent = accent;
+    accentPicker.value = accent;
+    accentRamp.replaceChildren(
+      ...ramp.map((c) => {
+        const chip = document.createElement('span');
+        chip.style.background = c;
+        return chip;
+      }),
+    );
+    document.querySelectorAll('[data-accent]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.accent.toUpperCase() === accent));
+    });
+    onAccentChange?.(accent);
   }
 
   document.querySelectorAll('[data-accent]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      applyAccent(btn.dataset.accent);
-    });
+    btn.addEventListener('click', () => applyAccent(btn.dataset.accent));
   });
-
-  accentPicker.addEventListener('input', () => {
-    applyAccent(accentPicker.value);
-  });
+  accentPicker.addEventListener('input', () => applyAccent(accentPicker.value));
 
   document.getElementById('btn-reset').addEventListener('click', () => {
-    for (const { def, input, readout } of inputs.values()) {
-      input.value = String(def.defaultValue);
-      readout.textContent = `${def.defaultValue}${def.unit}`;
-      setSliderVar(def, def.defaultValue);
-    }
+    for (const def of SLIDERS) setSlider(def, def.defaultValue);
     applyAccent(DEFAULT_ACCENT);
-    copyStatus.textContent = 'Valores restaurados.';
-    setTimeout(() => { copyStatus.textContent = ''; }, 2000);
+    flash('Valores restaurados.');
   });
 
   document.getElementById('btn-copy').addEventListener('click', async () => {
-    const snapshot = {};
-    for (const { def, input } of inputs.values()) {
-      snapshot[def.cssVar] = def.cssValue
-        ? def.cssValue(input.value)
-        : `${input.value}${def.unit}`;
+    const snapshot = { glass: {}, radius: {} };
+    for (const def of SLIDERS) {
+      const { value } = state.get(def.id);
+      if (def.token) {
+        const unit = def.id === 'blur' ? 'px' : def.id === 'saturate' ? '%' : '';
+        snapshot.glass[def.token[1]] = { $value: unit ? `${value}${unit}` : value };
+      } else if (def.radii) {
+        for (const [k, r] of Object.entries(def.radii(value))) snapshot.radius[k] = { $value: `${r}px` };
+      }
     }
-    snapshot['--misty-accent-base'] = accentHexLabel.textContent;
-    snapshot['--misty-accent-rgb'] = hexToRgbTriplet(accentHexLabel.textContent);
+    snapshot.$palette = {
+      $description: 'Pon este color como base de "iris" en packages/tokens/scripts/build-palettes.mjs',
+      iris: accent,
+    };
 
     const text = JSON.stringify(snapshot, null, 2);
     try {
       await navigator.clipboard.writeText(text);
-      copyStatus.textContent = 'Tokens copiados al portapapeles.';
+      flash('Tokens copiados al portapapeles (formato DTCG).');
     } catch {
-      copyStatus.textContent = 'Listo en consola (clipboard no disponible).';
       console.info('Misty calibrated tokens:\n', text);
+      flash('Portapapeles no disponible: revisa la consola.');
     }
-    setTimeout(() => { copyStatus.textContent = ''; }, 2500);
   });
+
+  applyAccent(DEFAULT_ACCENT);
 }
+
+export { PALETTE_STEPS };

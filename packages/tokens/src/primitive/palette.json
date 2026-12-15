@@ -1,0 +1,270 @@
+{
+  "color": {
+    "white": {
+      "$value": "#FFFFFF",
+      "$type": "color"
+    },
+    "black": {
+      "$value": "#000000",
+      "$type": "color"
+    },
+    "iris": {
+      "1": {
+        "$value": "#F4F6FF",
+        "$type": "color"
+      },
+      "2": {
+        "$value": "#D4DDFF",
+        "$type": "color"
+      },
+      "3": {
+        "$value": "#B5C3FF",
+        "$type": "color"
+      },
+      "4": {
+        "$value": "#98A6F8",
+        "$type": "color"
+      },
+      "5": {
+        "$value": "#7B87F0",
+        "$type": "color"
+      },
+      "6": {
+        "$value": "#5B5CE6",
+        "$type": "color"
+      },
+      "7": {
+        "$value": "#4B48C4",
+        "$type": "color"
+      },
+      "8": {
+        "$value": "#3B34A2",
+        "$type": "color"
+      },
+      "9": {
+        "$value": "#2C2082",
+        "$type": "color"
+      },
+      "10": {
+        "$value": "#1E0C64",
+        "$type": "color"
+      },
+      "$description": "Default Misty accent. Generated from #5B5CE6 (step 6) — do not edit by hand."
+    },
+    "gray": {
+      "1": {
+        "$value": "#F4F7FB",
+        "$type": "color"
+      },
+      "2": {
+        "$value": "#DADFE6",
+        "$type": "color"
+      },
+      "3": {
+        "$value": "#BFC7D2",
+        "$type": "color"
+      },
+      "4": {
+        "$value": "#A3AEBC",
+        "$type": "color"
+      },
+      "5": {
+        "$value": "#8794A6",
+        "$type": "color"
+      },
+      "6": {
+        "$value": "#64748B",
+        "$type": "color"
+      },
+      "7": {
+        "$value": "#515F73",
+        "$type": "color"
+      },
+      "8": {
+        "$value": "#3E4A5C",
+        "$type": "color"
+      },
+      "9": {
+        "$value": "#2D3746",
+        "$type": "color"
+      },
+      "10": {
+        "$value": "#1C2432",
+        "$type": "color"
+      },
+      "$description": "Slate-tinted neutral ramp (text, fills, borders). Generated from #64748B (step 6) — do not edit by hand."
+    },
+    "blue": {
+      "1": {
+        "$value": "#F0F8FF",
+        "$type": "color"
+      },
+      "2": {
+        "$value": "#C9E3FE",
+        "$type": "color"
+      },
+      "3": {
+        "$value": "#A5CCF5",
+        "$type": "color"
+      },
+      "4": {
+        "$value": "#80B4EC",
+        "$type": "color"
+      },
+      "5": {
+        "$value": "#579AE1",
+        "$type": "color"
+      },
+      "6": {
+        "$value": "#0E78D5",
+        "$type": "color"
+      },
+      "7": {
+        "$value": "#0061B4",
+        "$type": "color"
+      },
+      "8": {
+        "$value": "#004B90",
+        "$type": "color"
+      },
+      "9": {
+        "$value": "#00366E",
+        "$type": "color"
+      },
+      "10": {
+        "$value": "#00234C",
+        "$type": "color"
+      },
+      "$description": "Aero blue — info status. Generated from #0E78D5 (step 6) — do not edit by hand."
+    },
+    "green": {
+      "1": {
+        "$value": "#EDFBEF",
+        "$type": "color"
+      },
+      "2": {
+        "$value": "#CFEBD4",
+        "$type": "color"
+      },
+      "3": {
+        "$value": "#AEDAB8",
+        "$type": "color"
+      },
+      "4": {
+        "$value": "#8BC89C",
+        "$type": "color"
+      },
+      "5": {
+        "$value": "#62B57E",
+        "$type": "color"
+      },
+      "6": {
+        "$value": "#0F9D58",
+        "$type": "color"
+      },
+      "7": {
+        "$value": "#007F47",
+        "$type": "color"
+      },
+      "8": {
+        "$value": "#006237",
+        "$type": "color"
+      },
+      "9": {
+        "$value": "#004627",
+        "$type": "color"
+      },
+      "10": {
+        "$value": "#002D17",
+        "$type": "color"
+      },
+      "$description": "Success status. Generated from #0F9D58 (step 6) — do not edit by hand."
+    },
+    "orange": {
+      "1": {
+        "$value": "#FFF4EE",
+        "$type": "color"
+      },
+      "2": {
+        "$value": "#FDDECA",
+        "$type": "color"
+      },
+      "3": {
+        "$value": "#F6C8A9",
+        "$type": "color"
+      },
+      "4": {
+        "$value": "#EEB185",
+        "$type": "color"
+      },
+      "5": {
+        "$value": "#E5985C",
+        "$type": "color"
+      },
+      "6": {
+        "$value": "#D97706",
+        "$type": "color"
+      },
+      "7": {
+        "$value": "#AE5F00",
+        "$type": "color"
+      },
+      "8": {
+        "$value": "#844700",
+        "$type": "color"
+      },
+      "9": {
+        "$value": "#5D3100",
+        "$type": "color"
+      },
+      "10": {
+        "$value": "#381C00",
+        "$type": "color"
+      },
+      "$description": "Warning status. Generated from #D97706 (step 6) — do not edit by hand."
+    },
+    "red": {
+      "1": {
+        "$value": "#FFF4F3",
+        "$type": "color"
+      },
+      "2": {
+        "$value": "#FFD4D0",
+        "$type": "color"
+      },
+      "3": {
+        "$value": "#FFB2AB",
+        "$type": "color"
+      },
+      "4": {
+        "$value": "#F79087",
+        "$type": "color"
+      },
+      "5": {
+        "$value": "#EC695F",
+        "$type": "color"
+      },
+      "6": {
+        "$value": "#DC2626",
+        "$type": "color"
+      },
+      "7": {
+        "$value": "#B90D11",
+        "$type": "color"
+      },
+      "8": {
+        "$value": "#940002",
+        "$type": "color"
+      },
+      "9": {
+        "$value": "#6E0200",
+        "$type": "color"
+      },
+      "10": {
+        "$value": "#4A0200",
+        "$type": "color"
+      },
+      "$description": "Danger status. Generated from #DC2626 (step 6) — do not edit by hand."
+    }
+  }
+}

@@ -1,63 +1,66 @@
-import { BASE_RESET } from '../styles/shared.js';
+import { LitElement, html, css } from 'lit';
+import { reset } from '../styles/shared.js';
 
-const TEMPLATE = document.createElement('template');
-TEMPLATE.innerHTML = `
-  <style>
-    ${BASE_RESET}
+/**
+ * Pill-shaped status label in tinted glass.
+ * @attr {'neutral'|'accent'|'success'|'warning'|'danger'|'info'} variant
+ * @attr {boolean} dot - show a leading status dot
+ */
+export class MistyBadge extends LitElement {
+  static properties = {
+    variant: { reflect: true },
+    dot: { type: Boolean, reflect: true },
+  };
 
-    :host {
-      display: inline-flex;
-      align-items: center;
-      height: 24px;
-      padding: 0 10px;
-      border-radius: var(--misty-radius-pill);
-      font-size: var(--misty-font-size-xs);
-      font-weight: var(--misty-font-weight-semibold);
-      letter-spacing: 0.015em;
-      -webkit-backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-      backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-      box-shadow:
-        0 1px 3px rgba(15, 23, 42, calc(0.08 * var(--misty-glass-shadow-strength))),
-        inset 0 1px 0 rgba(255, 255, 255, var(--misty-glass-specular-opacity));
-    }
+  static styles = [
+    reset,
+    css`
+      :host {
+        --_fg: var(--misty-text-2);
+        --_bg: var(--misty-fill-2);
+        --_bd: var(--misty-border-2);
+        --_dot: var(--misty-text-3);
 
-    :host(:not([variant])),
-    :host([variant="neutral"]) {
-      color: var(--misty-text-secondary);
-      background: rgba(var(--misty-glass-rgb), var(--misty-glass-opacity-base));
-      border: 1px solid rgba(15, 23, 42, 0.12);
-    }
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 22px;
+        padding: 0 10px;
+        border-radius: var(--misty-radius-pill);
+        font-size: var(--misty-font-size-xs);
+        font-weight: var(--misty-font-weight-semibold);
+        letter-spacing: 0.015em;
+        line-height: 1;
+        white-space: nowrap;
+        color: var(--_fg);
+        background: var(--_bg);
+        border: 1px solid var(--_bd);
+        -webkit-backdrop-filter: var(--misty-glass-effect-filter);
+        backdrop-filter: var(--misty-glass-effect-filter);
+      }
 
-    :host([variant="accent"]) {
-      color: color-mix(in srgb, var(--misty-accent-base) 78%, #0F172A);
-      background: rgba(var(--misty-accent-rgb), 0.16);
-      border: 1px solid rgba(var(--misty-accent-rgb), 0.30);
-    }
+      :host([variant='accent']) { --_fg: var(--misty-accent-text); --_bg: var(--misty-accent-light-2); --_bd: var(--misty-accent-light-3); --_dot: var(--misty-accent-6); }
+      :host([variant='success']) { --_fg: var(--misty-success-text); --_bg: var(--misty-success-light-2); --_bd: var(--misty-success-light-3); --_dot: var(--misty-success-6); }
+      :host([variant='warning']) { --_fg: var(--misty-warning-text); --_bg: var(--misty-warning-light-2); --_bd: var(--misty-warning-light-3); --_dot: var(--misty-warning-6); }
+      :host([variant='danger']) { --_fg: var(--misty-danger-text); --_bg: var(--misty-danger-light-2); --_bd: var(--misty-danger-light-3); --_dot: var(--misty-danger-6); }
+      :host([variant='info']) { --_fg: var(--misty-info-text); --_bg: var(--misty-info-light-2); --_bd: var(--misty-info-light-3); --_dot: var(--misty-info-6); }
 
-    :host([variant="success"]) {
-      color: #065F46;
-      background: rgba(var(--misty-color-status-success-rgb), 0.16);
-      border: 1px solid rgba(var(--misty-color-status-success-rgb), 0.30);
-    }
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--_dot);
+      }
+    `,
+  ];
 
-    :host([variant="warning"]) {
-      color: #92400E;
-      background: rgba(var(--misty-color-status-warning-rgb), 0.18);
-      border: 1px solid rgba(var(--misty-color-status-warning-rgb), 0.32);
-    }
-
-    :host([variant="danger"]) {
-      color: #991B1B;
-      background: rgba(var(--misty-color-status-danger-rgb), 0.16);
-      border: 1px solid rgba(var(--misty-color-status-danger-rgb), 0.30);
-    }
-  </style>
-  <slot></slot>
-`;
-
-export class MistyBadge extends HTMLElement {
   constructor() {
     super();
-    this.attachShadow({ mode: 'open' }).appendChild(TEMPLATE.content.cloneNode(true));
+    this.variant = 'neutral';
+    this.dot = false;
+  }
+
+  render() {
+    return html`${this.dot ? html`<span class="dot" aria-hidden="true"></span>` : null}<slot></slot>`;
   }
 }

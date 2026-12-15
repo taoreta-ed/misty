@@ -1,33 +1,92 @@
 # Design Tokens
 
-Los tokens de Misty están organizados en dos niveles dentro de `packages/tokens/src/`:
+Los tokens viven en `packages/tokens/src/` en formato **W3C DTCG** y se compilan con Style Dictionary v4 a `dist/css/tokens.css` (variables `--misty-*`) y `dist/json/tokens.json`.
 
-1. **Tokens Primitivos (`primitive/`)**: Valores puros sin contexto de uso (`color.json`, `dimension.json`, `glass.json`).
-2. **Tokens Semánticos (`semantic/`)**: Intención de diseño mapeada a primitivos (`light.json`, `elevation.json`, `motion.json`, `typography.json`).
+```text
+packages/tokens/
+├── lib/palette.mjs            # Generador de paletas OKLCH (compartido por el build y el lab)
+├── scripts/build-palettes.mjs # Colores base → src/primitive/palette.json
+├── scripts/check-contrast.mjs # Verificación WCAG de texto sobre cristal
+└── src/
+    ├── primitive/  palette.json (generado) · glass.json · dimension.json
+    └── semantic/   light.json · elevation.json · motion.json · typography.json
+```
 
 ---
 
-## Valores Calibrados Actuales (Fase 1 · Modo Claro)
+## 1. Paletas de 10 pasos (estilo Arco)
 
-| Token CSS | Valor por defecto | Descripción |
+Cada familia de color se **genera** desde un único color base, que se convierte en el **paso 6**:
+
+| Pasos | Uso típico |
+| :--- | :--- |
+| 1–2 | Fondos lavados y tintes muy suaves |
+| 3–4 | Bordes de color y estados deshabilitados |
+| 5 | Hover de elementos sólidos |
+| **6** | **Color base**: botones sólidos, toggles, checkboxes |
+| 7 | Estado activo/presionado |
+| 8–10 | Texto de color sobre fondos claros |
+
+Familias actuales (en `scripts/build-palettes.mjs`): `iris` (acento, `#5B5CE6`), `gray` (`#64748B`), `blue` (info), `green` (éxito), `orange` (aviso), `red` (peligro).
+
+> **No edites `palette.json` a mano.** Cambia el color base en `BASES` y ejecuta `pnpm tokens:build`.
+
+---
+
+## 2. Capas semánticas translúcidas
+
+Los componentes **solo** consumen tokens semánticos. A diferencia de Arco, donde los rellenos son grises opacos, en Misty **son colores con alfa**, de modo que los controles se funden con el cristal y con el fondo.
+
+| Grupo | Tokens | Definición |
 | :--- | :--- | :--- |
-| `--misty-glass-opacity-base` | `0.5` | Opacidad base del cristal (nivel 2; nivel 1 y 3 derivan vía `calc()`) |
-| `--misty-glass-blur` | `4px` | Radio de desenfoque *backdrop-filter* |
-| `--misty-glass-saturate` | `145%` | Saturación del fondo detrás del cristal |
-| `--misty-glass-specular-opacity` | `0` | Opacidad del bisel especular superior de `1px` |
-| `--misty-glass-border-opacity` | `0.55` | Opacidad del borde cristalino exterior |
-| `--misty-glass-shadow-strength` | `0.4` | Multiplicador global de sombras Material |
-| `--misty-radius-sm` | `3px` | Radio pequeño (botones, inputs, checkboxes) |
-| `--misty-radius-md` | `4px` | Radio estándar (superficies, tarjetas) |
-| `--misty-radius-lg` | `8px` | Radio amplio para contenedores grandes |
-| `--misty-accent-base` | `#5B5CE6` | Color de acento Iris por defecto |
-| `--misty-accent-rgb` | `91, 92, 230` | Triplete RGB del acento para transparencias |
+| Texto | `--misty-text-1…4` | gray-10 / 9 / 8 / 5 (primario, secundario, terciario, deshabilitado) |
+| Texto sobre acento | `--misty-text-on-accent` | blanco |
+| Rellenos | `--misty-fill-1…4` | gray-10 al 4 / 7 / 11 / 16 % |
+| Bordes | `--misty-border-1…4` | gray-10 al 6 / 10 / 16 / 26 % |
+| Superficies | `--misty-surface-1/2/3/popup` | tinte del cristal a `opacity − 10 %`, `opacity`, `+14 %`, `+30 %` |
+| Campos | `--misty-surface-field`, `--misty-surface-field-focus` | `opacity + 8 %` en reposo, `+36 %` con foco |
+| Acento | `--misty-accent-1…10` | referencia a `iris-1…10` |
+| Tintes de acento | `--misty-accent-light-1…4` | accent-6 al 8 / 14 / 22 / 32 % |
+| Texto de acento | `--misty-accent-text` | iris-8 |
+| Estados | `--misty-{success,warning,danger,info}-6`, `-light-1…4`, `-text` | misma receta que el acento |
+| Foco | `--misty-focus-ring` | accent-6 al 32 % |
+| Material de cristal | `--misty-glass-effect-filter`, `-edge`, `-highlight` | `backdrop-filter`, canto de 1 px e highlight superior |
+| Elevación | `--misty-elevation-1…3` | sombra de 2 capas; su alfa se escala con `--misty-glass-shadow-strength` |
+
+Las transparencias usan `color-mix(in srgb, <color> N%, transparent)`, así que **no hacen falta tripletes RGB**: si cambias un color de la paleta, todos sus tintes se recalculan solos.
 
 ---
 
-## Flujo de Calibración en Vivo
+## 3. Parámetros del cristal (`primitive/glass.json`)
 
-1. Ejecuta `pnpm dev` para abrir el Laboratorio Visual.
-2. Ajusta los sliders del panel **Calibrador**; los cambios actualizan las variables `--misty-*` en `:root` en tiempo real y atraviesan el Shadow DOM de todos los Web Components.
-3. Pulsa **Copiar tokens** para obtener el snapshot JSON y trasladarlo a `packages/tokens/src/`.
-4. Ejecuta `pnpm tokens:build` para regenerar `dist/css/tokens.css` y `dist/json/tokens.json`.
+| Token CSS | Valor | Descripción |
+| :--- | :--- | :--- |
+| `--misty-glass-tint` | `#FFFFFF` | Color lechoso del cristal (en modo oscuro será un tono ahumado) |
+| `--misty-glass-opacity` | `0.5` | Alfa base, que corresponde a `surface-2` |
+| `--misty-glass-blur` | `4px` | Desenfoque del `backdrop-filter` |
+| `--misty-glass-saturate` | `145%` | Realce de saturación del fondo |
+| `--misty-glass-specular` | `0` | Highlight interior superior (borde Aero); `0` = desactivado |
+| `--misty-glass-edge` | `0` | Alfa del canto blanco de 1 px |
+| `--misty-glass-shadow-strength` | `0` | Multiplicador global de las sombras |
+| `--misty-radius-sm / md / lg` | `11 / 15 / 30px` | Controles / superficies / botones |
+
+---
+
+## 4. Contraste garantizado
+
+`pnpm tokens:check` compone cada superficie translúcida sobre seis fondos representativos (blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. Se ejecuta automáticamente dentro de `pnpm build`.
+
+---
+
+## 5. Flujo de calibración
+
+1. `pnpm dev` abre el laboratorio.
+2. Ajusta los sliders y el color de acento: la paleta se regenera en vivo con el mismo `generatePalette()` del build.
+3. **Copiar tokens** genera un snapshot DTCG: copia los valores a `glass.json` y `dimension.json`, y el color base de acento a `BASES.iris` en `build-palettes.mjs`.
+4. `pnpm build` recompila los tokens, verifica el contraste y construye el lab.
+
+---
+
+## Preparado para modo oscuro
+
+Todos los tokens se emiten bajo `:root, [data-theme="light"]`. Un tema oscuro solo necesita un `dark.json` que sobrescriba la capa semántica (por ejemplo `glass.tint` ahumado, `fill` en blanco con alfa y `text` invertido) y una segunda salida con el selector `[data-theme="dark"]`. Los componentes no cambian.

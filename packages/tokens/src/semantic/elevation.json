@@ -1,28 +1,14 @@
 {
   "elevation": {
+    "$description": "Two-layer Material shadows (ambient + contact). Alphas scale with glass.shadow-strength.",
     "1": {
-      "ambient-y": { "$value": "2px", "$type": "dimension" },
-      "ambient-blur": { "$value": "8px", "$type": "dimension" },
-      "ambient-alpha": { "$value": 0.08, "$type": "number" },
-      "contact-y": { "$value": "1px", "$type": "dimension" },
-      "contact-blur": { "$value": "2px", "$type": "dimension" },
-      "contact-alpha": { "$value": 0.06, "$type": "number" }
+      "$value": "0 2px 8px color-mix(in srgb, {color.gray.10} calc(8% * {glass.shadow-strength}), transparent), 0 1px 2px color-mix(in srgb, {color.gray.10} calc(6% * {glass.shadow-strength}), transparent)"
     },
     "2": {
-      "ambient-y": { "$value": "8px", "$type": "dimension" },
-      "ambient-blur": { "$value": "24px", "$type": "dimension" },
-      "ambient-alpha": { "$value": 0.12, "$type": "number" },
-      "contact-y": { "$value": "2px", "$type": "dimension" },
-      "contact-blur": { "$value": "6px", "$type": "dimension" },
-      "contact-alpha": { "$value": 0.08, "$type": "number" }
+      "$value": "0 8px 24px color-mix(in srgb, {color.gray.10} calc(12% * {glass.shadow-strength}), transparent), 0 2px 6px color-mix(in srgb, {color.gray.10} calc(8% * {glass.shadow-strength}), transparent)"
     },
     "3": {
-      "ambient-y": { "$value": "18px", "$type": "dimension" },
-      "ambient-blur": { "$value": "42px", "$type": "dimension" },
-      "ambient-alpha": { "$value": 0.16, "$type": "number" },
-      "contact-y": { "$value": "4px", "$type": "dimension" },
-      "contact-blur": { "$value": "10px", "$type": "dimension" },
-      "contact-alpha": { "$value": 0.1, "$type": "number" }
+      "$value": "0 18px 42px color-mix(in srgb, {color.gray.10} calc(16% * {glass.shadow-strength}), transparent), 0 4px 10px color-mix(in srgb, {color.gray.10} calc(10% * {glass.shadow-strength}), transparent)"
     }
   }
 }

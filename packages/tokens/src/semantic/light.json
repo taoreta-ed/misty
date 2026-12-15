@@ -1,20 +1,251 @@
 {
   "text": {
-    "primary": { "$value": "{color.neutral.mist-900}", "$type": "color" },
-    "secondary": { "$value": "{color.neutral.mist-700}", "$type": "color" },
-    "muted": { "$value": "{color.neutral.mist-500}", "$type": "color" },
-    "on-accent": { "$value": "{color.neutral.snow}", "$type": "color" }
+    "$description": "Arco-style text levels: 1 primary, 2 secondary, 3 tertiary/placeholder, 4 disabled",
+    "1": {
+      "$value": "{color.gray.10}",
+      "$type": "color"
+    },
+    "2": {
+      "$value": "{color.gray.9}",
+      "$type": "color"
+    },
+    "3": {
+      "$value": "{color.gray.8}",
+      "$type": "color"
+    },
+    "4": {
+      "$value": "{color.gray.5}",
+      "$type": "color"
+    },
+    "on-accent": {
+      "$value": "{color.white}",
+      "$type": "color"
+    }
   },
-  "accent": {
-    "base": { "$value": "{color.iris.iris-500}", "$type": "color" },
-    "rgb": { "$value": "{color.iris.iris-rgb}", "$type": "string" },
-    "hover": { "$value": "{color.iris.iris-600}", "$type": "color" },
-    "active": { "$value": "{color.iris.iris-700}", "$type": "color" }
-  },
-  "focus": {
-    "ring": { "$value": "rgba(91, 92, 230, 0.30)", "$type": "string" }
+  "fill": {
+    "$description": "Translucent neutral fills for controls, hovers and pressed states (Arco fill-1..4, as alpha)",
+    "1": {
+      "$value": "color-mix(in srgb, {color.gray.10} 4%, transparent)"
+    },
+    "2": {
+      "$value": "color-mix(in srgb, {color.gray.10} 7%, transparent)"
+    },
+    "3": {
+      "$value": "color-mix(in srgb, {color.gray.10} 11%, transparent)"
+    },
+    "4": {
+      "$value": "color-mix(in srgb, {color.gray.10} 16%, transparent)"
+    }
   },
   "border": {
-    "outer": { "$value": "rgba(15, 23, 42, 0.12)", "$type": "string" }
+    "$description": "Translucent neutral strokes, from hairline dividers (1) to strong outlines (4)",
+    "1": {
+      "$value": "color-mix(in srgb, {color.gray.10} 6%, transparent)"
+    },
+    "2": {
+      "$value": "color-mix(in srgb, {color.gray.10} 10%, transparent)"
+    },
+    "3": {
+      "$value": "color-mix(in srgb, {color.gray.10} 16%, transparent)"
+    },
+    "4": {
+      "$value": "color-mix(in srgb, {color.gray.10} 26%, transparent)"
+    }
+  },
+  "surface": {
+    "$description": "Frosted glass layers. 1 = grouping anchor, 2 = cards, 3 = floating panels, popup = menus/dialogs, field = text inputs",
+    "1": {
+      "$value": "color-mix(in srgb, {glass.tint} clamp(0%, calc({glass.opacity} * 100% - 10%), 100%), transparent)"
+    },
+    "2": {
+      "$value": "color-mix(in srgb, {glass.tint} clamp(0%, calc({glass.opacity} * 100%), 100%), transparent)"
+    },
+    "3": {
+      "$value": "color-mix(in srgb, {glass.tint} clamp(0%, calc({glass.opacity} * 100% + 14%), 100%), transparent)"
+    },
+    "popup": {
+      "$value": "color-mix(in srgb, {glass.tint} clamp(0%, calc({glass.opacity} * 100% + 30%), 100%), transparent)"
+    },
+    "field": {
+      "$value": "color-mix(in srgb, {glass.tint} clamp(0%, calc({glass.opacity} * 100% + 8%), 100%), transparent)"
+    },
+    "field-focus": {
+      "$value": "color-mix(in srgb, {glass.tint} clamp(0%, calc({glass.opacity} * 100% + 36%), 100%), transparent)"
+    }
+  },
+  "glass-effect": {
+    "filter": {
+      "$value": "blur({glass.blur}) saturate({glass.saturate})",
+      "$description": "Use as backdrop-filter"
+    },
+    "edge": {
+      "$value": "color-mix(in srgb, {color.white} calc({glass.edge} * 100%), transparent)",
+      "$description": "1px outer glass edge"
+    },
+    "highlight": {
+      "$value": "color-mix(in srgb, {color.white} calc({glass.specular} * 100%), transparent)",
+      "$description": "1px inner top highlight"
+    }
+  },
+  "accent": {
+    "1": {
+      "$value": "{color.iris.1}",
+      "$type": "color"
+    },
+    "2": {
+      "$value": "{color.iris.2}",
+      "$type": "color"
+    },
+    "3": {
+      "$value": "{color.iris.3}",
+      "$type": "color"
+    },
+    "4": {
+      "$value": "{color.iris.4}",
+      "$type": "color"
+    },
+    "5": {
+      "$value": "{color.iris.5}",
+      "$type": "color"
+    },
+    "6": {
+      "$value": "{color.iris.6}",
+      "$type": "color"
+    },
+    "7": {
+      "$value": "{color.iris.7}",
+      "$type": "color"
+    },
+    "8": {
+      "$value": "{color.iris.8}",
+      "$type": "color"
+    },
+    "9": {
+      "$value": "{color.iris.9}",
+      "$type": "color"
+    },
+    "10": {
+      "$value": "{color.iris.10}",
+      "$type": "color"
+    },
+    "light": {
+      "$description": "Translucent accent tints (Arco primary-light-1..4) for tinted buttons, selection and badges",
+      "1": {
+        "$value": "color-mix(in srgb, {accent.6} 8%, transparent)"
+      },
+      "2": {
+        "$value": "color-mix(in srgb, {accent.6} 14%, transparent)"
+      },
+      "3": {
+        "$value": "color-mix(in srgb, {accent.6} 22%, transparent)"
+      },
+      "4": {
+        "$value": "color-mix(in srgb, {accent.6} 32%, transparent)"
+      }
+    },
+    "text": {
+      "$value": "{color.iris.8}",
+      "$type": "color",
+      "$description": "Accent-colored text on light/tinted backgrounds"
+    }
+  },
+  "focus-ring": {
+    "$value": "color-mix(in srgb, {accent.6} 32%, transparent)"
+  },
+  "success": {
+    "6": {
+      "$value": "{color.green.6}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.green.8}",
+      "$type": "color"
+    },
+    "light": {
+      "1": {
+        "$value": "color-mix(in srgb, {success.6} 8%, transparent)"
+      },
+      "2": {
+        "$value": "color-mix(in srgb, {success.6} 14%, transparent)"
+      },
+      "3": {
+        "$value": "color-mix(in srgb, {success.6} 22%, transparent)"
+      },
+      "4": {
+        "$value": "color-mix(in srgb, {success.6} 32%, transparent)"
+      }
+    }
+  },
+  "warning": {
+    "6": {
+      "$value": "{color.orange.6}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.orange.8}",
+      "$type": "color"
+    },
+    "light": {
+      "1": {
+        "$value": "color-mix(in srgb, {warning.6} 8%, transparent)"
+      },
+      "2": {
+        "$value": "color-mix(in srgb, {warning.6} 14%, transparent)"
+      },
+      "3": {
+        "$value": "color-mix(in srgb, {warning.6} 22%, transparent)"
+      },
+      "4": {
+        "$value": "color-mix(in srgb, {warning.6} 32%, transparent)"
+      }
+    }
+  },
+  "danger": {
+    "6": {
+      "$value": "{color.red.6}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.red.8}",
+      "$type": "color"
+    },
+    "light": {
+      "1": {
+        "$value": "color-mix(in srgb, {danger.6} 8%, transparent)"
+      },
+      "2": {
+        "$value": "color-mix(in srgb, {danger.6} 14%, transparent)"
+      },
+      "3": {
+        "$value": "color-mix(in srgb, {danger.6} 22%, transparent)"
+      },
+      "4": {
+        "$value": "color-mix(in srgb, {danger.6} 32%, transparent)"
+      }
+    }
+  },
+  "info": {
+    "6": {
+      "$value": "{color.blue.6}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.blue.8}",
+      "$type": "color"
+    },
+    "light": {
+      "1": {
+        "$value": "color-mix(in srgb, {info.6} 8%, transparent)"
+      },
+      "2": {
+        "$value": "color-mix(in srgb, {info.6} 14%, transparent)"
+      },
+      "3": {
+        "$value": "color-mix(in srgb, {info.6} 22%, transparent)"
+      },
+      "4": {
+        "$value": "color-mix(in srgb, {info.6} 32%, transparent)"
+      }
+    }
   }
 }

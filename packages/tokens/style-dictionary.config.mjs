@@ -1,8 +1,14 @@
 import StyleDictionary from 'style-dictionary';
 
+/**
+ * Light theme is the default (`:root`) and can also be scoped with `[data-theme="light"]`.
+ * A future dark theme only needs `src/themes/dark.json` + one more file entry with
+ * `selector: '[data-theme="dark"]'` that overrides the semantic layer.
+ */
 const config = {
   source: ['src/**/*.json'],
   usesDtcg: true,
+  log: { verbosity: 'default' },
   platforms: {
     css: {
       transformGroup: 'css',
@@ -14,6 +20,7 @@ const config = {
           format: 'css/variables',
           options: {
             outputReferences: true,
+            selector: ':root, [data-theme="light"]',
           },
         },
       ],
@@ -28,8 +35,8 @@ const config = {
         },
       ],
     },
-    // Future Phase: Register a `rust` platform here to generate `dist/rust/tokens.rs`
-    // (e.g., pub const GLASS_OPACITY_BASE: f32 = ...; for iced / GPUI / Slint).
+    // Phase 4: register a `rust` platform + custom format here to emit `dist/rust/tokens.rs`
+    // (e.g. `pub const IRIS_6: Color = rgb(0x5B5CE6);`) for iced / GPUI / Slint.
   },
 };
 

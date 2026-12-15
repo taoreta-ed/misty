@@ -1,161 +1,109 @@
-import { BASE_RESET } from '../styles/shared.js';
+import { html, css } from 'lit';
+import { MistyCheckable } from '../base/checkable.js';
+import { reset, motion, focusRing } from '../styles/shared.js';
 
-const TEMPLATE = document.createElement('template');
-TEMPLATE.innerHTML = `
-  <style>
-    ${BASE_RESET}
+/**
+ * Binary switch (`role="switch"`) with a glass track and a flat knob.
+ * @attr checked, label, name, value, required, disabled
+ * @fires input, change
+ */
+export class MistyToggle extends MistyCheckable {
+  static toggleKeys = [' ', 'Enter'];
 
-    :host {
-      display: inline-flex;
-      align-items: center;
-      user-select: none;
-    }
+  static styles = [
+    reset,
+    motion,
+    focusRing,
+    css`
+      :host {
+        display: inline-flex;
+        user-select: none;
+      }
 
-    .control {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--misty-space-3);
-      cursor: pointer;
-      outline: none;
-    }
+      .control {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--misty-space-3);
+        cursor: pointer;
+        outline: none;
+      }
 
-    :host([disabled]) .control {
-      opacity: 0.48;
-      cursor: not-allowed;
-    }
+      :host([disabled]) .control,
+      .control[aria-disabled='true'] {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
 
-    .track {
-      position: relative;
-      width: 46px;
-      height: 26px;
-      border-radius: var(--misty-radius-pill);
-      background: rgba(var(--misty-glass-rgb), max(0.35, calc(var(--misty-glass-opacity-base) - 0.15)));
-      -webkit-backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-      backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-      border: 1px solid rgba(255, 255, 255, calc(var(--misty-glass-border-opacity) * 0.7));
-      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08);
-      transition:
-        transform var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
-        background var(--misty-motion-duration-normal) var(--misty-motion-easing-standard),
-        border-color var(--misty-motion-duration-normal) var(--misty-motion-easing-standard),
-        box-shadow var(--misty-motion-duration-normal) var(--misty-motion-easing-standard);
-    }
+      .track {
+        position: relative;
+        flex: none;
+        width: 40px;
+        height: 22px;
+        border-radius: var(--misty-radius-pill);
+        background: var(--misty-fill-3);
+        border: 1px solid var(--misty-border-2);
+        -webkit-backdrop-filter: var(--misty-glass-effect-filter);
+        backdrop-filter: var(--misty-glass-effect-filter);
+        transition: var(--_transition);
+      }
 
-    .thumb {
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      transition:
-        transform var(--misty-motion-duration-normal) var(--misty-motion-easing-standard),
-        background var(--misty-motion-duration-normal) var(--misty-motion-easing-standard),
-        border-color var(--misty-motion-duration-normal) var(--misty-motion-easing-standard);
-    }
+      .control:hover:not([aria-disabled='true']) .track {
+        background: var(--misty-fill-4);
+      }
 
-    .control:hover:not([aria-disabled="true"]) .track {
-      transform: translateY(-1px);
-    }
+      .thumb {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--misty-color-white);
+        box-shadow: var(--misty-elevation-1), 0 0 0 1px var(--misty-border-2);
+        transition: transform var(--_normal) var(--_ease);
+      }
 
-    .control:active:not([aria-disabled="true"]) .track {
-      transform: translateY(0px);
-    }
+      :host([checked]) .track {
+        background: var(--misty-accent-6);
+        border-color: transparent;
+      }
 
-    :host([checked]) .track {
-      background: rgba(var(--misty-accent-rgb), 0.18);
-      border-color: rgba(var(--misty-accent-rgb), 0.36);
-      box-shadow: 0 0 0 1px rgba(var(--misty-accent-rgb), 0.08);
-    }
+      :host([checked]) .control:hover:not([aria-disabled='true']) .track {
+        background: var(--misty-accent-5);
+      }
 
-    :host([checked]) .thumb {
-      transform: translateX(20px);
-      background: var(--misty-accent-base);
-      border-color: transparent;
-    }
+      :host([checked]) .thumb {
+        transform: translateX(18px);
+        box-shadow: var(--misty-elevation-1);
+      }
 
-    .control:focus-visible .track {
-      box-shadow:
-        0 0 0 3px rgba(var(--misty-accent-rgb), 0.32),
-        inset 0 1px 2px rgba(15, 23, 42, 0.12);
-    }
+      .control:focus-visible .track {
+        box-shadow: var(--_focus-ring);
+      }
 
-    .label-text {
-      font-size: var(--misty-font-size-md);
-      color: var(--misty-text-primary);
-    }
+      .label {
+        font-size: var(--misty-font-size-md);
+        color: var(--misty-text-1);
+      }
+    `,
+  ];
 
-    .label-text:empty {
-      display: none;
-    }
-  </style>
-  <div class="control" role="switch" tabindex="0" aria-checked="false">
-    <div class="track">
-      <div class="thumb"></div>
-    </div>
-    <span class="label-text" id="label"></span>
-  </div>
-`;
-
-export class MistyToggle extends HTMLElement {
-  static get observedAttributes() {
-    return ['checked', 'label', 'disabled'];
-  }
-
-  constructor() {
-    super();
-    this.attachShadow({ mode: 'open' }).appendChild(TEMPLATE.content.cloneNode(true));
-    this._control = this.shadowRoot.querySelector('.control');
-    this._label = this.shadowRoot.getElementById('label');
-    this._toggle = this._toggle.bind(this);
-    this._onKeyDown = this._onKeyDown.bind(this);
-  }
-
-  connectedCallback() {
-    this._sync();
-    this._control.addEventListener('click', this._toggle);
-    this._control.addEventListener('keydown', this._onKeyDown);
-  }
-
-  disconnectedCallback() {
-    this._control.removeEventListener('click', this._toggle);
-    this._control.removeEventListener('keydown', this._onKeyDown);
-  }
-
-  attributeChangedCallback() {
-    if (this._control) this._sync();
-  }
-
-  get checked() {
-    return this.hasAttribute('checked');
-  }
-
-  set checked(val) {
-    if (val) this.setAttribute('checked', '');
-    else this.removeAttribute('checked');
-  }
-
-  _toggle() {
-    if (this.hasAttribute('disabled')) return;
-    this.checked = !this.checked;
-    this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
-  }
-
-  _onKeyDown(e) {
-    if (e.key === ' ' || e.key === 'Enter') {
-      e.preventDefault();
-      this._toggle();
-    }
-  }
-
-  _sync() {
-    const isChecked = this.hasAttribute('checked');
-    const isDisabled = this.hasAttribute('disabled');
-    this._control.setAttribute('aria-checked', String(isChecked));
-    this._control.setAttribute('aria-disabled', String(isDisabled));
-    this._control.tabIndex = isDisabled ? -1 : 0;
-    this._label.textContent = this.getAttribute('label') || '';
+  render() {
+    return html`
+      <div
+        class="control"
+        role="switch"
+        tabindex=${this.isDisabled ? -1 : 0}
+        aria-checked=${String(this.checked)}
+        aria-disabled=${String(this.isDisabled)}
+        aria-required=${String(this.required)}
+        @click=${this.toggle}
+        @keydown=${this.handleKeyDown}
+      >
+        <span class="track"><span class="thumb"></span></span>
+        <span class="label" id="label" ?hidden=${!this.label}>${this.label}</span>
+        <slot></slot>
+      </div>
+    `;
   }
 }

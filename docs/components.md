@@ -1,83 +1,80 @@
-# Especificación de Componentes (Fase 1)
+# Especificación de componentes
 
-Esta especificación describe el contrato visual y funcional de cada componente de forma **agnóstica a la tecnología**, junto con su implementación actual en Web Components (`@misty/web`).
+Contrato **agnóstico a la tecnología** de cada componente, junto con su implementación en `@misty/web` (Web Components con [Lit](https://lit.dev)).
+
+Reglas comunes:
+- Solo consumen tokens semánticos (`--misty-text-*`, `--misty-fill-*`, `--misty-surface-*`, …). Nada de colores fijos.
+- Los controles de formulario son **form-associated** (`ElementInternals`): participan en `<form>`, `FormData`, `reset`, validación nativa y en el `disabled` de un `<fieldset>`.
+- El foco visible usa `--misty-focus-ring`. Se respeta `prefers-reduced-motion`.
+- Los eventos `input` y `change` atraviesan el Shadow DOM (`composed: true`).
 
 ---
 
-## 1. Surface (`<misty-surface>`)
-Contenedor base de cristal esmerilado con jerarquía física.
+## Surface: `<misty-surface>`
+Contenedor de cristal esmerilado.
 
-- **Atributos / Props:**
-  - `elevation`: `"1" | "2" | "3"` (por defecto `"2"`). Nivel 1 es el ancla ligera para agrupar contenido; Nivel 3 se reserva para paneles flotantes.
-  - `padding`: `"none" | "sm" | "md" | "lg"` (por defecto `"md"`).
-  - `interactive`: booleano opcional que habilita respuesta suave al cursor.
+| Atributo | Valores | Por defecto |
+| :--- | :--- | :--- |
+| `elevation` | `1` ancla de agrupación · `2` tarjeta · `3` panel flotante | `2` |
+| `padding` | `none` · `sm` · `md` · `lg` | `md` |
+| `interactive` | booleano. En hover se densifica a surface-3 y gana sombra, **sin desplazarse**. | — |
+
+CSS part: `surface`.
+
+---
+
+## Button: `<misty-button>`
+
+| Atributo | Valores | Por defecto |
+| :--- | :--- | :--- |
+| `variant` | `primary` sólido (accent-6, texto blanco) · `tinted` cristal tintado (accent-light) · `glass` cristal neutro · `ghost` transparente | `primary` |
+| `size` | `sm` (28 px) · `md` (36 px) · `lg` (44 px) | `md` |
+| `type` | `button` · `submit` · `reset`. Actúa sobre el `<form>` padre. | `button` |
+| `name`, `value` | Con `type="submit"`, se añaden a `FormData` | — |
+| `disabled` | booleano | — |
+
+Jerarquía recomendada: **una** acción `primary` por vista, `tinted` para acciones secundarias destacadas, `glass` o `ghost` para el resto. Onda *ripple* suave al pulsar. CSS part: `button`.
+
+---
+
+## Input: `<misty-input>`
+
+Atributos: `label`, `placeholder`, `value`, `helper`, `error`, `type`, `name`, `required`, `disabled`, `autocomplete`.
+
+- El `<label>` está vinculado al `<input>` interno. El `helper` o el `error` se exponen mediante `aria-describedby`.
+- Con `error`, el campo queda en `aria-invalid="true"` y reporta `customError` en su `validity`.
+- Al recibir foco, el cristal pasa de `surface-field` a `surface-field-focus` (más opaco) para priorizar la lectura.
+- CSS parts: `field`, `input`.
+
+---
+
+## Toggle: `<misty-toggle>`
+Interruptor (`role="switch"`). Atributos: `checked`, `label`, `name`, `value` (por defecto `on`), `required`, `disabled`.
+Teclado: `Space` y `Enter`. Pista translúcida (`fill-3`) que se vuelve sólida (`accent-6`) al activarse.
+
+## Checkbox: `<misty-checkbox>`
+Casilla (`role="checkbox"`). Mismos atributos que el toggle, más `indeterminate` (`aria-checked="mixed"`; al hacer clic se resuelve a `checked`).
+Teclado: `Space`.
+
+Ambos comparten la clase base `MistyCheckable`.
+
+---
+
+## Badge: `<misty-badge>`
+Etiqueta tipo píldora en cristal tintado.
+
+| Atributo | Valores |
+| :--- | :--- |
+| `variant` | `neutral` (por defecto) · `accent` · `info` · `success` · `warning` · `danger` |
+| `dot` | booleano: muestra un punto de estado |
+
+Receta de color: fondo `*-light-2`, borde `*-light-3` y texto `*-text`.
 
 ```html
-<misty-surface elevation="1" padding="md">
-  Contenido agrupado en cristal ligero
-</misty-surface>
+<misty-badge variant="success" dot>Listo</misty-badge>
 ```
 
 ---
 
-## 2. Button (`<misty-button>`)
-Acción interactiva con superficie plana (tintada o cristal) y onda *ripple* suave al hacer clic.
-
-- **Atributos / Props:**
-  - `variant`: `"primary" | "glass" | "ghost"` (por defecto `"primary"`).
-    - `primary`: cristal tintado plano con `--misty-accent-rgb` y texto blanco de alto contraste.
-    - `glass`: cristal neutro equivalente a Elevation 1.
-    - `ghost`: transparente en reposo, revela cristal ligero en `:hover`.
-  - `size`: `"sm" | "md" | "lg"` (por defecto `"md"`).
-  - `disabled`: booleano.
-  - `type`: `"button" | "submit" | "reset"`.
-
-```html
-<misty-button variant="primary" size="md">Guardar</misty-button>
-<misty-button variant="glass">Cancelar</misty-button>
-```
-
----
-
-## 3. Input (`<misty-input>`)
-Campo de texto ligeramente rehundido en cristal esmerilado; aumenta su opacidad al recibir foco para maximizar legibilidad.
-
-- **Atributos / Props:** `label`, `placeholder`, `value`, `helper`, `error`, `disabled`, `type`.
-- **Eventos:** `input`, `change` (con `composed: true`).
-
-```html
-<misty-input
-  label="Nombre del proyecto"
-  placeholder="ej. Misty Shell"
-  helper="Texto de ayuda opcional"
-></misty-input>
-```
-
----
-
-## 4. Toggle (`<misty-toggle>`)
-Interruptor binario accesible (`role="switch"`) con pista de cristal y perilla plana elevada.
-
-- **Atributos / Props:** `checked`, `label`, `disabled`.
-- **Teclado:** `Space` o `Enter` alternan el estado.
-- **Eventos:** `change`.
-
----
-
-## 5. Checkbox (`<misty-checkbox>`)
-Casilla de verificación accesible (`role="checkbox"`) con relleno plano tintado al activarse.
-
-- **Atributos / Props:** `checked`, `label`, `disabled`.
-- **Teclado:** `Space` alterna el estado.
-- **Eventos:** `change`.
-
----
-
-## 6. Badge (`<misty-badge>`)
-Etiqueta tipo píldora en cristal tintado plano con borde fino y alto contraste.
-
-- **Variantes:** `"neutral" | "accent" | "success" | "warning" | "danger"`.
-
-```html
-<misty-badge variant="accent">En vivo</misty-badge>
-```
+## Extender el sistema
+Para crear un control nuevo, extiende `MistyFormControl` (o `MistyCheckable` si es binario), exportados desde `@misty/web`, y reutiliza los estilos `reset`, `motion`, `glass` y `focusRing` de `src/styles/shared.js`.
