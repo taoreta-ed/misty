@@ -51,6 +51,11 @@
       "semibold": {
         "$value": 600,
         "$type": "fontWeight"
+      },
+      "bold": {
+        "$value": 700,
+        "$type": "fontWeight",
+        "$description": "Compact uppercase labels (badges) need extra weight in Figtree"
       }
     }
   }

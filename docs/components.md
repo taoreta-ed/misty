@@ -63,7 +63,7 @@ Ambos comparten la clase base `MistyCheckable`.
 ---
 
 ## Badge: `<misty-badge>`
-Etiqueta compacta tipo píldora en cristal tintado: 20 px de alto, texto en mayúsculas de 11 px (`--misty-font-size-2xs`) con espaciado de 0.06em. Su forma y tipografía la distinguen de un botón.
+Etiqueta compacta tipo píldora en cristal tintado: 20 px de alto, texto en mayúsculas de 11 px (`--misty-font-size-2xs`) en peso 700 (`--misty-font-weight-bold`) con espaciado de 0.06em. Su forma y tipografía la distinguen de un botón.
 
 | Atributo | Valores |
 | :--- | :--- |

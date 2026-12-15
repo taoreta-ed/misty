@@ -31,7 +31,7 @@ export class MistyBadge extends LitElement {
         border-radius: var(--misty-radius-pill);
         /* Compact uppercase label: reads as metadata, never as a clickable action. */
         font-size: var(--misty-font-size-2xs);
-        font-weight: var(--misty-font-weight-semibold);
+        font-weight: var(--misty-font-weight-bold);
         text-transform: uppercase;
         letter-spacing: 0.06em;
         line-height: 1;
