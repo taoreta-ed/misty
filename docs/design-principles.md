@@ -7,7 +7,7 @@ Misty busca una interfaz luminosa, serena y legible: superficies translúcidas c
 ## Pilares visuales
 
 1. **Cristal ligero y esmerilado (*Crisp Light Frost*)**
-   Las superficies dejan respirar el fondo (`glass.opacity` 0.5, blur 4 px y saturación 145 %), con esquinas generosas (radio 15 px en superficies y 30 px, tipo píldora, en botones) y sin canto blanco (`glass.edge: 0`). Hay cuatro densidades (`surface-1/2/3/popup`) que suben en escalones fijos desde la opacidad base, así que un solo parámetro recalibra todo el sistema.
+   Las superficies dejan respirar el fondo (`glass.opacity` 0.5, blur 4 px y saturación 145 %), con esquinas generosas (radio 15 px en superficies y 30 px, tipo píldora, en botones) y sin canto blanco (`glass.edge: 0`). Un contorno oscuro casi imperceptible (`glass.outline`) separa los paneles del fondo; se puede desactivar desde el calibrador. Hay cuatro densidades (`surface-1/2/3/popup`) que suben en escalones fijos desde la opacidad base, así que un solo parámetro recalibra todo el sistema.
 
 2. **Color en capas translúcidas (*Layered Translucent Color*)**
    Inspirado en Arco: cada color nace de una **paleta de 10 pasos** y se aplica en niveles semánticos (`fill-1…4`, `border-1…4`, `accent-light-1…4`). En Misty esos niveles **son alfa, no grises opacos**: un hover o un botón tintado se ven como una veladura sobre el cristal, nunca como un parche sólido.

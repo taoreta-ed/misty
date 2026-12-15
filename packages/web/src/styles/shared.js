@@ -50,7 +50,7 @@ export const glass = css`
     -webkit-backdrop-filter: var(--misty-glass-effect-filter);
     backdrop-filter: var(--misty-glass-effect-filter);
     border: 1px solid var(--misty-glass-effect-edge);
-    box-shadow: var(--_shadow, none), inset 0 1px 0 var(--misty-glass-effect-highlight), 0 0 0 1px var(--misty-border-1);
+    box-shadow: var(--_shadow, none), inset 0 1px 0 var(--misty-glass-effect-highlight), 0 0 0 1px var(--misty-glass-effect-outline);
   }
 `;
 

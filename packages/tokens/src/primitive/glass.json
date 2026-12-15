@@ -30,6 +30,11 @@
       "$type": "number",
       "$description": "Alpha of the crisp white 1px glass edge"
     },
+    "outline": {
+      "$value": 1,
+      "$type": "number",
+      "$description": "Dark 1px outline that separates panels from the backdrop. 1 = on, 0 = off."
+    },
     "shadow-strength": {
       "$value": 0,
       "$type": "number",

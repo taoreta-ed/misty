@@ -135,6 +135,16 @@ export function initCalibrator({ onAccentChange } = {}) {
     setSlider(def, def.defaultValue);
   }
 
+  // Panel outline: binary, so it is a switch rather than a slider.
+  const outlineToggle = document.getElementById('toggle-outline');
+  const outlineDefault = tokens.GlassOutline !== 0;
+  function setOutline(on) {
+    outlineToggle.checked = on;
+    set('--misty-glass-outline', on ? 1 : 0);
+  }
+  outlineToggle.addEventListener('change', () => setOutline(outlineToggle.checked));
+  setOutline(outlineDefault);
+
   function applyAccent(hex) {
     accent = hex.toUpperCase();
     const ramp = generatePalette(accent);
@@ -161,6 +171,7 @@ export function initCalibrator({ onAccentChange } = {}) {
 
   document.getElementById('btn-reset').addEventListener('click', () => {
     for (const def of SLIDERS) setSlider(def, def.defaultValue);
+    setOutline(outlineDefault);
     applyAccent(DEFAULT_ACCENT);
     flash('Valores restaurados.');
   });
@@ -176,6 +187,7 @@ export function initCalibrator({ onAccentChange } = {}) {
         for (const [k, r] of Object.entries(def.radii(value))) snapshot.radius[k] = { $value: `${r}px` };
       }
     }
+    snapshot.glass.outline = { $value: outlineToggle.checked ? 1 : 0 };
     snapshot.$palette = {
       $description: 'Pon este color como base de "iris" en packages/tokens/scripts/build-palettes.mjs',
       iris: accent,

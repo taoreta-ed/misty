@@ -50,7 +50,7 @@ Los componentes **solo** consumen tokens semánticos. A diferencia de Arco, dond
 | Texto de acento | `--misty-accent-text` | iris-8 |
 | Estados | `--misty-{success,warning,danger,info}-6`, `-light-1…4`, `-text` | misma receta que el acento |
 | Foco | `--misty-focus-ring` | accent-6 al 32 % |
-| Material de cristal | `--misty-glass-effect-filter`, `-edge`, `-highlight` | `backdrop-filter`, canto de 1 px e highlight superior |
+| Material de cristal | `--misty-glass-effect-filter`, `-edge`, `-highlight`, `-outline` | `backdrop-filter`, canto blanco de 1 px, highlight superior y contorno oscuro |
 | Elevación | `--misty-elevation-1…3` | sombra de 2 capas; su alfa se escala con `--misty-glass-shadow-strength` |
 
 Las transparencias usan `color-mix(in srgb, <color> N%, transparent)`, así que **no hacen falta tripletes RGB**: si cambias un color de la paleta, todos sus tintes se recalculan solos.
@@ -67,6 +67,7 @@ Las transparencias usan `color-mix(in srgb, <color> N%, transparent)`, así que 
 | `--misty-glass-saturate` | `145%` | Realce de saturación del fondo |
 | `--misty-glass-specular` | `0` | Highlight interior superior (borde Aero); `0` = desactivado |
 | `--misty-glass-edge` | `0` | Alfa del canto blanco de 1 px |
+| `--misty-glass-outline` | `1` | Contorno oscuro de 1 px que separa los paneles del fondo (`1` = activado, `0` = desactivado) |
 | `--misty-glass-shadow-strength` | `0` | Multiplicador global de las sombras |
 | `--misty-radius-sm / md / lg` | `11 / 15 / 30px` | Controles / superficies / botones |
 

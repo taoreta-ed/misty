@@ -430,6 +430,11 @@ input[type='range'] {
   cursor: pointer;
 }
 
+.switch-group {
+  margin-bottom: 16px;
+  font-size: var(--misty-font-size-xs);
+}
+
 .accent-group {
   display: flex;
   flex-direction: column;

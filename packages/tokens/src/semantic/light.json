@@ -85,6 +85,10 @@
     "highlight": {
       "$value": "color-mix(in srgb, {color.white} calc({glass.specular} * 100%), transparent)",
       "$description": "1px inner top highlight"
+    },
+    "outline": {
+      "$value": "color-mix(in srgb, {color.gray.10} calc(6% * {glass.outline}), transparent)",
+      "$description": "1px dark outline around glass panels (border-1 strength, scaled by glass.outline)"
     }
   },
   "accent": {
