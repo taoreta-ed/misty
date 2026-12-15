@@ -12,6 +12,11 @@
       }
     },
     "size": {
+      "2xs": {
+        "$value": "11px",
+        "$type": "dimension",
+        "$description": "Compact uppercase labels (badges)"
+      },
       "xs": {
         "$value": "12px",
         "$type": "dimension"

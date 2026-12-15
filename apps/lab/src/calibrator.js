@@ -27,6 +27,7 @@ const SLIDERS = [
     max: 32,
     step: 1,
     defaultValue: px(tokens.GlassBlur),
+    unit: 'px',
     format: (v) => `${v}px`,
     apply: (v, set) => set('--misty-glass-blur', `${v}px`),
     token: ['glass', 'blur'],
@@ -38,6 +39,7 @@ const SLIDERS = [
     max: 200,
     step: 5,
     defaultValue: px(tokens.GlassSaturate),
+    unit: '%',
     format: (v) => `${v}%`,
     apply: (v, set) => set('--misty-glass-saturate', `${v}%`),
     token: ['glass', 'saturate'],
@@ -74,6 +76,18 @@ const SLIDERS = [
     format: (v) => `${v.toFixed(1)}×`,
     apply: (v, set) => set('--misty-glass-shadow-strength', v),
     token: ['glass', 'shadow-strength'],
+  },
+  {
+    id: 'badgeBorder',
+    label: 'Grosor borde de badges',
+    min: 1,
+    max: 3,
+    step: 1, // browsers floor fractional border widths, so only whole pixels are meaningful
+    defaultValue: px(tokens.BadgeBorderWidth),
+    unit: 'px',
+    format: (v) => `${v}px`,
+    apply: (v, set) => set('--misty-badge-border-width', `${v}px`),
+    token: ['badge', 'border-width'],
   },
   {
     id: 'radius',
@@ -198,8 +212,9 @@ export function initCalibrator({ onAccentChange } = {}) {
     for (const def of SLIDERS) {
       const { value } = state.get(def.id);
       if (def.token) {
-        const unit = def.id === 'blur' ? 'px' : def.id === 'saturate' ? '%' : '';
-        snapshot.glass[def.token[1]] = { $value: unit ? `${value}${unit}` : value };
+        const [group, key] = def.token;
+        snapshot[group] ??= {};
+        snapshot[group][key] = { $value: def.unit ? `${value}${def.unit}` : value };
       } else if (def.radii) {
         for (const [k, r] of Object.entries(def.radii(value))) snapshot.radius[k] = { $value: `${r}px` };
       }

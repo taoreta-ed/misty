@@ -73,6 +73,42 @@ for (const rule of RULES) {
   }
 }
 
+// Badges: status text sits on its own translucent tint (light-2) over the glass.
+const BADGES = [
+  { text: 'AccentText', tint: 'AccentLight2' },
+  { text: 'SuccessText', tint: 'SuccessLight2' },
+  { text: 'WarningText', tint: 'WarningLight2' },
+  { text: 'DangerText', tint: 'DangerLight2' },
+  { text: 'InfoText', tint: 'InfoLight2' },
+  { text: 'Text2', tint: 'Fill2' },
+];
+const BADGE_MIN = 4.5;
+const resolveTint = (name) => {
+  // e.g. "color-mix(in srgb, #5b5ce6 14%, transparent)"
+  const m = tokens[name].match(/^color-mix\(in srgb, (#[0-9a-f]{6}) ([\d.]+)%, transparent\)$/i);
+  if (!m) throw new Error(`Cannot parse tint ${name}: ${tokens[name]}`);
+  return { rgb: hexToRgb(m[1]), alpha: Number(m[2]) / 100 };
+};
+let badgeChecks = 0;
+for (const badge of BADGES) {
+  const fg = hexToRgb(tokens[badge.text]);
+  const tint = resolveTint(badge.tint);
+  for (const surfaceName of ['Surface1', 'Surface2', 'Surface3']) {
+    const surface = parseGlass(tokens[surfaceName]);
+    for (const [bdName, bdHex] of Object.entries(BACKDROPS)) {
+      badgeChecks++;
+      const under = composite(surface.rgb, surface.alpha, hexToRgb(bdHex));
+      const bg = composite(tint.rgb, tint.alpha, under);
+      const ratio = contrastRatio(fg, bg);
+      if (ratio < worst.ratio) worst = { ratio, rule: `${badge.text} (badge)`, surfaceName, bdName };
+      if (ratio < BADGE_MIN) {
+        failures++;
+        console.log(`✘ badge ${badge.text.padEnd(12)} on ${surfaceName} over ${bdName.padEnd(26)} ${ratio.toFixed(2)} < ${BADGE_MIN}`);
+      }
+    }
+  }
+}
+
 console.log(
   `\nWorst case: ${worst.rule} on ${worst.surfaceName} over ${worst.bdName} → ${worst.ratio.toFixed(2)}:1`,
 );
@@ -81,4 +117,4 @@ if (failures) {
   console.log(`\n${failures} combination(s) below WCAG AA.`);
   process.exit(1);
 }
-console.log(`✔ All ${RULES.length * SURFACES.length * Object.keys(BACKDROPS).length} combinations pass WCAG AA.`);
+console.log(`✔ All ${RULES.length * SURFACES.length * Object.keys(BACKDROPS).length + badgeChecks} combinations pass WCAG AA.`);

@@ -61,14 +61,14 @@ Ambos comparten la clase base `MistyCheckable`.
 ---
 
 ## Badge: `<misty-badge>`
-Etiqueta tipo píldora en cristal tintado.
+Etiqueta compacta tipo píldora en cristal tintado: 20 px de alto, texto en mayúsculas de 11 px (`--misty-font-size-2xs`) con espaciado de 0.06em. Su forma y tipografía la distinguen de un botón.
 
 | Atributo | Valores |
 | :--- | :--- |
 | `variant` | `neutral` (por defecto) · `accent` · `info` · `success` · `warning` · `danger` |
 | `dot` | booleano: muestra un punto de estado |
 
-Receta de color: fondo `*-light-2`, borde `*-light-3` y texto `*-text`. El borde se controla con `--misty-badge-outline` (`1`/`0`). Al desactivarlo, el borde se vuelve transparente pero conserva su píxel, así que el badge no cambia de tamaño.
+Receta de color: fondo `*-light-2`, borde `*-light-4` de `--misty-badge-border-width` (2 px, más grueso y marcado que el de los botones, para que un badge no se confunda con una acción) y texto `*-text`. El borde se controla con `--misty-badge-outline` (`1`/`0`). Al desactivarlo, el borde se vuelve transparente pero conserva su píxel, así que el badge no cambia de tamaño.
 
 ```html
 <misty-badge variant="success" dot>Listo</misty-badge>

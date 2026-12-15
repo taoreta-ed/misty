@@ -70,13 +70,14 @@ Las transparencias usan `color-mix(in srgb, <color> N%, transparent)`, así que 
 | `--misty-glass-outline` | `1` | Contorno oscuro de 1 px que separa los paneles del fondo (`1` = activado, `0` = desactivado) |
 | `--misty-glass-shadow-strength` | `0` | Multiplicador global de las sombras |
 | `--misty-badge-outline` | `1` | Borde tintado de 1 px en los badges, que los distingue de los botones (`1` = activado, `0` = desactivado; en `semantic/components.json`) |
+| `--misty-badge-border-width` | `2px` | Grosor del borde de los badges, mayor que el de 1 px de los botones |
 | `--misty-radius-sm / md / lg` | `11 / 15 / 30px` | Controles / superficies / botones |
 
 ---
 
 ## 4. Contraste garantizado
 
-`pnpm tokens:check` compone cada superficie translúcida sobre seis fondos representativos (blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. Se ejecuta automáticamente dentro de `pnpm build`.
+`pnpm tokens:check` compone cada superficie translúcida sobre seis fondos representativos (blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. También comprueba el texto de cada badge sobre su propio tinte (`*-light-2`) encima del cristal. Se ejecuta automáticamente dentro de `pnpm build`.
 
 ---
 

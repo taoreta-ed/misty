@@ -162,7 +162,7 @@
       "$type": "color"
     },
     "text": {
-      "$value": "{color.green.8}",
+      "$value": "{color.green.9}",
       "$type": "color"
     },
     "light": {
@@ -186,7 +186,7 @@
       "$type": "color"
     },
     "text": {
-      "$value": "{color.orange.8}",
+      "$value": "{color.orange.9}",
       "$type": "color"
     },
     "light": {
