@@ -332,7 +332,17 @@ code {
 .badge-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.card-stack .row-label {
+  width: auto;
+  margin-bottom: -4px;
+  /* Sentence case so the labels never look like a plain neutral badge. */
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: var(--misty-font-weight-medium);
 }
 
 .widget-head {

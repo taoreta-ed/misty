@@ -66,13 +66,20 @@ Etiqueta compacta tipo píldora en cristal tintado: 20 px de alto, texto en may�
 | Atributo | Valores |
 | :--- | :--- |
 | `variant` | `neutral` (por defecto) · `accent` · `info` · `success` · `warning` · `danger` |
+| `appearance` | `tinted` (por defecto): píldora con fondo y borde tintados · `plain`: solo el texto en color, sin fondo, borde ni relleno lateral |
 | `dot` | booleano: muestra un punto de estado |
 
 Receta de color: fondo `*-light-2`, borde `*-light-4` de `--misty-badge-border-width` (2 px, más grueso y marcado que el de los botones, para que un badge no se confunda con una acción) y texto `*-text`. El borde se controla con `--misty-badge-outline` (`1`/`0`). Al desactivarlo, el borde se vuelve transparente pero conserva su píxel, así que el badge no cambia de tamaño.
 
 ```html
 <misty-badge variant="success" dot>Listo</misty-badge>
+<!-- Solo texto en color -->
+<misty-badge variant="danger" appearance="plain">Error</misty-badge>
+<!-- Texto en color con punto -->
+<misty-badge variant="warning" appearance="plain" dot>Calibrando</misty-badge>
 ```
+
+Usa `plain` dentro de tablas, listas o texto corrido, donde una píldora tintada recargaría la vista. El contraste del texto en color sobre cristal ya lo verifica `pnpm tokens:check`.
 
 ---
 

@@ -2,13 +2,15 @@ import { LitElement, html, css } from 'lit';
 import { reset } from '../styles/shared.js';
 
 /**
- * Pill-shaped status label in tinted glass.
+ * Compact status label.
  * @attr {'neutral'|'accent'|'success'|'warning'|'danger'|'info'} variant
+ * @attr {'tinted'|'plain'} appearance - tinted pill (default) or plain colored text, no fill or border
  * @attr {boolean} dot - show a leading status dot
  */
 export class MistyBadge extends LitElement {
   static properties = {
     variant: { reflect: true },
+    appearance: { reflect: true },
     dot: { type: Boolean, reflect: true },
   };
 
@@ -54,12 +56,29 @@ export class MistyBadge extends LitElement {
         border-radius: 50%;
         background: var(--_dot);
       }
+
+      /* plain: just colored text (+ optional dot). No fill, border or blur, no side padding
+         so it aligns with surrounding text. The neutral variant keeps text-2. */
+      :host([appearance='plain']) {
+        padding: 0;
+        border: 0;
+        background: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        gap: 6px;
+      }
+
+      :host([appearance='plain']) .dot {
+        width: 6px;
+        height: 6px;
+      }
     `,
   ];
 
   constructor() {
     super();
     this.variant = 'neutral';
+    this.appearance = 'tinted';
     this.dot = false;
   }
 
