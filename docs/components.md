@@ -19,6 +19,8 @@ Contenedor de cristal esmerilado.
 | `padding` | `none` · `sm` · `md` · `lg` | `md` |
 | `interactive` | booleano. En hover se densifica a surface-3 y gana sombra, **sin desplazarse**. | — |
 
+Anidada dentro de otra `misty-surface`, reduce su opacidad con `--misty-glass-nested` y no aplica su propio desenfoque, para que la capa interior siga siendo translúcida.
+
 CSS part: `surface`.
 
 ---

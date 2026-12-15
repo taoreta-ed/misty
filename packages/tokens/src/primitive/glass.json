@@ -10,6 +10,11 @@
       "$type": "number",
       "$description": "Base glass alpha (surface-2). surface-1/3/popup derive from it."
     },
+    "nested": {
+      "$value": 0.5,
+      "$type": "number",
+      "$description": "Alpha multiplier for glass placed inside another glass layer. Stacked layers add up (0.64 over 0.40 ≈ 78% white), so nested surfaces are thinned to keep them translucent."
+    },
     "blur": {
       "$value": "4px",
       "$type": "dimension",

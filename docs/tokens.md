@@ -63,6 +63,7 @@ Las transparencias usan `color-mix(in srgb, <color> N%, transparent)`, así que 
 | :--- | :--- | :--- |
 | `--misty-glass-tint` | `#FFFFFF` | Color lechoso del cristal (en modo oscuro será un tono ahumado) |
 | `--misty-glass-opacity` | `0.5` | Alfa base, que corresponde a `surface-2` |
+| `--misty-glass-nested` | `0.5` | Multiplicador de opacidad para el cristal dentro de otro cristal (ver *Cristal anidado*) |
 | `--misty-glass-blur` | `4px` | Desenfoque del `backdrop-filter` |
 | `--misty-glass-saturate` | `145%` | Realce de saturación del fondo |
 | `--misty-glass-specular` | `0` | Highlight interior superior (borde Aero); `0` = desactivado |
@@ -74,6 +75,13 @@ Las transparencias usan `color-mix(in srgb, <color> N%, transparent)`, así que 
 | `--misty-radius-sm / md / lg` | `11 / 15 / 30px` | Controles / superficies / botones |
 
 ---
+
+### Cristal anidado
+Las capas translúcidas se suman: un surface-3 (64 %) sobre un surface-1 (40 %) queda en torno al 78 % de blanco. Además, un segundo `backdrop-filter` solo captura el relleno lechoso del panel padre y lo vuelve a pintar. Por eso, cuando un `misty-surface` está dentro de otro:
+- su opacidad se multiplica por `--misty-glass-nested` (0.5 por defecto);
+- su desenfoque se desactiva, porque el padre ya desenfoca la página.
+
+Las superficies de primer nivel (header, tarjetas, calibrador) no cambian.
 
 ## 4. Contraste garantizado
 

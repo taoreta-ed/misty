@@ -21,6 +21,17 @@ const SLIDERS = [
     token: ['glass', 'opacity'],
   },
   {
+    id: 'nested',
+    label: 'Opacidad de capas anidadas',
+    min: 0.2,
+    max: 1,
+    step: 0.05,
+    defaultValue: tokens.GlassNested,
+    format: (v) => `${Math.round(v * 100)}%`,
+    apply: (v, set) => set('--misty-glass-nested', v),
+    token: ['glass', 'nested'],
+  },
+  {
     id: 'blur',
     label: 'Blur (esmerilado)',
     min: 0,

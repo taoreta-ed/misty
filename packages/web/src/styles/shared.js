@@ -43,14 +43,33 @@ export const motion = css`
   }
 `;
 
-/** Frosted glass material: apply the `.glass` class and set `--_surface` / `--_shadow`. */
+/**
+ * Frosted glass material: apply the `.glass` class and set `--_surface` / `--_shadow`.
+ *
+ * Nesting: the slot inside a glass layer sets `--_misty-nested-alpha`, which slotted
+ * content inherits. A glass layer inside another one therefore scales its surface alpha
+ * by `--misty-glass-nested` and drops its own backdrop-filter, because stacked translucent
+ * layers otherwise add up to an almost opaque white. Top-level glass never inherits these
+ * variables and keeps its full alpha and blur.
+ */
 export const glass = css`
   .glass {
-    background: var(--_surface, var(--misty-surface-2));
-    -webkit-backdrop-filter: var(--misty-glass-effect-filter);
-    backdrop-filter: var(--misty-glass-effect-filter);
+    background: color-mix(
+      in srgb,
+      var(--_surface, var(--misty-surface-2)) var(--_misty-nested-alpha, 100%),
+      transparent
+    );
+    -webkit-backdrop-filter: var(--_misty-nested-filter, var(--misty-glass-effect-filter));
+    backdrop-filter: var(--_misty-nested-filter, var(--misty-glass-effect-filter));
     border: 1px solid var(--misty-glass-effect-edge);
     box-shadow: var(--_shadow, none), inset 0 1px 0 var(--misty-glass-effect-highlight), 0 0 0 1px var(--misty-glass-effect-outline);
+  }
+
+  .glass slot {
+    --_misty-nested-alpha: calc(var(--misty-glass-nested) * 100%);
+    /* The parent already blurs the page. A second backdrop-filter would only capture the
+       parent's milky fill and paint it again, doubling the white. */
+    --_misty-nested-filter: none;
   }
 `;
 
