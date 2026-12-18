@@ -2,7 +2,7 @@
 
 ## Fase 1 — Base Visual y Arquitectura (Completada)
 - Monorepo `pnpm` con tokens W3C DTCG compilados mediante Style Dictionary v4.
-- Calibración del material de cristal ligero en Modo Claro (`opacity: 0.5`, `blur: 4px`, `radius: 4px`, `shadow: 0.4`, acento Iris `#5B5CE6`).
+- Calibración del material de cristal ligero en Modo Claro (`opacity: 0.5`, `blur: 4px`, `radius-md: 4px` (sm `3px`, lg `8px`), `shadow: 0.4`, acento Iris `#5B5CE6`).
 - 6 Web Components estándar (`surface`, `button`, `input`, `toggle`, `checkbox`, `badge`).
 - Laboratorio visual interactivo en Vite con 4 fondos de prueba y calibrador en vivo.
 - Documentación base en `docs/`.
