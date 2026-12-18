@@ -1,0 +1,101 @@
+# Misty Design System
+
+[Español](README.md) · **English**
+
+**Misty** is a technology-agnostic design system whose visual identity combines **light, frosted glass** (inspired by Windows 7 Aero), **subtle physical hierarchy through elevation** (inspired by Material Design) and a **layered translucent color system** (inspired by Arco Design): 10-step palettes plus fills, borders and tints with alpha.
+
+<!-- When the lab is live and the screenshots exist:
+**[Live demo](https://taoreta-ed.github.io/misty/)**
+
+![Misty lab on the Misty Sky background](https://raw.githubusercontent.com/taoreta-ed/misty/main/docs/images/lab-sky-light.png)
+-->
+
+---
+
+## Quick start
+
+Requirements: `Node.js` (v20+) and `pnpm`.
+
+```bash
+# Install the monorepo dependencies
+pnpm install
+
+# Build the tokens and start the visual lab at http://localhost:5173
+pnpm dev
+
+# Build only the tokens (palettes + W3C DTCG JSON -> CSS / JSON)
+pnpm tokens:build
+
+# Check WCAG AA contrast for text on glass
+pnpm tokens:check
+
+# Full build: tokens + contrast + lab
+pnpm build
+```
+
+---
+
+## Using Misty in another project
+
+```bash
+pnpm add @misty-ds/web @misty-ds/tokens
+```
+
+```js
+import '@misty-ds/tokens/css';   // --misty-* variables (required)
+import '@misty-ds/tokens/fonts'; // Figtree + JetBrains Mono (optional)
+import '@misty-ds/web';          // registers <misty-surface>, <misty-button>, …
+```
+
+To try changes without publishing, link the local monorepo from the other project (run `pnpm tokens:build` here first):
+
+```bash
+pnpm add link:../misty/packages/web link:../misty/packages/tokens
+```
+
+---
+
+## Publishing a version
+
+The `@misty-ds/tokens` and `@misty-ds/web` packages are published to npm under the `misty-ds` organization, always with the same version. While on `0.x`, any *minor* version may break the API.
+
+```bash
+pnpm version:packages minor   # or patch; bumps both packages
+pnpm release:check            # build + contrast + dry run of what would be published
+pnpm release                  # publishes to npm (requires `npm login`)
+git commit -am "release: v0.3.0" && git tag v0.3.0 && git push --follow-tags
+```
+
+`pnpm publish` replaces `workspace:^` with the real version and builds the tokens before packing (`prepack`).
+
+---
+
+## Project structure
+
+```text
+misty/
+├── packages/
+│   ├── tokens/     # W3C DTCG source of truth + palette generator + Style Dictionary v4
+│   └── web/        # Form-associated Lit Web Components (@misty-ds/web)
+├── apps/
+│   └── lab/        # Interactive visual lab built with Vite (@misty-ds/lab)
+└── docs/           # Living design system documentation (docs-as-code)
+```
+
+---
+
+## Documentation
+
+The detailed docs are in Spanish for now.
+
+- [Design principles](docs/design-principles.md): visual pillars, glass aesthetics and a *Do's & Don'ts* guide.
+- [Agnostic architecture](docs/architecture.md): how tokens, specs and adapters are separated (Web and future Rust support).
+- [Design tokens](docs/tokens.md): 10-step palettes, translucent semantic layers, glass parameters and the calibration flow.
+- [Component spec](docs/components.md): anatomy, variants, states and accessibility contracts of the base components.
+- [Roadmap](docs/roadmap.md): phased plan (typography, background generator, dark mode and a native Rust target).
+
+---
+
+## License
+
+[MIT](LICENSE) © 2026 Eduardo Castro

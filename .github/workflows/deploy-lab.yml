@@ -1,0 +1,58 @@
+# Publica el laboratorio visual (apps/lab) en GitHub Pages.
+# Queda en https://taoreta-ed.github.io/misty/ cuando se activa Pages con origen "GitHub Actions".
+# Solo se ejecuta a mano (workflow_dispatch) para que nada se publique sin decidirlo.
+# Cuando quieras que se actualice con cada push a main, descomenta el bloque "push".
+name: Deploy lab to GitHub Pages
+
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+  #   paths: ['apps/lab/**', 'packages/**', 'pnpm-lock.yaml']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10 # usa la misma versión mayor que tienes en local (pnpm -v)
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Tokens + verificación de contraste, igual que `pnpm build`
+      - run: pnpm tokens:build
+      - run: pnpm tokens:check
+
+      # --base hace que los assets apunten a /misty/ sin tocar vite.config.js
+      - run: pnpm --filter @misty-ds/lab exec vite build --base=/misty/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/lab/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
