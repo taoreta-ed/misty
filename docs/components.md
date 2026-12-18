@@ -11,6 +11,7 @@ Contenedor base de cristal esmerilado con jerarquía física.
   - `elevation`: `"1" | "2" | "3"` (por defecto `"2"`). Nivel 1 es el ancla ligera para agrupar contenido; Nivel 3 se reserva para paneles flotantes.
   - `padding`: `"none" | "sm" | "md" | "lg"` (por defecto `"md"`).
   - `interactive`: booleano opcional que habilita respuesta suave al cursor.
+- **Radio de esquinas:** `--misty-radius-md`.
 
 ```html
 <misty-surface elevation="1" padding="md">
@@ -31,6 +32,7 @@ Acción interactiva con superficie plana (tintada o cristal) y onda *ripple* sua
   - `size`: `"sm" | "md" | "lg"` (por defecto `"md"`).
   - `disabled`: booleano.
   - `type`: `"button" | "submit" | "reset"`.
+- **Radio de esquinas:** `--misty-radius-lg` en todos los tamaños.
 
 ```html
 <misty-button variant="primary" size="md">Guardar</misty-button>
@@ -44,6 +46,7 @@ Campo de texto ligeramente rehundido en cristal esmerilado; aumenta su opacidad 
 
 - **Atributos / Props:** `label`, `placeholder`, `value`, `helper`, `error`, `disabled`, `type`.
 - **Eventos:** `input`, `change` (con `composed: true`).
+- **Radio de esquinas:** `--misty-radius-sm`.
 
 ```html
 <misty-input
@@ -61,6 +64,7 @@ Interruptor binario accesible (`role="switch"`) con pista de cristal y perilla p
 - **Atributos / Props:** `checked`, `label`, `disabled`.
 - **Teclado:** `Space` o `Enter` alternan el estado.
 - **Eventos:** `change`.
+- **Radio de esquinas:** pista `--misty-radius-pill`; perilla circular (`50%`).
 
 ---
 
@@ -70,6 +74,7 @@ Casilla de verificación accesible (`role="checkbox"`) con relleno plano tintado
 - **Atributos / Props:** `checked`, `label`, `disabled`.
 - **Teclado:** `Space` alterna el estado.
 - **Eventos:** `change`.
+- **Radio de esquinas:** `5px` fijo en la casilla (no usa token).
 
 ---
 
@@ -77,6 +82,7 @@ Casilla de verificación accesible (`role="checkbox"`) con relleno plano tintado
 Etiqueta tipo píldora en cristal tintado plano con borde fino y alto contraste.
 
 - **Variantes:** `"neutral" | "accent" | "success" | "warning" | "danger"`.
+- **Radio de esquinas:** `--misty-radius-pill`.
 
 ```html
 <misty-badge variant="accent">En vivo</misty-badge>
