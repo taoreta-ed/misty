@@ -18,19 +18,29 @@
 
 ---
 
-## Fase 2 — Tipografía y Componentes de Navegación / Composición
+## v0.2 — Publicación en npm (Completada)
+- Paquetes publicados como `@misty-ds/tokens` y `@misty-ds/web` (v0.2.0) bajo la organización `misty-ds`, con licencia MIT.
+- Flujo de publicación con `pnpm version:packages`, `pnpm release:check` y `pnpm release`; los tokens se compilan y verifican en `prepack`.
+- README por paquete con instrucciones de uso.
+
+---
+
+## Fase 2 — Presentación, Temas y Fondos (Siguiente)
+- **Capturas en el README**: script `pnpm screenshots` (Playwright) que genera imágenes de cada componente desde el laboratorio y las guarda en `docs/images/`. Se enlazan con URL absoluta de GitHub para que también se vean en npm, y se regeneran tras cada cambio visual (claro y oscuro).
+- **Rediseño del laboratorio**: nueva página que sirva de escaparate y de documentación viva, con espacio para el selector de tema, el editor de fondos y las fichas de cada componente.
+- **Modo oscuro** (`dark.json` bajo `[data-theme="dark"]`): `glass.tint` ahumado, `fill` y `border` en blanco con alfa (como los fills oscuros de Arco), `text` invertido y la verificación de contraste extendida a ese tema. Los componentes no cambian.
+- **Fondos y editor de gradientes**: herramienta en el laboratorio para crear, personalizar y exportar fondos (gradientes, mallas suaves, auroras) en armonía con el acento activo, inspirados en *Misty Sky* y *Frosted Meadow*. Los fondos prediseñados se publicarán con los tokens (p. ej. `@misty-ds/tokens/backgrounds`).
+- **Reglas de construcción y uso**: ficha por componente con cuándo usarlo y cuándo no, combinaciones recomendadas y ejemplos correctos e incorrectos, acompañada de sus capturas; en `docs/` y en el laboratorio. Incluye la guía para crear componentes nuevos a partir de `MistyFormControl` y `MistyCheckable`.
+
+---
+
+## Fase 3 — Tipografía y Componentes de Navegación / Composición
 - ~~Selección de familias tipográficas~~ ✔ Figtree + JetBrains Mono, alojadas en `@misty-ds/tokens/fonts`. Falta la escala tipográfica completa (alturas de línea y estilos de título).
 - Nuevos componentes:
   - Barra superior / navegación estilo ventana (`<misty-navbar>`).
   - Pestañas (`<misty-tabs>`).
   - Diálogo / Modal flotante (`<misty-dialog>`).
   - Select / Menú desplegable y notificaciones tipo Toast.
-
----
-
-## Fase 3 — Modo Oscuro y Generador de Fondos
-- Tema oscuro (`dark.json` bajo `[data-theme="dark"]`): `glass.tint` ahumado, `fill` y `border` en blanco con alfa (como los fills oscuros de Arco), y la verificación de contraste extendida a ese tema.
-- **Generador Procedural de Fondos Misty**: herramienta integrada en el laboratorio para crear, personalizar y exportar fondos SVG/CSS/Canvas inspirados en *Misty Sky* y *Frosted Meadow* (mallas suaves, auroras y paletas armónicas con el acento activo).
 
 ---
 
