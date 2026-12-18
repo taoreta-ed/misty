@@ -114,6 +114,26 @@ Si no se cargan, los tokens caen a la fuente del sistema. Escala de tamaños: `2
 
 ---
 
+## 6. Radio de esquinas
+
+Los radios se definen en `packages/tokens/src/primitive/dimension.json`. Uso en `@misty/web`:
+
+| Componente | Elemento | Radio |
+| :--- | :--- | :--- |
+| `<misty-surface>` | Contenedor | `--misty-radius-md` |
+| `<misty-button>` | Botón | `--misty-radius-lg` |
+| `<misty-input>` | Campo | `--misty-radius-sm` |
+| `<misty-checkbox>` | Casilla | `--misty-radius-sm` |
+| `<misty-badge>` | Etiqueta | `--misty-radius-pill` |
+| `<misty-toggle>` | Pista / perilla | `--misty-radius-pill` / `50%` |
+
+Notas:
+
+- Los componentes leen `var(--misty-radius-*)` **sin valor de respaldo**. El proyecto que los usa debe importar `@misty/tokens/css`; si no, el radio queda en `0`.
+- El slider **Radio de esquinas** del calibrador controla `md` y deriva el resto manteniendo la proporción: `sm = md × 0.75` y `lg = md × 2`. **Copiar tokens** exporta los tres. `pill` no cambia.
+
+---
+
 ## Preparado para modo oscuro
 
 Todos los tokens se emiten bajo `:root, [data-theme="light"]`. Un tema oscuro solo necesita un `dark.json` que sobrescriba la capa semántica (por ejemplo `glass.tint` ahumado, `fill` en blanco con alfa y `text` invertido) y una segunda salida con el selector `[data-theme="dark"]`. Los componentes no cambian.

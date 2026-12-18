@@ -21,7 +21,7 @@ Contenedor de cristal esmerilado.
 
 Anidada dentro de otra `misty-surface`, reduce su opacidad con `--misty-glass-nested` y no aplica su propio desenfoque, para que la capa interior siga siendo translúcida.
 
-CSS part: `surface`.
+Radio de esquinas: `--misty-radius-md`. CSS part: `surface`.
 
 ---
 
@@ -35,7 +35,7 @@ CSS part: `surface`.
 | `name`, `value` | Con `type="submit"`, se añaden a `FormData` | — |
 | `disabled` | booleano | — |
 
-Jerarquía recomendada: **una** acción `primary` por vista, `tinted` para acciones secundarias destacadas, `glass` o `ghost` para el resto. Onda *ripple* suave al pulsar. CSS part: `button`.
+Jerarquía recomendada: **una** acción `primary` por vista, `tinted` para acciones secundarias destacadas, `glass` o `ghost` para el resto. Onda *ripple* suave al pulsar. Radio de esquinas: `--misty-radius-lg` en todos los tamaños. CSS part: `button`.
 
 ---
 
@@ -46,6 +46,7 @@ Atributos: `label`, `placeholder`, `value`, `helper`, `error`, `type`, `name`, `
 - El `<label>` está vinculado al `<input>` interno. El `helper` o el `error` se exponen mediante `aria-describedby`.
 - Con `error`, el campo queda en `aria-invalid="true"` y reporta `customError` en su `validity`.
 - Al recibir foco, el cristal pasa de `surface-field` a `surface-field-focus` (más opaco) para priorizar la lectura.
+- Radio de esquinas: `--misty-radius-sm`.
 - CSS parts: `field`, `input`.
 
 ---
@@ -60,10 +61,12 @@ Teclado: `Space`.
 
 Ambos comparten la clase base `MistyCheckable`.
 
+Radio de esquinas: pista del toggle `--misty-radius-pill` con perilla circular (`50%`); casilla del checkbox `--misty-radius-sm`.
+
 ---
 
 ## Badge: `<misty-badge>`
-Etiqueta compacta tipo píldora en cristal tintado: 20 px de alto, texto en mayúsculas de 11 px (`--misty-font-size-2xs`) en peso 700 (`--misty-font-weight-bold`) con espaciado de 0.06em. Su forma y tipografía la distinguen de un botón.
+Etiqueta compacta tipo píldora en cristal tintado: 20 px de alto, texto en mayúsculas de 11 px (`--misty-font-size-2xs`) en peso 700 (`--misty-font-weight-bold`) con espaciado de 0.06em. Su forma y tipografía la distinguen de un botón. Radio de esquinas: `--misty-radius-pill`.
 
 | Atributo | Valores |
 | :--- | :--- |
