@@ -11,6 +11,10 @@
     "build": "pnpm tokens:build && pnpm tokens:check && pnpm --filter @misty-ds/lab build",
     "version:packages": "pnpm --filter \"./packages/*\" exec npm version --no-git-tag-version",
     "release:check": "pnpm build && pnpm --filter \"./packages/*\" publish --dry-run --no-git-checks",
-    "release": "pnpm build && pnpm --filter \"./packages/*\" publish"
+    "release": "pnpm build && pnpm --filter \"./packages/*\" publish",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
   }
 }

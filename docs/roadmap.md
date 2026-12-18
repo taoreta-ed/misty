@@ -26,7 +26,7 @@
 ---
 
 ## Fase 2 — Presentación, Temas y Fondos (Siguiente)
-- **Capturas en el README**: script `pnpm screenshots` (Playwright) que genera imágenes de cada componente desde el laboratorio y las guarda en `docs/images/`. Se enlazan con URL absoluta de GitHub para que también se vean en npm, y se regeneran tras cada cambio visual (claro y oscuro).
+- ~~**Capturas en el README**~~ ✔ `pnpm build && pnpm screenshots` (Playwright) genera las vistas del laboratorio sobre cada fondo y una imagen por sección en `docs/images/`. Se enlazan con URL absoluta de GitHub para que también se vean en npm. Hay que regenerarlas tras cada cambio visual y añadir el tema oscuro cuando exista.
 - **Rediseño del laboratorio**: nueva página que sirva de escaparate y de documentación viva, con espacio para el selector de tema, el editor de fondos y las fichas de cada componente.
 - **Modo oscuro** (`dark.json` bajo `[data-theme="dark"]`): `glass.tint` ahumado, `fill` y `border` en blanco con alfa (como los fills oscuros de Arco), `text` invertido y la verificación de contraste extendida a ese tema. Los componentes no cambian.
 - **Fondos y editor de gradientes**: herramienta en el laboratorio para crear, personalizar y exportar fondos (gradientes, mallas suaves, auroras) en armonía con el acento activo, inspirados en *Misty Sky* y *Frosted Meadow*. Los fondos prediseñados se publicarán con los tokens (p. ej. `@misty-ds/tokens/backgrounds`).

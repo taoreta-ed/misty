@@ -4,6 +4,48 @@
 
 **Misty** es un sistema de diseño agnóstico a la tecnología cuya identidad visual combina **cristales ligeros y esmerilados** (inspirados en Windows 7 Aero), **jerarquía física sutil por elevación** (inspirada en Material Design) y un **sistema de color en capas translúcidas** (inspirado en Arco Design): paletas de 10 pasos y rellenos, bordes y tintes con alfa.
 
+<!-- Cuando GitHub Pages esté activo:
+**[Demo en vivo](https://taoreta-ed.github.io/misty/)**
+-->
+
+![Laboratorio de Misty sobre el fondo Misty Sky](docs/images/lab-sky-light.png)
+
+---
+
+## Capturas
+
+El laboratorio sobre sus cuatro fondos de prueba y cada grupo de componentes. Se regeneran con `pnpm screenshots`.
+
+| Misty Sky | Frosted Meadow |
+| --- | --- |
+| ![Misty Sky](docs/images/lab-sky-light.png) | ![Frosted Meadow](docs/images/lab-meadow-light.png) |
+| **Geometric Grid** | **Clean Neutral** |
+| ![Geometric Grid](docs/images/lab-grid-light.png) | ![Clean Neutral](docs/images/lab-neutral-light.png) |
+
+**Color**
+
+![Color](docs/images/01-color-light.png)
+
+**Superficies y elevación**
+
+![Superficies y elevación](docs/images/02-superficies-y-elevacion-light.png)
+
+**Botones**
+
+![Botones](docs/images/03-botones-light.png)
+
+**Controles de entrada**
+
+![Controles de entrada](docs/images/04-controles-de-entrada-light.png)
+
+**Badges y vista compuesta**
+
+![Badges y vista compuesta](docs/images/05-badges-y-vista-compuesta-light.png)
+
+**Formulario nativo**
+
+![Formulario nativo](docs/images/06-formulario-nativo-light.png)
+
 ---
 
 ## Inicio Rápido
@@ -25,6 +67,9 @@ pnpm tokens:check
 
 # Build completo: tokens + contraste + laboratorio
 pnpm build
+
+# Regenerar las capturas de docs/images/ (después de pnpm build)
+pnpm screenshots
 ```
 
 ---
