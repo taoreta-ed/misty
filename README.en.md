@@ -8,7 +8,7 @@
 **[Live demo](https://taoreta-ed.github.io/misty/)**
 -->
 
-![Misty lab on the Misty Sky background](https://raw.githubusercontent.com/taoreta-ed/misty/main/docs/images/lab-sky-light.png)
+![Misty lab on the Misty Sky background](docs/images/lab-sky-light.png)
 
 ---
 
