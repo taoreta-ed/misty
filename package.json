@@ -2,11 +2,15 @@
   "name": "misty-monorepo",
   "private": true,
   "version": "0.2.0",
-  "description": "Misty \u2014 technology-agnostic design system: frosted Aero glass, Material elevation and Arco-style layered translucent color.",
+  "description": "Misty — technology-agnostic design system: frosted Aero glass, Material elevation and Arco-style layered translucent color.",
+  "license": "MIT",
   "scripts": {
-    "tokens:build": "pnpm --filter @misty/tokens build",
-    "tokens:check": "pnpm --filter @misty/tokens check",
-    "dev": "pnpm tokens:build && pnpm --filter @misty/lab dev",
-    "build": "pnpm tokens:build && pnpm tokens:check && pnpm --filter @misty/lab build"
+    "tokens:build": "pnpm --filter @misty-ds/tokens build",
+    "tokens:check": "pnpm --filter @misty-ds/tokens check",
+    "dev": "pnpm tokens:build && pnpm --filter @misty-ds/lab dev",
+    "build": "pnpm tokens:build && pnpm tokens:check && pnpm --filter @misty-ds/lab build",
+    "version:packages": "pnpm --filter \"./packages/*\" exec npm version --no-git-tag-version",
+    "release:check": "pnpm build && pnpm --filter \"./packages/*\" publish --dry-run --no-git-checks",
+    "release": "pnpm build && pnpm --filter \"./packages/*\" publish"
   }
 }

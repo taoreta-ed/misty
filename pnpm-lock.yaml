@@ -10,10 +10,10 @@ importers:
 
   apps/lab:
     dependencies:
-      '@misty/tokens':
+      '@misty-ds/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
-      '@misty/web':
+      '@misty-ds/web':
         specifier: workspace:*
         version: link:../../packages/web
     devDependencies:
@@ -36,7 +36,7 @@ importers:
 
   packages/web:
     dependencies:
-      '@misty/tokens':
+      '@misty-ds/tokens':
         specifier: workspace:^
         version: link:../tokens
       lit:

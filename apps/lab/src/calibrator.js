@@ -1,5 +1,5 @@
-import tokens from '@misty/tokens/json';
-import { generatePalette } from '@misty/tokens/palette';
+import tokens from '@misty-ds/tokens/json';
+import { generatePalette } from '@misty-ds/tokens/palette';
 
 const px = (v) => parseFloat(v);
 const DEFAULT_ACCENT = tokens.ColorIris6.toUpperCase();

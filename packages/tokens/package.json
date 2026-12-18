@@ -1,28 +1,55 @@
 {
-  "name": "@misty/tokens",
+  "name": "@misty-ds/tokens",
   "version": "0.2.0",
+  "description": "Misty design tokens: frosted glass, 10-step palettes and translucent semantic layers as CSS custom properties and JSON.",
+  "license": "MIT",
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "css-variables",
+    "glassmorphism",
+    "misty"
+  ],
+  "homepage": "https://github.com/taoreta-ed/misty#readme",
+  "bugs": {
+    "url": "https://github.com/taoreta-ed/misty/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/taoreta-ed/misty.git",
+    "directory": "packages/tokens"
+  },
   "type": "module",
+  "sideEffects": [
+    "*.css",
+    "**/*.css"
+  ],
   "exports": {
     "./css": "./dist/css/tokens.css",
     "./json": "./dist/json/tokens.json",
     "./palette": "./lib/palette.mjs",
     "./fonts": "./fonts.css"
   },
+  "files": [
+    "dist",
+    "lib",
+    "fonts.css",
+    "README.md"
+  ],
   "scripts": {
     "palettes": "node scripts/build-palettes.mjs",
     "build": "node scripts/build-palettes.mjs && node style-dictionary.config.mjs",
-    "check": "node scripts/check-contrast.mjs"
+    "check": "node scripts/check-contrast.mjs",
+    "prepack": "pnpm build && pnpm check"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1"
   },
   "devDependencies": {
     "style-dictionary": "^4.3.0"
   },
-  "files": [
-    "dist",
-    "lib",
-    "fonts.css"
-  ],
-  "dependencies": {
-    "@fontsource-variable/figtree": "^5.3.1",
-    "@fontsource-variable/jetbrains-mono": "^5.3.1"
+  "publishConfig": {
+    "access": "public"
   }
 }

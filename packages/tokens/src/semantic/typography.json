@@ -4,12 +4,12 @@
       "sans": {
         "$value": "'Figtree Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
         "$type": "fontFamily",
-        "$description": "Figtree: friendly geometric UI face. Load it with @misty/tokens/fonts."
+        "$description": "Figtree: friendly geometric UI face. Load it with @misty-ds/tokens/fonts."
       },
       "mono": {
         "$value": "'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
         "$type": "fontFamily",
-        "$description": "JetBrains Mono for code, tokens and data. Load it with @misty/tokens/fonts."
+        "$description": "JetBrains Mono for code, tokens and data. Load it with @misty-ds/tokens/fonts."
       }
     },
     "size": {

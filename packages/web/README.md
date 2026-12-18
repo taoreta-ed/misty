@@ -1,0 +1,31 @@
+# @misty-ds/web
+
+Web Components del sistema de diseño **Misty**, hechos con [Lit](https://lit.dev): `misty-surface`, `misty-button`, `misty-input`, `misty-toggle`, `misty-checkbox` y `misty-badge`. Son elementos estándar, así que funcionan en HTML plano, React, Vue, Svelte o Tauri. Los controles son *form-associated*.
+
+```bash
+pnpm add @misty-ds/web @misty-ds/tokens
+```
+
+```js
+import '@misty-ds/tokens/css';   // obligatorio: los componentes leen las variables --misty-*
+import '@misty-ds/tokens/fonts'; // opcional
+import '@misty-ds/web';          // registra todos los elementos
+```
+
+```html
+<misty-surface elevation="2">
+  <misty-input label="Nombre"></misty-input>
+  <misty-button variant="primary">Guardar</misty-button>
+</misty-surface>
+```
+
+Para registrar solo algunos componentes, importa las clases y defínelas tú:
+
+```js
+import { MistyButton } from '@misty-ds/web/components/misty-button.js';
+customElements.define('misty-button', MistyButton);
+```
+
+El paquete se publica como módulos ES sin compilar e importa `lit` por nombre, así que necesitas un bundler (Vite, webpack, esbuild…) o un import map.
+
+Documentación completa: [github.com/taoreta-ed/misty](https://github.com/taoreta-ed/misty/blob/main/docs/components.md).

@@ -29,7 +29,7 @@ flowchart LR
 ### 1. Fuente de Verdad en Tokens (`packages/tokens`)
 Todos los valores visuales (colores, opacidades, blur, radios, sombras, espaciados y tipografía) viven en archivos JSON siguiendo el formato **W3C Design Tokens Community Group (DTCG)**.
 
-Las paletas de color no se escriben a mano: `lib/palette.mjs` genera rampas de 10 pasos en OKLCH a partir de un color base, y `scripts/build-palettes.mjs` las vuelca a `src/primitive/palette.json`. El mismo módulo se exporta como `@misty/tokens/palette` para que el laboratorio regenere la paleta en vivo. Ver [tokens.md](tokens.md).
+Las paletas de color no se escriben a mano: `lib/palette.mjs` genera rampas de 10 pasos en OKLCH a partir de un color base, y `scripts/build-palettes.mjs` las vuelca a `src/primitive/palette.json`. El mismo módulo se exporta como `@misty-ds/tokens/palette` para que el laboratorio regenere la paleta en vivo. Ver [tokens.md](tokens.md).
 
 ### 2. Compilador Multi-plataforma (`Style Dictionary v4`)
 Traduce los JSON a artefactos consumibles por cada plataforma:
@@ -38,5 +38,5 @@ Traduce los JSON a artefactos consumibles por cada plataforma:
 
 ### 3. Especificación + Adaptadores por Plataforma
 - **Especificación agnóstica** ([components.md](components.md)): define anatomía, variantes, estados y accesibilidad sin amarrarse a un framework.
-- **Adaptador Web (`@misty/web`)**: **Web Components** con [Lit](https://lit.dev) (única dependencia, ~5 KB). Siguen siendo elementos estándar, utilizables en HTML plano, React, Vue, Svelte o Tauri. Los controles son *form-associated* (`ElementInternals`) y comparten las clases base `MistyFormControl` y `MistyCheckable`.
-- **Laboratorio Visual (`apps/lab`)**: entorno interactivo para calibrar materiales en vivo antes de congelar valores en los tokens. Lee sus valores por defecto de `@misty/tokens/json`, así que nunca se desincroniza de la fuente de verdad.
+- **Adaptador Web (`@misty-ds/web`)**: **Web Components** con [Lit](https://lit.dev) (única dependencia, ~5 KB). Siguen siendo elementos estándar, utilizables en HTML plano, React, Vue, Svelte o Tauri. Los controles son *form-associated* (`ElementInternals`) y comparten las clases base `MistyFormControl` y `MistyCheckable`.
+- **Laboratorio Visual (`apps/lab`)**: entorno interactivo para calibrar materiales en vivo antes de congelar valores en los tokens. Lee sus valores por defecto de `@misty-ds/tokens/json`, así que nunca se desincroniza de la fuente de verdad.

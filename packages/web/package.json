@@ -1,15 +1,44 @@
 {
-  "name": "@misty/web",
+  "name": "@misty-ds/web",
   "version": "0.2.0",
+  "description": "Misty Web Components (Lit): glass surface, button, input, toggle, checkbox and badge. Form-associated and framework-agnostic.",
+  "license": "MIT",
+  "keywords": [
+    "design-system",
+    "web-components",
+    "lit",
+    "custom-elements",
+    "misty"
+  ],
+  "homepage": "https://github.com/taoreta-ed/misty#readme",
+  "bugs": {
+    "url": "https://github.com/taoreta-ed/misty/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/taoreta-ed/misty.git",
+    "directory": "packages/web"
+  },
   "type": "module",
+  "sideEffects": [
+    "./src/index.js"
+  ],
   "exports": {
     ".": "./src/index.js",
-    "./components/*": "./src/components/*"
+    "./components/*": "./src/components/*",
+    "./package.json": "./package.json"
   },
+  "files": [
+    "src",
+    "README.md"
+  ],
   "dependencies": {
     "lit": "^3.3.3"
   },
   "peerDependencies": {
-    "@misty/tokens": "workspace:^"
+    "@misty-ds/tokens": "workspace:^"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

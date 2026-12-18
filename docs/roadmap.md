@@ -19,7 +19,7 @@
 ---
 
 ## Fase 2 — Tipografía y Componentes de Navegación / Composición
-- ~~Selección de familias tipográficas~~ ✔ Figtree + JetBrains Mono, alojadas en `@misty/tokens/fonts`. Falta la escala tipográfica completa (alturas de línea y estilos de título).
+- ~~Selección de familias tipográficas~~ ✔ Figtree + JetBrains Mono, alojadas en `@misty-ds/tokens/fonts`. Falta la escala tipográfica completa (alturas de línea y estilos de título).
 - Nuevos componentes:
   - Barra superior / navegación estilo ventana (`<misty-navbar>`).
   - Pestañas (`<misty-tabs>`).

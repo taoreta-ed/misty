@@ -1,6 +1,6 @@
 # Especificación de componentes
 
-Contrato **agnóstico a la tecnología** de cada componente, junto con su implementación en `@misty/web` (Web Components con [Lit](https://lit.dev)).
+Contrato **agnóstico a la tecnología** de cada componente, junto con su implementación en `@misty-ds/web` (Web Components con [Lit](https://lit.dev)).
 
 Reglas comunes:
 - Solo consumen tokens semánticos (`--misty-text-*`, `--misty-fill-*`, `--misty-surface-*`, …). Nada de colores fijos.
@@ -89,4 +89,4 @@ Usa `plain` dentro de tablas, listas o texto corrido, donde una píldora tintada
 ---
 
 ## Extender el sistema
-Para crear un control nuevo, extiende `MistyFormControl` (o `MistyCheckable` si es binario), exportados desde `@misty/web`, y reutiliza los estilos `reset`, `motion`, `glass` y `focusRing` de `src/styles/shared.js`.
+Para crear un control nuevo, extiende `MistyFormControl` (o `MistyCheckable` si es binario), exportados desde `@misty-ds/web`, y reutiliza los estilos `reset`, `motion`, `glass` y `focusRing` de `src/styles/shared.js`.

@@ -1,5 +1,5 @@
 {
-  "name": "@misty/lab",
+  "name": "@misty-ds/lab",
   "private": true,
   "version": "0.2.0",
   "type": "module",
@@ -9,8 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@misty/tokens": "workspace:*",
-    "@misty/web": "workspace:*"
+    "@misty-ds/tokens": "workspace:*",
+    "@misty-ds/web": "workspace:*"
   },
   "devDependencies": {
     "vite": "^6.0.0"

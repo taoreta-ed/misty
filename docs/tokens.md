@@ -93,8 +93,8 @@ Las superficies de primer nivel (header, tarjetas, calibrador) no cambian.
 Ambas son OFL y vienen alojadas en el propio paquete (Fontsource). La aplicación debe cargarlas una vez:
 
 ```js
-import '@misty/tokens/css';
-import '@misty/tokens/fonts';
+import '@misty-ds/tokens/css';
+import '@misty-ds/tokens/fonts';
 ```
 
 Si no se cargan, los tokens caen a la fuente del sistema. Escala de tamaños: `2xs` 11 px (badges), `xs` 12, `sm` 13, `md` 14, `lg` 16 y `xl` 20 px.
@@ -116,7 +116,7 @@ Si no se cargan, los tokens caen a la fuente del sistema. Escala de tamaños: `2
 
 ## 6. Radio de esquinas
 
-Los radios se definen en `packages/tokens/src/primitive/dimension.json`. Uso en `@misty/web`:
+Los radios se definen en `packages/tokens/src/primitive/dimension.json`. Uso en `@misty-ds/web`:
 
 | Componente | Elemento | Radio |
 | :--- | :--- | :--- |
@@ -129,7 +129,7 @@ Los radios se definen en `packages/tokens/src/primitive/dimension.json`. Uso en 
 
 Notas:
 
-- Los componentes leen `var(--misty-radius-*)` **sin valor de respaldo**. El proyecto que los usa debe importar `@misty/tokens/css`; si no, el radio queda en `0`.
+- Los componentes leen `var(--misty-radius-*)` **sin valor de respaldo**. El proyecto que los usa debe importar `@misty-ds/tokens/css`; si no, el radio queda en `0`.
 - El slider **Radio de esquinas** del calibrador controla `md` y deriva el resto manteniendo la proporción: `sm = md × 0.75` y `lg = md × 2`. **Copiar tokens** exporta los tres. `pill` no cambia.
 
 ---
