@@ -1,5 +1,7 @@
 # Misty Design System
 
+**Español** · [English](README.en.md)
+
 **Misty** es un sistema de diseño agnóstico a la tecnología cuya identidad visual combina **cristales ligeros y esmerilados** (inspirados en Windows 7 Aero), **jerarquía física sutil por elevación** (inspirada en Material Design) y un **sistema de color en capas translúcidas** (inspirado en Arco Design): paletas de 10 pasos y rellenos, bordes y tintes con alfa.
 
 ---
