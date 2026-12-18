@@ -12,6 +12,42 @@
 
 ---
 
+## Screenshots
+
+The lab on its four test backgrounds, and each group of components. Regenerate them with `pnpm screenshots`.
+
+| Misty Sky | Frosted Meadow |
+| --- | --- |
+| ![Misty Sky](docs/images/lab-sky-light.png) | ![Frosted Meadow](docs/images/lab-meadow-light.png) |
+| **Geometric Grid** | **Clean Neutral** |
+| ![Geometric Grid](docs/images/lab-grid-light.png) | ![Clean Neutral](docs/images/lab-neutral-light.png) |
+
+**Color**
+
+![Color](docs/images/01-color-light.png)
+
+**Surfaces and elevation**
+
+![Surfaces and elevation](docs/images/02-superficies-y-elevacion-light.png)
+
+**Buttons**
+
+![Buttons](docs/images/03-botones-light.png)
+
+**Input controls**
+
+![Input controls](docs/images/04-controles-de-entrada-light.png)
+
+**Badges and composed view**
+
+![Badges and composed view](docs/images/05-badges-y-vista-compuesta-light.png)
+
+**Native form**
+
+![Native form](docs/images/06-formulario-nativo-light.png)
+
+---
+
 ## Quick start
 
 Requirements: `Node.js` (v20+) and `pnpm`.
