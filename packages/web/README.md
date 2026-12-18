@@ -2,6 +2,10 @@
 
 Web Components del sistema de diseño **Misty**, hechos con [Lit](https://lit.dev): `misty-surface`, `misty-button`, `misty-input`, `misty-toggle`, `misty-checkbox` y `misty-badge`. Son elementos estándar, así que funcionan en HTML plano, React, Vue, Svelte o Tauri. Los controles son *form-associated*.
 
+![Botones de Misty: primary, tinted, glass y ghost](https://raw.githubusercontent.com/taoreta-ed/misty/main/docs/images/03-botones-light.png)
+
+![Controles de entrada de Misty: campos, toggles y checkboxes](https://raw.githubusercontent.com/taoreta-ed/misty/main/docs/images/04-controles-de-entrada-light.png)
+
 ```bash
 pnpm add @misty-ds/web @misty-ds/tokens
 ```

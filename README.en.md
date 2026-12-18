@@ -4,11 +4,11 @@
 
 **Misty** is a technology-agnostic design system whose visual identity combines **light, frosted glass** (inspired by Windows 7 Aero), **subtle physical hierarchy through elevation** (inspired by Material Design) and a **layered translucent color system** (inspired by Arco Design): 10-step palettes plus fills, borders and tints with alpha.
 
-<!-- When the lab is live and the screenshots exist:
+<!-- When GitHub Pages is live:
 **[Live demo](https://taoreta-ed.github.io/misty/)**
+-->
 
 ![Misty lab on the Misty Sky background](https://raw.githubusercontent.com/taoreta-ed/misty/main/docs/images/lab-sky-light.png)
--->
 
 ---
 
@@ -31,6 +31,9 @@ pnpm tokens:check
 
 # Full build: tokens + contrast + lab
 pnpm build
+
+# Regenerate the screenshots in docs/images/ (after pnpm build)
+pnpm screenshots
 ```
 
 ---
