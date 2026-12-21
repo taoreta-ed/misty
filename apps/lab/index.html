@@ -3,398 +3,616 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Misty — Laboratorio Visual</title>
+    <title data-i18n="meta.title">Misty: sistema de diseño de cristal esmerilado</title>
+    <meta
+      name="description"
+      content="Web Components y tokens que dejan ver el fondo y mantienen el texto legible, en claro y en oscuro."
+      data-i18n-attr="content:meta.description"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Social cards need absolute URLs: update these if the lab moves to another address. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://taoreta-ed.github.io/misty/" />
+    <meta property="og:title" content="Misty: sistema de diseño de cristal esmerilado" />
+    <meta property="og:description" content="Web Components y tokens que dejan ver el fondo y mantienen el texto legible, en claro y en oscuro." />
+    <meta property="og:image" content="https://taoreta-ed.github.io/misty/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script>
-      // Runs before first paint so the page never flashes the wrong theme. Kept in sync with src/theme.js.
+      // Runs before first paint so the page never flashes the wrong theme or language.
+      // Kept in sync with src/theme.js and src/i18n.js.
       (() => {
-        let saved = null;
-        try { saved = localStorage.getItem('misty-lab-theme'); } catch {}
+        const root = document.documentElement;
+        const read = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+
+        const theme = read('misty-lab-theme');
         const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : system;
+        root.dataset.theme = theme === 'dark' || theme === 'light' ? theme : system;
+
+        const known = (value) => (value === 'es' || value === 'en' ? value : null);
+        root.lang =
+          known(new URLSearchParams(location.search).get('lang')) ??
+          known(read('misty-lab-lang')) ??
+          (navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en');
+        // The HTML is in Spanish: any other language stays hidden until i18n.js has translated it.
+        if (root.lang !== 'es') root.dataset.translating = '';
       })();
     </script>
+    <style>
+      /* The animation is a safety net: the page shows up after 1s even if the script fails. */
+      html[data-translating] body { visibility: hidden; animation: reveal 0s 1s forwards; }
+      @keyframes reveal { to { visibility: visible; } }
+    </style>
   </head>
   <body data-scene="milkyway">
+    <a class="skip-link" href="#laboratorio" data-i18n="nav.skip">Saltar al laboratorio</a>
     <div class="lab-backdrop" aria-hidden="true"><canvas id="painted-sky"></canvas></div>
 
-    <div class="lab-shell">
-      <header class="lab-header">
-        <misty-surface elevation="3" padding="sm">
-          <div class="header-bar">
-            <div class="brand">
-              <span class="brand-mark" aria-hidden="true"></span>
-              <div>
-                <h1>Misty Design System</h1>
-                <p>Cristal esmerilado · color en capas translúcidas</p>
-              </div>
-              <misty-badge variant="accent">v0.2 <span id="theme-name">Light</span></misty-badge>
-            </div>
+    <header class="site-nav">
+      <misty-surface elevation="3" padding="none">
+        <div class="nav-bar">
+          <a class="brand" href="#inicio">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+              <defs>
+                <linearGradient id="mark-disc" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="var(--misty-accent-4)" />
+                  <stop offset="1" stop-color="var(--misty-accent-7)" />
+                </linearGradient>
+                <filter id="mark-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2" /></filter>
+                <clipPath id="mark-pane"><rect x="11" y="13" width="20" height="17" rx="5" /></clipPath>
+              </defs>
+              <circle cx="13" cy="13" r="12" fill="url(#mark-disc)" />
+              <g clip-path="url(#mark-pane)">
+                <rect x="11" y="13" width="20" height="17" fill="var(--misty-accent-3)" />
+                <circle cx="13" cy="13" r="12" fill="var(--misty-accent-5)" filter="url(#mark-blur)" />
+                <rect x="11" y="13" width="20" height="17" fill="var(--misty-color-white)" opacity="0.3" />
+              </g>
+            </svg>
+            <span>Misty</span>
+          </a>
 
-            <div class="scene-switcher" role="group" aria-label="Fondos de prueba">
-              <span class="scene-label">Fondo</span>
-              <misty-button size="sm" variant="glass" data-scene-btn="sky">Misty Sky</misty-button>
-              <misty-button size="sm" variant="tinted" data-scene-btn="milkyway" aria-pressed="true">Milky Way</misty-button>
-              <misty-button size="sm" variant="glass" data-scene-btn="pixel"><span>8-bit <span data-only="light">Day</span><span data-only="dark">Night</span></span></misty-button>
-              <misty-button size="sm" variant="glass" data-scene-btn="meadow">Frosted Meadow</misty-button>
-              <misty-button size="sm" variant="glass" data-scene-btn="grid">Geometric Grid</misty-button>
-              <misty-button size="sm" variant="glass" data-scene-btn="neutral">Clean Neutral</misty-button>
-              <misty-button size="sm" variant="ghost" id="theme-toggle">
-                <svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true">
-                  <path class="icon-moon" d="M13.4 9.8A5.8 5.8 0 0 1 6.2 2.6a5.8 5.8 0 1 0 7.2 7.2Z" />
-                  <g class="icon-sun">
-                    <circle cx="8" cy="8" r="2.8" />
-                    <path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1" />
-                  </g>
-                </svg>
-                <span class="visually-hidden" id="theme-toggle-label">Cambiar a modo oscuro</span>
-              </misty-button>
+          <nav class="nav-chapters" aria-label="Capítulos" data-i18n-attr="aria-label:nav.chapters">
+            <a class="nav-item" href="#fundamentos" data-i18n="chapter.foundations">Fundamentos</a>
+            <a class="nav-item" href="#componentes" data-i18n="chapter.components">Componentes</a>
+            <a class="nav-item" href="#contexto" data-i18n="chapter.context">En contexto</a>
+          </nav>
+
+          <div class="nav-tools">
+            <button class="nav-item" type="button" id="scene-button" popovertarget="scene-menu">
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="1.8" y="2.8" width="12.4" height="10.4" rx="2.4" />
+                <circle cx="5.4" cy="6.2" r="1.1" />
+                <path d="m2.2 11.6 3.4-2.7 2.3 1.7 2.9-3.1 3.2 3.2" />
+              </svg>
+              <span class="nav-label" data-i18n="nav.scene">Fondo</span>
+            </button>
+            <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:nav.language">
+              <button class="nav-item" type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
+              <button class="nav-item" type="button" data-lang="en" lang="en" aria-label="English">EN</button>
             </div>
+            <button class="nav-item nav-icon" type="button" id="theme-toggle">
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path class="icon-moon" d="M13.4 9.8A5.8 5.8 0 0 1 6.2 2.6a5.8 5.8 0 1 0 7.2 7.2Z" />
+                <g class="icon-sun">
+                  <circle cx="8" cy="8" r="2.8" />
+                  <path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1" />
+                </g>
+              </svg>
+              <span class="visually-hidden" id="theme-toggle-label">Cambiar a modo oscuro</span>
+            </button>
+            <a class="nav-item nav-icon" href="https://github.com/taoreta-ed/misty" title="GitHub">
+              <svg class="icon icon-solid" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+              </svg>
+              <span class="visually-hidden">GitHub</span>
+            </a>
           </div>
-        </misty-surface>
-      </header>
+        </div>
+      </misty-surface>
+    </header>
 
-      <div class="lab-layout">
-        <main class="lab-showcase">
-          <!-- 0. Color -->
-          <section class="showcase-section" id="color">
-            <div class="section-head">
-              <h2>Color</h2>
-              <p>
-                Paletas de 10 pasos generadas desde un color base (paso 6) y capas semánticas translúcidas: rellenos,
-                bordes y tintes que dejan ver el fondo.
-              </p>
-            </div>
+    <!-- Outside the nav on purpose: inside another glass layer it would inherit the nested
+         recipe (no blur of its own, lower opacity). The same goes for the calibrator below. -->
+    <div class="scene-menu" id="scene-menu" popover aria-label="Fondos" data-i18n-attr="aria-label:nav.scenes">
+      <misty-surface elevation="3" padding="sm">
+        <div class="scene-options">
+          <button class="scene-option" type="button" data-scene-btn="milkyway"><span class="scene-thumb"><canvas></canvas></span>Milky Way</button>
+          <button class="scene-option" type="button" data-scene-btn="pixel"><span class="scene-thumb"><canvas></canvas></span><span>8-bit <span data-only="light">Day</span><span data-only="dark">Night</span></span></button>
+          <button class="scene-option" type="button" data-scene-btn="sky"><span class="scene-thumb"><i></i></span>Misty Sky</button>
+          <button class="scene-option" type="button" data-scene-btn="meadow"><span class="scene-thumb"><i></i></span>Frosted Meadow</button>
+          <button class="scene-option" type="button" data-scene-btn="grid"><span class="scene-thumb"><i></i></span>Geometric Grid</button>
+          <button class="scene-option" type="button" data-scene-btn="neutral"><span class="scene-thumb"><i></i></span>Clean Neutral</button>
+        </div>
+      </misty-surface>
+    </div>
 
-            <misty-surface elevation="2">
-              <div class="ramps" id="ramps"></div>
+    <div class="page">
+      <main>
+        <!-- Welcome -->
+        <section class="hero" id="inicio">
+          <div class="shell hero-stage">
+            <h1 class="wordmark"><span class="visually-hidden">Misty</span></h1>
+
+            <misty-surface elevation="1" padding="none" class="glass-window" id="glass-window">
+              <div class="window-bar" id="window-bar">
+                <button
+                  class="window-grip"
+                  type="button"
+                  id="window-grip"
+                  title="Arrástrala, o muévela con las flechas del teclado. Doble clic para devolverla a su sitio."
+                  data-i18n-attr="title:hero.gripHint"
+                >
+                  <svg viewBox="0 0 10 14" aria-hidden="true">
+                    <circle cx="2.5" cy="2.5" r="1.3" /><circle cx="7.5" cy="2.5" r="1.3" />
+                    <circle cx="2.5" cy="7" r="1.3" /><circle cx="7.5" cy="7" r="1.3" />
+                    <circle cx="2.5" cy="11.5" r="1.3" /><circle cx="7.5" cy="11.5" r="1.3" />
+                  </svg>
+                  <span data-i18n="hero.grip">Arrastra el cristal</span>
+                </button>
+              </div>
+              <misty-surface elevation="3" class="window-body">
+                <div class="window-controls">
+                  <label class="slider-item">
+                    <span class="slider-header"><span data-i18n="hero.opacity">Opacidad</span><code data-calibrate-value="opacity"></code></span>
+                    <input type="range" data-calibrate="opacity" />
+                  </label>
+                  <label class="slider-item">
+                    <span class="slider-header"><span data-i18n="hero.blur">Desenfoque</span><code data-calibrate-value="blur"></code></span>
+                    <input type="range" data-calibrate="blur" />
+                  </label>
+                  <misty-button variant="glass" size="sm" data-open-calibrator data-i18n="hero.allSettings">Todos los ajustes</misty-button>
+                </div>
+              </misty-surface>
             </misty-surface>
 
-            <div class="grid-2">
+            <div class="hero-copy on-sky">
+              <p class="hero-tagline" data-i18n="hero.tagline">Un sistema de diseño de cristal esmerilado para la web.</p>
+              <p class="hero-support" data-i18n="hero.support">Web Components y tokens que dejan ver el fondo y mantienen el texto legible, en claro y en oscuro.</p>
+            </div>
+
+            <div class="hero-actions">
+              <a class="link-button primary" href="#laboratorio" data-i18n="hero.explore">Ver el laboratorio</a>
+              <a class="link-button" href="https://github.com/taoreta-ed/misty">GitHub</a>
+              <div class="install">
+                <code>pnpm add @misty-ds/web @misty-ds/tokens</code>
+                <misty-button variant="ghost" size="sm" data-copy="pnpm add @misty-ds/web @misty-ds/tokens" data-i18n="copy.idle">Copiar</misty-button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Lab -->
+        <div class="shell lab" id="laboratorio" tabindex="-1">
+          <section class="chapter" id="fundamentos">
+            <header class="chapter-head on-sky">
+              <h2 data-i18n="chapter.foundations">Fundamentos</h2>
+              <p data-i18n="chapter.foundationsIntro">El material del que está hecho todo lo demás: color en capas translúcidas, tinte y densidad del cristal.</p>
+            </header>
+
+            <!-- Color -->
+            <section class="showcase-section" id="color" data-shot="01-color">
+              <div class="section-head on-sky">
+                <h3>Color</h3>
+                <p data-i18n="color.intro">
+                  Paletas de 10 pasos generadas desde un color base (paso 6) y capas semánticas translúcidas: rellenos,
+                  bordes y tintes que dejan ver el fondo.
+                </p>
+              </div>
+
+              <misty-surface elevation="2">
+                <div class="ramps" id="ramps"></div>
+              </misty-surface>
+
               <misty-surface elevation="1">
-                <div class="card-stack">
-                  <h3>Superficies de cristal</h3>
-                  <div class="layer-row">
-                    <div class="layer" style="background: var(--misty-surface-1)"><code>surface-1</code></div>
-                    <div class="layer" style="background: var(--misty-surface-2)"><code>surface-2</code></div>
-                    <div class="layer" style="background: var(--misty-surface-3)"><code>surface-3</code></div>
-                    <div class="layer" style="background: var(--misty-surface-popup)"><code>popup</code></div>
+                <div class="layer-groups">
+                  <div class="layer-group">
+                    <h4 data-i18n="color.surfaces">Superficies de cristal</h4>
+                    <div class="layer-row">
+                      <div class="layer" style="background: var(--misty-surface-1)"><code>surface-1</code></div>
+                      <div class="layer" style="background: var(--misty-surface-2)"><code>surface-2</code></div>
+                      <div class="layer" style="background: var(--misty-surface-3)"><code>surface-3</code></div>
+                      <div class="layer" style="background: var(--misty-surface-popup)"><code>popup</code></div>
+                    </div>
                   </div>
-                  <h3>Rellenos neutros</h3>
-                  <div class="layer-row">
-                    <div class="layer" style="background: var(--misty-fill-1)"><code>fill-1</code></div>
-                    <div class="layer" style="background: var(--misty-fill-2)"><code>fill-2</code></div>
-                    <div class="layer" style="background: var(--misty-fill-3)"><code>fill-3</code></div>
-                    <div class="layer" style="background: var(--misty-fill-4)"><code>fill-4</code></div>
+                  <div class="layer-group">
+                    <h4 data-i18n="color.tints">Tintes de acento</h4>
+                    <div class="layer-row">
+                      <div class="layer tint" style="background: var(--misty-accent-light-1)"><code>light-1</code></div>
+                      <div class="layer tint" style="background: var(--misty-accent-light-2)"><code>light-2</code></div>
+                      <div class="layer tint" style="background: var(--misty-accent-light-3)"><code>light-3</code></div>
+                      <div class="layer tint" style="background: var(--misty-accent-light-4)"><code>light-4</code></div>
+                    </div>
                   </div>
-                </div>
-              </misty-surface>
-
-              <misty-surface elevation="1">
-                <div class="card-stack">
-                  <h3>Tintes de acento</h3>
-                  <div class="layer-row">
-                    <div class="layer tint" style="background: var(--misty-accent-light-1)"><code>light-1</code></div>
-                    <div class="layer tint" style="background: var(--misty-accent-light-2)"><code>light-2</code></div>
-                    <div class="layer tint" style="background: var(--misty-accent-light-3)"><code>light-3</code></div>
-                    <div class="layer tint" style="background: var(--misty-accent-light-4)"><code>light-4</code></div>
+                  <div class="layer-group">
+                    <h4 data-i18n="color.fills">Rellenos neutros</h4>
+                    <div class="layer-row">
+                      <div class="layer" style="background: var(--misty-fill-1)"><code>fill-1</code></div>
+                      <div class="layer" style="background: var(--misty-fill-2)"><code>fill-2</code></div>
+                      <div class="layer" style="background: var(--misty-fill-3)"><code>fill-3</code></div>
+                      <div class="layer" style="background: var(--misty-fill-4)"><code>fill-4</code></div>
+                    </div>
                   </div>
-                  <h3>Bordes y texto</h3>
-                  <div class="layer-row">
-                    <div class="layer outline" style="border-color: var(--misty-border-1)"><code>border-1</code></div>
-                    <div class="layer outline" style="border-color: var(--misty-border-2)"><code>border-2</code></div>
-                    <div class="layer outline" style="border-color: var(--misty-border-3)"><code>border-3</code></div>
-                    <div class="layer outline" style="border-color: var(--misty-border-4)"><code>border-4</code></div>
-                  </div>
-                  <div class="text-levels">
-                    <span style="color: var(--misty-text-1)">text-1 Primario</span>
-                    <span style="color: var(--misty-text-2)">text-2 Secundario</span>
-                    <span style="color: var(--misty-text-3)">text-3 Terciario</span>
-                    <span style="color: var(--misty-text-4)">text-4 Deshabilitado</span>
+                  <div class="layer-group">
+                    <h4 data-i18n="color.borders">Bordes</h4>
+                    <div class="layer-row">
+                      <div class="layer outline" style="border-color: var(--misty-border-1)"><code>border-1</code></div>
+                      <div class="layer outline" style="border-color: var(--misty-border-2)"><code>border-2</code></div>
+                      <div class="layer outline" style="border-color: var(--misty-border-3)"><code>border-3</code></div>
+                      <div class="layer outline" style="border-color: var(--misty-border-4)"><code>border-4</code></div>
+                    </div>
                   </div>
                 </div>
-              </misty-surface>
-            </div>
-          </section>
-
-          <!-- Comparador de tintes (herramienta: no sale en las capturas de docs) -->
-          <section class="showcase-section" id="tintes" data-lab-only>
-            <div class="section-head">
-              <h2>Tinte del cristal</h2>
-              <p>
-                Opciones para <code>glass.tint</code> en paralelo sobre el fondo activo. Aplica una para verla en toda la
-                página; “Copiar tokens” la incluye.
-              </p>
-            </div>
-            <div class="tint-grid" id="tints"></div>
-          </section>
-
-          <!-- 1. Superficies -->
-          <section class="showcase-section">
-            <div class="section-head">
-              <h2>Superficies y elevación</h2>
-              <p>Cada nivel aumenta la densidad del cristal y la profundidad de la sombra.</p>
-            </div>
-
-            <div class="grid-3">
-              <misty-surface elevation="1">
-                <div class="card-stack">
-                  <misty-badge>Elevation 1</misty-badge>
-                  <h3>Base / contenedor</h3>
-                  <p class="muted">Cristal ligero para agrupar secciones sobre fondos ricos.</p>
+                <div class="text-levels">
+                  <div style="color: var(--misty-text-1)"><span data-i18n="color.text1">Primario</span><code>text-1</code></div>
+                  <div style="color: var(--misty-text-2)"><span data-i18n="color.text2">Secundario</span><code>text-2</code></div>
+                  <div style="color: var(--misty-text-3)"><span data-i18n="color.text3">Terciario</span><code>text-3</code></div>
+                  <div style="color: var(--misty-text-4)"><span data-i18n="color.text4">Deshabilitado</span><code>text-4</code></div>
                 </div>
               </misty-surface>
+            </section>
 
-              <misty-surface elevation="2" interactive tabindex="0">
-                <div class="card-stack">
-                  <misty-badge variant="accent">Elevation 2 · Interactive</misty-badge>
-                  <h3>Tarjeta estándar</h3>
-                  <p class="muted">Al pasar el cursor se densifica y gana sombra, sin saltar.</p>
-                </div>
-              </misty-surface>
+            <!-- Glass tint (a tool: it has no data-shot, so it is left out of the docs screenshots) -->
+            <section class="showcase-section" id="tintes">
+              <div class="section-head on-sky">
+                <h3 data-i18n="tint.title">Tinte del cristal</h3>
+                <p data-i18n-html="tint.intro">
+                  Opciones para <code>glass.tint</code> en paralelo sobre el fondo activo. Aplica una para verla en toda la
+                  página; “Copiar tokens” la incluye.
+                </p>
+              </div>
+              <div class="tint-grid" id="tints"></div>
+            </section>
 
-              <misty-surface elevation="3">
-                <div class="card-stack">
-                  <misty-badge variant="success">Elevation 3</misty-badge>
-                  <h3>Panel flotante</h3>
-                  <p class="muted">Máxima densidad y sombra profunda para capas superiores.</p>
-                </div>
-              </misty-surface>
-            </div>
+            <!-- Surfaces -->
+            <section class="showcase-section" id="superficies" data-shot="02-superficies-y-elevacion">
+              <div class="section-head on-sky">
+                <h3 data-i18n="surface.title">Superficies y elevación</h3>
+                <p data-i18n="surface.intro">Cada nivel aumenta la densidad del cristal y se separa más del fondo.</p>
+              </div>
 
-            <misty-surface elevation="1">
-              <div class="nested-row">
-                <div>
-                  <h3>Cristal sobre cristal</h3>
-                  <p class="muted">Una capa elevation 3 anidada en una elevation 1 debe distinguirse sin perder contraste.</p>
-                </div>
-                <misty-surface elevation="3" padding="sm" class="nested-inner">
-                  <div class="card-stack-tight">
-                    <strong>Capa anidada</strong>
-                    <span class="muted">surface-3 sobre surface-1</span>
+              <div class="planes">
+                <misty-surface elevation="1" class="plane">
+                  <div class="card-stack">
+                    <misty-badge>Elevation 1</misty-badge>
+                    <h4 data-i18n="surface.baseTitle">Base / contenedor</h4>
+                    <p class="muted" data-i18n="surface.baseText">Cristal ligero para agrupar secciones sobre fondos ricos.</p>
+                  </div>
+                </misty-surface>
+                <misty-surface elevation="2" interactive tabindex="0" class="plane">
+                  <div class="card-stack">
+                    <misty-badge variant="accent">Elevation 2 · Interactive</misty-badge>
+                    <h4 data-i18n="surface.cardTitle">Tarjeta estándar</h4>
+                    <p class="muted" data-i18n="surface.cardText">Al pasar el cursor se vuelve más densa, sin saltar.</p>
+                  </div>
+                </misty-surface>
+                <misty-surface elevation="3" class="plane">
+                  <div class="card-stack">
+                    <misty-badge variant="success">Elevation 3</misty-badge>
+                    <h4 data-i18n="surface.panelTitle">Panel flotante</h4>
+                    <p class="muted" data-i18n="surface.panelText">Máxima densidad para las capas superiores.</p>
                   </div>
                 </misty-surface>
               </div>
-            </misty-surface>
+
+              <misty-surface elevation="1">
+                <div class="nested-row">
+                  <div>
+                    <h4 data-i18n="surface.nestedTitle">Cristal sobre cristal</h4>
+                    <p class="muted" data-i18n="surface.nestedText">Una capa elevation 3 anidada en una elevation 1 debe distinguirse sin perder contraste.</p>
+                  </div>
+                  <misty-surface elevation="3" padding="sm" class="nested-inner">
+                    <div class="card-stack-tight">
+                      <strong data-i18n="surface.nestedLayer">Capa anidada</strong>
+                      <span class="muted" data-i18n="surface.nestedNote">surface-3 sobre surface-1</span>
+                    </div>
+                  </misty-surface>
+                </div>
+              </misty-surface>
+            </section>
           </section>
 
-          <!-- 2. Botones -->
-          <section class="showcase-section">
-            <div class="section-head">
-              <h2>Botones</h2>
-              <p>Cuatro énfasis: sólido, tintado, cristal y fantasma.</p>
-            </div>
+          <section class="chapter" id="componentes">
+            <header class="chapter-head on-sky">
+              <h2 data-i18n="chapter.components">Componentes</h2>
+              <p data-i18n="chapter.componentsIntro">Web Components estándar: funcionan en cualquier framework o sin ninguno.</p>
+            </header>
 
-            <misty-surface elevation="2">
-              <div class="button-matrix">
-                <div class="button-row">
-                  <span class="row-label">Primary</span>
-                  <misty-button variant="primary" size="sm">Pequeño</misty-button>
-                  <misty-button variant="primary">Acción principal</misty-button>
-                  <misty-button variant="primary" size="lg">Grande</misty-button>
-                  <misty-button variant="primary" disabled>Deshabilitado</misty-button>
-                </div>
-                <div class="button-row">
-                  <span class="row-label">Tinted</span>
-                  <misty-button variant="tinted" size="sm">Pequeño</misty-button>
-                  <misty-button variant="tinted">Cristal tintado</misty-button>
-                  <misty-button variant="tinted" size="lg">Grande</misty-button>
-                  <misty-button variant="tinted" disabled>Deshabilitado</misty-button>
-                </div>
-                <div class="button-row">
-                  <span class="row-label">Glass</span>
-                  <misty-button variant="glass" size="sm">Pequeño</misty-button>
-                  <misty-button variant="glass">Cristal neutro</misty-button>
-                  <misty-button variant="glass" size="lg">Grande</misty-button>
-                  <misty-button variant="glass" disabled>Deshabilitado</misty-button>
-                </div>
-                <div class="button-row">
-                  <span class="row-label">Ghost</span>
-                  <misty-button variant="ghost" size="sm">Pequeño</misty-button>
-                  <misty-button variant="ghost">Secundario</misty-button>
-                  <misty-button variant="ghost" size="lg">Grande</misty-button>
-                  <misty-button variant="ghost" disabled>Deshabilitado</misty-button>
-                </div>
+            <!-- Buttons -->
+            <section class="showcase-section spec" id="botones" data-shot="03-botones">
+              <div class="spec-info on-sky">
+                <h3 data-i18n="button.title">Botones</h3>
+                <code class="tag">&lt;misty-button&gt;</code>
+                <p data-i18n="button.intro">Cuatro énfasis: sólido, tintado, cristal y fantasma.</p>
+                <a href="https://github.com/taoreta-ed/misty/blob/main/docs/components.md#button-misty-button" data-i18n="spec.link">Ver especificación</a>
               </div>
-            </misty-surface>
+
+              <misty-surface elevation="2">
+                <table class="matrix">
+                  <thead>
+                    <tr><td></td><th scope="col">sm</th><th scope="col">md</th><th scope="col">lg</th><th scope="col">disabled</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">primary</th>
+                      <td><misty-button variant="primary" size="sm" data-i18n="button.small">Pequeño</misty-button></td>
+                      <td><misty-button variant="primary" data-i18n="button.primary">Acción principal</misty-button></td>
+                      <td><misty-button variant="primary" size="lg" data-i18n="button.large">Grande</misty-button></td>
+                      <td><misty-button variant="primary" disabled data-i18n="button.disabled">Deshabilitado</misty-button></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">tinted</th>
+                      <td><misty-button variant="tinted" size="sm" data-i18n="button.small">Pequeño</misty-button></td>
+                      <td><misty-button variant="tinted" data-i18n="button.tinted">Cristal tintado</misty-button></td>
+                      <td><misty-button variant="tinted" size="lg" data-i18n="button.large">Grande</misty-button></td>
+                      <td><misty-button variant="tinted" disabled data-i18n="button.disabled">Deshabilitado</misty-button></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">glass</th>
+                      <td><misty-button variant="glass" size="sm" data-i18n="button.small">Pequeño</misty-button></td>
+                      <td><misty-button variant="glass" data-i18n="button.glass">Cristal neutro</misty-button></td>
+                      <td><misty-button variant="glass" size="lg" data-i18n="button.large">Grande</misty-button></td>
+                      <td><misty-button variant="glass" disabled data-i18n="button.disabled">Deshabilitado</misty-button></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">ghost</th>
+                      <td><misty-button variant="ghost" size="sm" data-i18n="button.small">Pequeño</misty-button></td>
+                      <td><misty-button variant="ghost" data-i18n="button.ghost">Secundario</misty-button></td>
+                      <td><misty-button variant="ghost" size="lg" data-i18n="button.large">Grande</misty-button></td>
+                      <td><misty-button variant="ghost" disabled data-i18n="button.disabled">Deshabilitado</misty-button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </misty-surface>
+            </section>
+
+            <!-- Controls -->
+            <section class="showcase-section spec" id="controles" data-shot="04-controles-de-entrada">
+              <div class="spec-info on-sky">
+                <h3 data-i18n="control.title">Controles de entrada</h3>
+                <code class="tag">&lt;misty-input&gt;</code>
+                <code class="tag">&lt;misty-toggle&gt;</code>
+                <code class="tag">&lt;misty-checkbox&gt;</code>
+                <p data-i18n="control.intro">Campos rehundidos que se vuelven más opacos al enfocar; controles accesibles por teclado.</p>
+                <a href="https://github.com/taoreta-ed/misty/blob/main/docs/components.md#input-misty-input" data-i18n="spec.link">Ver especificación</a>
+              </div>
+
+              <div class="control-panels">
+                <misty-surface elevation="2">
+                  <div class="card-stack">
+                    <misty-input
+                      label="Nombre del proyecto"
+                      placeholder="ej. Misty Desktop Shell"
+                      helper="Al enfocar, el cristal aumenta su opacidad."
+                      data-i18n-attr="label:control.name;placeholder:control.namePlaceholder;helper:control.nameHelper"
+                    ></misty-input>
+                    <misty-input
+                      label="Token de acceso"
+                      value="invalid-token-99"
+                      error="Formato de token inválido."
+                      data-i18n-attr="label:control.token;error:control.tokenError"
+                    ></misty-input>
+                    <misty-input
+                      label="Campo deshabilitado"
+                      value="Solo lectura"
+                      disabled
+                      data-i18n-attr="label:control.disabled;value:control.disabledValue"
+                    ></misty-input>
+                  </div>
+                </misty-surface>
+
+                <misty-surface elevation="2">
+                  <div class="controls-list">
+                    <misty-toggle checked label="Efecto de cristal activo" data-i18n-attr="label:control.toggleOn"></misty-toggle>
+                    <misty-toggle label="Animaciones reducidas" data-i18n-attr="label:control.toggleOff"></misty-toggle>
+                    <misty-toggle disabled label="Opción bloqueada" data-i18n-attr="label:control.toggleDisabled"></misty-toggle>
+                    <hr class="divider" />
+                    <misty-checkbox checked label="Incluir sombras multicapa" data-i18n-attr="label:control.checkOn"></misty-checkbox>
+                    <misty-checkbox indeterminate label="Selección parcial" data-i18n-attr="label:control.checkMixed"></misty-checkbox>
+                    <misty-checkbox label="Exportar variables CSS" data-i18n-attr="label:control.checkOff"></misty-checkbox>
+                    <misty-checkbox disabled label="Sincronizar con Rust (fase futura)" data-i18n-attr="label:control.checkDisabled"></misty-checkbox>
+                  </div>
+                </misty-surface>
+              </div>
+            </section>
+
+            <!-- Badges -->
+            <section class="showcase-section spec" id="badges" data-shot="05-badges">
+              <div class="spec-info on-sky">
+                <h3>Badges</h3>
+                <code class="tag">&lt;misty-badge&gt;</code>
+                <p data-i18n="badge.intro">Seis estados. La versión sin fondo es para tablas, listas y texto corrido.</p>
+                <a href="https://github.com/taoreta-ed/misty/blob/main/docs/components.md#badge-misty-badge" data-i18n="spec.link">Ver especificación</a>
+              </div>
+
+              <misty-surface elevation="2">
+                <table class="matrix">
+                  <thead>
+                    <tr><td></td><th scope="col">tinted</th><th scope="col">tinted dot</th><th scope="col">plain</th><th scope="col">plain dot</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">neutral</th>
+                      <td><misty-badge>Neutral</misty-badge></td>
+                      <td><misty-badge dot>Neutral</misty-badge></td>
+                      <td><misty-badge appearance="plain">Neutral</misty-badge></td>
+                      <td><misty-badge appearance="plain" dot>Neutral</misty-badge></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">accent</th>
+                      <td><misty-badge variant="accent" data-i18n="badge.accent">Acento</misty-badge></td>
+                      <td><misty-badge variant="accent" dot data-i18n="badge.accent">Acento</misty-badge></td>
+                      <td><misty-badge variant="accent" appearance="plain" data-i18n="badge.accent">Acento</misty-badge></td>
+                      <td><misty-badge variant="accent" appearance="plain" dot data-i18n="badge.accent">Acento</misty-badge></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">info</th>
+                      <td><misty-badge variant="info">Info</misty-badge></td>
+                      <td><misty-badge variant="info" dot>Info</misty-badge></td>
+                      <td><misty-badge variant="info" appearance="plain">Info</misty-badge></td>
+                      <td><misty-badge variant="info" appearance="plain" dot>Info</misty-badge></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">success</th>
+                      <td><misty-badge variant="success" data-i18n="badge.success">Listo</misty-badge></td>
+                      <td><misty-badge variant="success" dot data-i18n="badge.success">Listo</misty-badge></td>
+                      <td><misty-badge variant="success" appearance="plain" data-i18n="badge.success">Listo</misty-badge></td>
+                      <td><misty-badge variant="success" appearance="plain" dot data-i18n="badge.success">Listo</misty-badge></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">warning</th>
+                      <td><misty-badge variant="warning" data-i18n="badge.warning">Calibrando</misty-badge></td>
+                      <td><misty-badge variant="warning" dot data-i18n="badge.warning">Calibrando</misty-badge></td>
+                      <td><misty-badge variant="warning" appearance="plain" data-i18n="badge.warning">Calibrando</misty-badge></td>
+                      <td><misty-badge variant="warning" appearance="plain" dot data-i18n="badge.warning">Calibrando</misty-badge></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">danger</th>
+                      <td><misty-badge variant="danger">Error</misty-badge></td>
+                      <td><misty-badge variant="danger" dot>Error</misty-badge></td>
+                      <td><misty-badge variant="danger" appearance="plain">Error</misty-badge></td>
+                      <td><misty-badge variant="danger" appearance="plain" dot>Error</misty-badge></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </misty-surface>
+            </section>
           </section>
 
-          <!-- 3. Controles -->
-          <section class="showcase-section">
-            <div class="section-head">
-              <h2>Controles de entrada</h2>
-              <p>Campos rehundidos que se vuelven más opacos al enfocar; controles accesibles por teclado.</p>
-            </div>
+          <section class="chapter" id="contexto" data-shot="06-en-contexto">
+            <header class="chapter-head on-sky">
+              <h2 data-i18n="chapter.context">En contexto</h2>
+              <p data-i18n-html="chapter.contextIntro">Los mismos componentes trabajando juntos. En un <code>&lt;form&gt;</code> participan en el envío, el reset, la validación y <code>FormData</code>.</p>
+            </header>
 
-            <div class="grid-2">
-              <misty-surface elevation="2">
-                <div class="card-stack">
-                  <misty-input
-                    label="Nombre del proyecto"
-                    placeholder="ej. Misty Desktop Shell"
-                    helper="Al enfocar, el cristal aumenta su opacidad."
-                  ></misty-input>
-                  <misty-input label="Token de acceso" value="invalid-token-99" error="Formato de token inválido."></misty-input>
-                  <misty-input label="Campo deshabilitado" value="Solo lectura" disabled></misty-input>
-                </div>
-              </misty-surface>
-
-              <misty-surface elevation="2">
-                <div class="card-stack">
-                  <h3>Toggles y checkboxes</h3>
-                  <div class="controls-list">
-                    <misty-toggle checked label="Efecto de cristal activo"></misty-toggle>
-                    <misty-toggle label="Animaciones reducidas"></misty-toggle>
-                    <misty-toggle disabled label="Opción bloqueada"></misty-toggle>
-                  </div>
-                  <hr class="divider" />
-                  <div class="controls-list">
-                    <misty-checkbox checked label="Incluir sombras multicapa"></misty-checkbox>
-                    <misty-checkbox indeterminate label="Selección parcial"></misty-checkbox>
-                    <misty-checkbox label="Exportar variables CSS"></misty-checkbox>
-                    <misty-checkbox disabled label="Sincronizar con Rust (fase futura)"></misty-checkbox>
-                  </div>
-                </div>
-              </misty-surface>
-            </div>
-          </section>
-
-          <!-- 4. Badges + vista compuesta -->
-          <section class="showcase-section">
-            <div class="section-head">
-              <h2>Badges y vista compuesta</h2>
-              <p>Variantes de estado y un panel realista con todos los elementos.</p>
-            </div>
-
-            <div class="grid-2">
-              <misty-surface elevation="2">
-                <div class="card-stack">
-                  <h3>Variantes de badge</h3>
-                  <span class="row-label">Tinted</span>
-                  <div class="badge-row">
-                    <misty-badge>Neutral</misty-badge>
-                    <misty-badge variant="accent">Accent</misty-badge>
-                    <misty-badge variant="info">Info</misty-badge>
-                    <misty-badge variant="success">Listo</misty-badge>
-                    <misty-badge variant="warning">Calibrando</misty-badge>
-                    <misty-badge variant="danger">Error</misty-badge>
-                  </div>
-                  <span class="row-label">Tinted + punto</span>
-                  <div class="badge-row">
-                    <misty-badge dot>Neutral</misty-badge>
-                    <misty-badge variant="accent" dot>Accent</misty-badge>
-                    <misty-badge variant="info" dot>Info</misty-badge>
-                    <misty-badge variant="success" dot>Listo</misty-badge>
-                    <misty-badge variant="warning" dot>Calibrando</misty-badge>
-                    <misty-badge variant="danger" dot>Error</misty-badge>
-                  </div>
-                  <span class="row-label">Solo texto</span>
-                  <div class="badge-row">
-                    <misty-badge appearance="plain">Neutral</misty-badge>
-                    <misty-badge variant="accent" appearance="plain">Accent</misty-badge>
-                    <misty-badge variant="info" appearance="plain">Info</misty-badge>
-                    <misty-badge variant="success" appearance="plain">Listo</misty-badge>
-                    <misty-badge variant="warning" appearance="plain">Calibrando</misty-badge>
-                    <misty-badge variant="danger" appearance="plain">Error</misty-badge>
-                  </div>
-                  <span class="row-label">Texto + punto</span>
-                  <div class="badge-row">
-                    <misty-badge appearance="plain" dot>Neutral</misty-badge>
-                    <misty-badge variant="accent" appearance="plain" dot>Accent</misty-badge>
-                    <misty-badge variant="info" appearance="plain" dot>Info</misty-badge>
-                    <misty-badge variant="success" appearance="plain" dot>Listo</misty-badge>
-                    <misty-badge variant="warning" appearance="plain" dot>Calibrando</misty-badge>
-                    <misty-badge variant="danger" appearance="plain" dot>Error</misty-badge>
-                  </div>
-                </div>
-              </misty-surface>
-
+            <div class="context-grid">
               <misty-surface elevation="3">
                 <div class="card-stack">
                   <div class="widget-head">
                     <div>
-                      <h3>Preferencias de ventana</h3>
-                      <p class="muted">Vista previa compuesta</p>
+                      <h3 data-i18n="context.panelTitle">Preferencias de ventana</h3>
+                      <p class="muted" data-i18n="context.panelNote">Vista previa compuesta</p>
                     </div>
-                    <misty-badge variant="accent" dot>En vivo</misty-badge>
+                    <misty-badge variant="accent" dot data-i18n="badge.live">En vivo</misty-badge>
                   </div>
-                  <misty-input label="Título de la barra" value="Misty Workspace"></misty-input>
-                  <misty-toggle checked label="Translucidez adaptativa"></misty-toggle>
+                  <misty-input label="Título de la barra" value="Misty Workspace" data-i18n-attr="label:context.barTitle"></misty-input>
+                  <misty-toggle checked label="Translucidez adaptativa" data-i18n-attr="label:context.adaptive"></misty-toggle>
                   <div class="widget-actions">
-                    <misty-button variant="ghost" size="sm">Cancelar</misty-button>
-                    <misty-button variant="primary" size="sm">Aplicar cambios</misty-button>
+                    <misty-button variant="ghost" size="sm" data-i18n="context.cancel">Cancelar</misty-button>
+                    <misty-button variant="primary" size="sm" data-i18n="context.apply">Aplicar cambios</misty-button>
                   </div>
                 </div>
               </misty-surface>
+
+              <misty-surface elevation="2">
+                <form id="demo-form" class="demo-form" novalidate>
+                  <div class="form-fields">
+                    <h3 data-i18n="form.title">Formulario nativo</h3>
+                    <misty-input name="project" label="Proyecto" placeholder="Obligatorio" required data-i18n-attr="label:form.project;placeholder:form.required"></misty-input>
+                    <misty-input name="email" type="email" label="Correo" placeholder="nombre@dominio.com" data-i18n-attr="label:form.email;placeholder:form.emailPlaceholder"></misty-input>
+                    <div class="controls-list">
+                      <misty-toggle name="glass" checked label="Usar cristal" data-i18n-attr="label:form.glass"></misty-toggle>
+                      <misty-checkbox name="terms" value="accepted" required label="Acepto las condiciones" data-i18n-attr="label:form.terms"></misty-checkbox>
+                    </div>
+                    <div class="widget-actions">
+                      <misty-button type="reset" variant="ghost" data-i18n="form.reset">Restablecer</misty-button>
+                      <misty-button type="submit" name="action" value="save" data-i18n="form.submit">Enviar</misty-button>
+                    </div>
+                  </div>
+                  <pre class="form-output" id="form-output" aria-live="polite"></pre>
+                </form>
+              </misty-surface>
             </div>
           </section>
+        </div>
+      </main>
 
-          <!-- 5. Formulario -->
-          <section class="showcase-section">
-            <div class="section-head">
-              <h2>Formulario nativo</h2>
-              <p>Los componentes participan en <code>&lt;form&gt;</code>: envío, reset, validación y <code>FormData</code>.</p>
+      <footer class="shell site-footer">
+        <misty-surface elevation="2" padding="lg">
+          <div class="footer-use">
+            <div>
+              <h2 data-i18n="footer.title">Úsalo en tu proyecto</h2>
+              <p class="muted" data-i18n="footer.text">Dos paquetes en npm: los tokens y los componentes. Sin framework obligatorio.</p>
             </div>
+            <div class="footer-code">
+              <pre><code>pnpm add @misty-ds/web @misty-ds/tokens
 
-            <misty-surface elevation="2">
-              <form id="demo-form" class="demo-form" novalidate>
-                <div class="grid-2">
-                  <misty-input name="project" label="Proyecto" placeholder="Obligatorio" required></misty-input>
-                  <misty-input name="email" type="email" label="Correo" placeholder="nombre@dominio.com"></misty-input>
-                </div>
-                <div class="controls-list">
-                  <misty-toggle name="glass" checked label="Usar cristal"></misty-toggle>
-                  <misty-checkbox name="terms" value="accepted" required label="Acepto las condiciones"></misty-checkbox>
-                </div>
-                <div class="widget-actions">
-                  <misty-button type="reset" variant="ghost">Restablecer</misty-button>
-                  <misty-button type="submit" name="action" value="save">Enviar</misty-button>
-                </div>
-                <pre class="form-output" id="form-output" aria-live="polite">Envía el formulario para ver su FormData.</pre>
-              </form>
-            </misty-surface>
-          </section>
-        </main>
-
-        <aside class="lab-calibrator">
-          <misty-surface elevation="3">
-            <div class="calibrator-head">
-              <h2>Calibrador</h2>
-              <misty-badge variant="success" dot>En vivo</misty-badge>
+import '@misty-ds/tokens/css';
+import '@misty-ds/tokens/fonts';
+import '@misty-ds/web';</code></pre>
+              <misty-button variant="glass" size="sm" data-copy="pnpm add @misty-ds/web @misty-ds/tokens" data-i18n="copy.install">Copiar instalación</misty-button>
             </div>
-            <p class="muted calibrator-desc">Ajusta el material; los cambios atraviesan el Shadow DOM de todos los componentes.</p>
-
-            <div class="slider-group" id="calibrator-sliders"></div>
-
-            <div class="switch-group">
-              <misty-toggle data-switch="panelOutline" label="Contorno de paneles"></misty-toggle>
-              <misty-toggle data-switch="badgeOutline" label="Borde de badges"></misty-toggle>
-            </div>
-
-            <div class="accent-group">
-              <div class="slider-header">
-                <span>Color de acento</span>
-                <code id="accent-hex">#5B5CE6</code>
-              </div>
-              <div class="accent-swatches">
-                <button class="swatch" type="button" data-accent="#5B5CE6" style="background: #5b5ce6" aria-label="Iris"></button>
-                <button class="swatch" type="button" data-accent="#165DFF" style="background: #165dff" aria-label="Azul Arco"></button>
-                <button class="swatch" type="button" data-accent="#0E78D5" style="background: #0e78d5" aria-label="Aero Blue"></button>
-                <button class="swatch" type="button" data-accent="#0D9488" style="background: #0d9488" aria-label="Teal"></button>
-                <button class="swatch" type="button" data-accent="#C2410C" style="background: #c2410c" aria-label="Terracota"></button>
-                <input type="color" class="color-picker" id="accent-picker" value="#5B5CE6" aria-label="Color de acento personalizado" />
-              </div>
-              <div class="mini-ramp" id="accent-ramp" aria-hidden="true"></div>
-            </div>
-
-            <div class="calibrator-actions">
-              <misty-button variant="glass" size="sm" id="btn-reset">Restablecer</misty-button>
-              <misty-button variant="primary" size="sm" id="btn-copy">Copiar tokens</misty-button>
-            </div>
-            <div class="copy-status" id="copy-status" aria-live="polite"></div>
-          </misty-surface>
-        </aside>
-      </div>
+          </div>
+        </misty-surface>
+        <div class="footer-line on-sky">
+          <p><span data-i18n="footer.credit">Hecho por Eduardo Castro</span> · <a href="https://github.com/taoreta-ed/misty/blob/main/LICENSE" data-i18n="footer.license">Licencia MIT</a> · <span id="version"></span></p>
+          <nav aria-label="Enlaces del proyecto" data-i18n-attr="aria-label:footer.links">
+            <a href="https://github.com/taoreta-ed/misty">GitHub</a>
+            <a href="https://github.com/taoreta-ed/misty/tree/main/docs" data-i18n="footer.docs">Documentación</a>
+            <a href="https://www.npmjs.com/package/@misty-ds/web">npm: web</a>
+            <a href="https://www.npmjs.com/package/@misty-ds/tokens">npm: tokens</a>
+          </nav>
+        </div>
+      </footer>
     </div>
+
+    <!-- Calibrator -->
+    <div class="calibrator-launcher" id="calibrator-launcher" hidden>
+      <misty-button data-open-calibrator>
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2 4.5h6M12 4.5h2M2 11.5h2M8 11.5h6" /><circle cx="10" cy="4.5" r="1.9" /><circle cx="6" cy="11.5" r="1.9" />
+        </svg>
+        <span data-i18n="calibrator.open">Calibrar</span>
+      </misty-button>
+    </div>
+
+    <aside class="calibrator" id="calibrator" aria-labelledby="calibrator-title" hidden>
+      <misty-surface elevation="3" padding="none">
+        <div class="calibrator-head">
+          <h2 id="calibrator-title" data-i18n="calibrator.title">Calibrador</h2>
+          <misty-badge variant="success" dot data-i18n="badge.live">En vivo</misty-badge>
+          <misty-button variant="ghost" size="sm" id="calibrator-close">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg>
+            <span class="visually-hidden" data-i18n="calibrator.close">Cerrar el calibrador</span>
+          </misty-button>
+        </div>
+
+        <div class="calibrator-body">
+          <p class="muted" data-i18n="calibrator.intro">Ajusta el material; los cambios atraviesan el Shadow DOM de todos los componentes.</p>
+
+          <div class="slider-group" id="calibrator-sliders"></div>
+
+          <div class="switch-group">
+            <misty-toggle data-switch="panelOutline" label="Contorno de paneles" data-i18n-attr="label:calibrator.panelOutline"></misty-toggle>
+            <misty-toggle data-switch="badgeOutline" label="Borde de badges" data-i18n-attr="label:calibrator.badgeOutline"></misty-toggle>
+          </div>
+
+          <div class="accent-group">
+            <div class="slider-header">
+              <span data-i18n="calibrator.accent">Color de acento</span>
+              <code id="accent-hex">#5B5CE6</code>
+            </div>
+            <div class="accent-swatches">
+              <button class="swatch" type="button" data-accent="#5B5CE6" style="background: #5b5ce6" aria-label="Iris"></button>
+              <button class="swatch" type="button" data-accent="#165DFF" style="background: #165dff" aria-label="Azul Arco" data-i18n-attr="aria-label:calibrator.arcoBlue"></button>
+              <button class="swatch" type="button" data-accent="#0E78D5" style="background: #0e78d5" aria-label="Aero Blue"></button>
+              <button class="swatch" type="button" data-accent="#0D9488" style="background: #0d9488" aria-label="Teal"></button>
+              <button class="swatch" type="button" data-accent="#C2410C" style="background: #c2410c" aria-label="Terracota" data-i18n-attr="aria-label:calibrator.terracotta"></button>
+              <input type="color" class="color-picker" id="accent-picker" value="#5B5CE6" aria-label="Color de acento personalizado" data-i18n-attr="aria-label:calibrator.customAccent" />
+            </div>
+            <div class="mini-ramp" id="accent-ramp" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="calibrator-foot">
+          <div class="calibrator-actions">
+            <misty-button variant="glass" size="sm" id="btn-reset" data-i18n="calibrator.reset">Restablecer</misty-button>
+            <misty-button variant="primary" size="sm" id="btn-copy" data-i18n="calibrator.copy">Copiar tokens</misty-button>
+          </div>
+          <div class="copy-status" id="copy-status" aria-live="polite"></div>
+        </div>
+      </misty-surface>
+    </aside>
 
     <script type="module" src="/src/main.js"></script>
   </body>

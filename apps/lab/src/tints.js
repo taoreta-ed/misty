@@ -1,25 +1,27 @@
 import lightTokens from '@misty-ds/tokens/json';
 import darkTokens from '@misty-ds/tokens/json/dark';
+import { setText, translate } from './i18n.js';
 
 const CSS_VAR = '--misty-glass-tint';
 const DEFAULTS = { light: lightTokens.GlassTint.toUpperCase(), dark: darkTokens.GlassTint.toUpperCase() };
 
+/** Names are keys in locales.js. */
 const PRESETS = {
   light: [
-    { name: 'Blanco', hex: '#FFFFFF' },
-    { name: 'Blanco iris', hex: '#F7F7FF' },
-    { name: 'Iris suave', hex: '#EEEEFF' },
-    { name: 'Hielo', hex: '#F0F7FF' },
-    { name: 'Cálido', hex: '#FFFAF3' },
+    { name: 'tint.white', hex: '#FFFFFF' },
+    { name: 'tint.whiteIris', hex: '#F7F7FF' },
+    { name: 'tint.softIris', hex: '#EEEEFF' },
+    { name: 'tint.ice', hex: '#F0F7FF' },
+    { name: 'tint.warm', hex: '#FFFAF3' },
   ],
   dark: [
-    { name: 'Índigo', hex: '#1B1F3A' },
-    { name: 'Índigo azulado', hex: '#19223C' },
-    { name: 'Índigo intenso', hex: '#1A2046' },
-    { name: 'Violeta', hex: '#1F1D36' },
-    { name: 'Violeta intenso', hex: '#231E4A' },
-    { name: 'Pizarra', hex: '#1C2432' },
-    { name: 'Neutro', hex: '#1E1E24' },
+    { name: 'tint.indigo', hex: '#1B1F3A' },
+    { name: 'tint.blueIndigo', hex: '#19223C' },
+    { name: 'tint.deepIndigo', hex: '#1A2046' },
+    { name: 'tint.violet', hex: '#1F1D36' },
+    { name: 'tint.deepViolet', hex: '#231E4A' },
+    { name: 'tint.slate', hex: '#1C2432' },
+    { name: 'tint.neutral', hex: '#1E1E24' },
   ],
 };
 
@@ -27,7 +29,7 @@ const PRESETS = {
 const optionsFor = (theme) =>
   PRESETS[theme].some((o) => o.hex === DEFAULTS[theme])
     ? PRESETS[theme]
-    : [{ name: 'Token actual', hex: DEFAULTS[theme] }, ...PRESETS[theme]];
+    : [{ name: 'tint.token', hex: DEFAULTS[theme] }, ...PRESETS[theme]];
 
 /** Side-by-side glass tints. Applying one overrides `--misty-glass-tint` on the whole lab. */
 export function initTints({ theme = 'light' } = {}) {
@@ -53,7 +55,7 @@ export function initTints({ theme = 'light' } = {}) {
     for (const card of cards) {
       const active = card === cards.find((c) => c.hex === selected);
       card.button.variant = active ? 'tinted' : 'glass';
-      card.button.textContent = active ? 'Aplicado' : 'Aplicar';
+      setText(card.button, active ? 'tint.applied' : 'tint.apply');
       card.button.setAttribute('aria-pressed', String(active));
     }
   }
@@ -64,13 +66,12 @@ export function initTints({ theme = 'light' } = {}) {
     scope.innerHTML = `
       <misty-surface elevation="2">
         <div class="card-stack">
-          <div class="widget-head"><h3></h3><code></code></div>
-          <p class="muted">Texto secundario sobre el cristal.</p>
-          <misty-surface elevation="3" padding="sm" class="tint-nested"><span class="muted">Capa anidada</span></misty-surface>
+          <div class="widget-head"><h4 data-i18n="${name}"></h4><code></code></div>
+          <p class="muted" data-i18n="tint.sample"></p>
+          <misty-surface elevation="3" padding="sm" class="tint-nested"><span class="muted" data-i18n="tint.nested"></span></misty-surface>
           <div class="tint-actions"><misty-button size="sm"></misty-button></div>
         </div>
       </misty-surface>`;
-    scope.querySelector('h3').textContent = name;
     const code = scope.querySelector('code');
     code.textContent = hex;
     const button = scope.querySelector('misty-button');
@@ -80,7 +81,7 @@ export function initTints({ theme = 'light' } = {}) {
     if (isCustom) {
       const picker = document.createElement('input');
       Object.assign(picker, { type: 'color', value: hex, className: 'color-picker' });
-      picker.setAttribute('aria-label', 'Tinte personalizado');
+      picker.dataset.i18nAttr = 'aria-label:tint.customLabel';
       picker.addEventListener('input', () => {
         card.hex = custom[theme] = picker.value.toUpperCase();
         code.textContent = card.hex;
@@ -90,9 +91,10 @@ export function initTints({ theme = 'light' } = {}) {
       button.after(picker);
     } else if (hex === DEFAULTS[theme]) {
       const badge = document.createElement('misty-badge');
-      badge.textContent = 'Actual';
+      badge.dataset.i18n = 'tint.current';
       button.after(badge);
     }
+    translate(scope);
     syncCard(card);
     return card;
   }
@@ -100,7 +102,7 @@ export function initTints({ theme = 'light' } = {}) {
   function render() {
     cards = [
       ...optionsFor(theme).map((option) => createCard(option)),
-      createCard({ name: 'Personalizado', hex: custom[theme], isCustom: true }),
+      createCard({ name: 'tint.custom', hex: custom[theme], isCustom: true }),
     ];
     host.replaceChildren(...cards.map((c) => c.scope));
     select(DEFAULTS[theme]);

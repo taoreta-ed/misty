@@ -1,7 +1,8 @@
 /** Light/dark switch. The initial value is set by the inline script in index.html. */
 
+import { onLanguageChange, setText } from './i18n.js';
+
 const STORAGE_KEY = 'misty-lab-theme';
-const NAMES = { light: 'Light', dark: 'Dark' };
 
 const readSaved = () => {
   try {
@@ -19,24 +20,23 @@ const save = (theme) => {
   }
 };
 
-export function initTheme({ onChange } = {}) {
+export function initTheme({ onChange, around = (change) => change() } = {}) {
   const root = document.documentElement;
   const button = document.getElementById('theme-toggle');
   const buttonLabel = document.getElementById('theme-toggle-label');
-  const name = document.getElementById('theme-name');
 
-  function render(theme) {
-    const label = theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
-    buttonLabel.textContent = label;
-    button.title = label;
-    name.textContent = NAMES[theme];
+  function render() {
+    setText(buttonLabel, root.dataset.theme === 'dark' ? 'theme.toLight' : 'theme.toDark');
+    button.title = buttonLabel.textContent;
   }
 
   function apply(theme) {
     if (root.dataset.theme === theme) return;
-    root.dataset.theme = theme;
-    render(theme);
-    onChange?.(theme);
+    around(() => {
+      root.dataset.theme = theme;
+      render();
+      onChange?.(theme);
+    });
   }
 
   button.addEventListener('click', () => {
@@ -50,5 +50,6 @@ export function initTheme({ onChange } = {}) {
     if (!readSaved()) apply(e.matches ? 'dark' : 'light');
   });
 
-  render(root.dataset.theme);
+  onLanguageChange(render);
+  render();
 }

@@ -8,13 +8,13 @@
 **[Live demo](https://taoreta-ed.github.io/misty/)**
 -->
 
-![Misty lab on the Misty Sky background](docs/images/lab-sky-light.png)
+![Misty welcome screen on the Milky Way background](docs/images/lab-milkyway-light.png)
 
 ---
 
 ## Screenshots
 
-The lab on its six test backgrounds, and each group of components. Regenerate them with `pnpm screenshots`.
+The lab's welcome screen on its six backgrounds, and each group of components. Regenerate them with `pnpm screenshots`.
 
 | Misty Sky | Frosted Meadow |
 | --- | --- |
@@ -40,13 +40,13 @@ The lab on its six test backgrounds, and each group of components. Regenerate th
 
 ![Input controls](docs/images/04-controles-de-entrada-light.png)
 
-**Badges and composed view**
+**Badges**
 
-![Badges and composed view](docs/images/05-badges-y-vista-compuesta-light.png)
+![Badges](docs/images/05-badges-light.png)
 
-**Native form**
+**In context**
 
-![Native form](docs/images/06-formulario-nativo-light.png)
+![Composed panel and native form](docs/images/06-en-contexto-light.png)
 
 ### Dark mode
 
@@ -79,13 +79,13 @@ Night versions of the same backgrounds. *8-bit Day* becomes **8-bit Night**.
 
 ![Input controls (dark mode)](docs/images/04-controles-de-entrada-dark.png)
 
-**Badges and composed view**
+**Badges**
 
-![Badges and composed view (dark mode)](docs/images/05-badges-y-vista-compuesta-dark.png)
+![Badges (dark mode)](docs/images/05-badges-dark.png)
 
-**Native form**
+**In context**
 
-![Native form (dark mode)](docs/images/06-formulario-nativo-dark.png)
+![Composed panel and native form (dark mode)](docs/images/06-en-contexto-dark.png)
 
 </details>
 
@@ -111,7 +111,7 @@ pnpm tokens:check
 # Full build: tokens + contrast + lab
 pnpm build
 
-# Regenerate the screenshots in docs/images/ (after pnpm build)
+# Regenerate the screenshots in docs/images/ and the social image (after pnpm build)
 pnpm screenshots
 ```
 
@@ -162,7 +162,7 @@ misty/
 │   ├── tokens/     # W3C DTCG source of truth + palette generator + Style Dictionary v4
 │   └── web/        # Form-associated Lit Web Components (@misty-ds/web)
 ├── apps/
-│   └── lab/        # Interactive visual lab built with Vite (@misty-ds/lab)
+│   └── lab/        # Landing page and interactive visual lab built with Vite (@misty-ds/lab)
 └── docs/           # Living design system documentation (docs-as-code)
 ```
 

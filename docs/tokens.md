@@ -104,13 +104,13 @@ Si no se cargan, los tokens caen a la fuente del sistema. Escala de tamaños: `2
 
 ## 4. Contraste garantizado
 
-`pnpm tokens:check` compone cada superficie translúcida sobre fondos representativos (en claro, blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. También comprueba el texto de cada badge sobre su propio tinte (`*-light-2`) encima del cristal. Cada tema se mide contra sus propios fondos; nueve en el claro y diez en el oscuro, y además se comprueban `text-1` y `text-2` directamente sobre el fondo, sin cristal. Se ejecuta automáticamente dentro de `pnpm build`.
+`pnpm tokens:check` compone cada superficie translúcida sobre fondos representativos (en claro, blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. También comprueba el texto de cada badge sobre su propio tinte (`*-light-2`) encima del cristal. Cada tema se mide contra sus propios fondos; nueve en el claro y once en el oscuro, y además se comprueban `text-1`, `text-2` y el acento de los enlaces (`accent-9` en claro, `accent-text` en oscuro) directamente sobre el fondo, sin cristal. El nombre grande de la bienvenida cuenta como un fondo más: se verifica el texto de la ventana y de la barra superior encima de sus letras. Se ejecuta automáticamente dentro de `pnpm build`.
 
 ---
 
 ## 5. Flujo de calibración
 
-1. `pnpm dev` abre el laboratorio.
+1. `pnpm dev` abre el laboratorio. El botón **Calibrar** abre el panel de ajustes; la ventana de la bienvenida controla los mismos valores de opacidad y desenfoque.
 2. Ajusta los sliders y el color de acento: la paleta se regenera en vivo con el mismo `generatePalette()` del build.
    La sección **Tinte del cristal** compara varios `glass.tint` a la vez sobre el fondo activo y permite aplicar uno a toda la página.
 3. **Copiar tokens** genera un snapshot DTCG: copia los valores a `glass.json` y `dimension.json`, y el color base de acento a `BASES.iris` en `build-palettes.mjs`. En modo oscuro, los valores del cristal van en `themes/dark.json`. Al cambiar de tema, los controles que no has tocado toman los valores del nuevo tema y los calibrados se conservan.
@@ -162,4 +162,4 @@ Notas:
 - **El fondo lo pone la aplicación.** El tinte ahumado es más claro que un fondo nocturno, de modo que una capa más densa se ve más elevada. Sobre fondos claros el tema oscuro no garantiza el contraste.
 
 ### Fondos del laboratorio
-Los fondos del laboratorio están en `apps/lab/src/lab.css`; los seis tienen versión clara y oscura. *Milky Way* y *8-bit Day / Night* los dibuja `apps/lab/src/painted-sky.js` en un `<canvas>`, con semilla fija. Son estáticos: animar algo detrás del cristal obligaría a recalcular el desenfoque de todos los paneles en cada fotograma. Si cambias sus colores, actualiza en `check-contrast.mjs` el punto más brillante del fondo nocturno o el más oscuro del diurno.
+Los fondos del laboratorio están en `apps/lab/src/scenes.css`; los seis tienen versión clara y oscura. *Milky Way* y *8-bit Day / Night* los dibuja `apps/lab/src/painted-sky.js` en un `<canvas>`, con semilla fija. Son estáticos: animar algo detrás del cristal obligaría a recalcular el desenfoque de todos los paneles en cada fotograma. Si cambias sus colores, actualiza en `check-contrast.mjs` el punto más brillante del fondo nocturno o el más oscuro del diurno.

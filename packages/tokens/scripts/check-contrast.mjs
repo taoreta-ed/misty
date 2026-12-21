@@ -32,13 +32,16 @@ function parseGlass(value) {
 
 /**
  * `bare` lists text levels that also sit directly on the backdrop, without glass
- * (section titles in the lab). Night scenes must stay dark enough for them, and day scenes light enough.
+ * (section titles, tags and links in the lab). Night scenes must stay dark enough for them, and day scenes light enough.
+ * `wordmark` is the color of the large name in the lab's welcome screen, which glass layers cover. It
+ * is tested as if it were solid, the worst case: the page draws the name slightly transparent.
  */
 const THEMES = [
   {
     name: 'light',
     tokens: await loadTokens('tokens.json'),
-    bare: ['Text1', 'Text2'],
+    bare: ['Text1', 'Text2', 'Accent9'],
+    wordmark: 'Accent9',
     backdrops: {
       white: '#FFFFFF',
       'neutral scene': '#E2E8F0',
@@ -54,7 +57,8 @@ const THEMES = [
   {
     name: 'dark',
     tokens: await loadTokens('tokens.dark.json'),
-    bare: ['Text1', 'Text2'],
+    bare: ['Text1', 'Text2', 'AccentText'],
+    wordmark: 'Accent2',
     backdrops: {
       black: '#000000',
       'neutral scene': '#111827',
@@ -64,8 +68,9 @@ const THEMES = [
       'meadow scene (amber glow)': '#543827',
       'grid scene (blue disc)': '#0E3F6E',
       'grid scene (amber disc)': '#53361A',
-      'milky way (galactic core)': '#564B64',
+      'milky way (galactic core)': '#524862',
       '8-bit night (horizon)': '#5A2F6E',
+      '8-bit night (lightest star)': '#474E84',
     },
   },
 ];
@@ -103,7 +108,7 @@ const parseTint = (name, value) => {
 
 let totalFailures = 0;
 
-for (const { name: theme, tokens, backdrops, bare } of THEMES) {
+for (const { name: theme, tokens, backdrops, bare, wordmark } of THEMES) {
   let checks = 0;
   let failures = 0;
   let worst = { ratio: Infinity };
@@ -137,6 +142,23 @@ for (const { name: theme, tokens, backdrops, bare } of THEMES) {
         check(`${text} (badge)`, hexToRgb(tokens[text]), composite(tint.rgb, tint.alpha, glass), BADGE_MIN, where);
       }
     }
+  }
+
+  // Glass over the lab's wordmark, a backdrop as strong as the text itself. The window keeps its
+  // text on a nested surface-3 inside a surface-1 frame; its grip and the top bar use the popup density.
+  const letters = hexToRgb(tokens[wordmark]);
+  const layer = (name, backdrop, factor = 1) => {
+    const { rgb, alpha } = parseGlass(tokens[name]);
+    return composite(rgb, alpha * factor, backdrop);
+  };
+  const frame = layer('Surface1', letters);
+  const wordmarkLayers = {
+    'window content over the wordmark': layer('Surface3', frame, Number(tokens.GlassNested)),
+    'window grip over the wordmark': layer('SurfacePopup', frame),
+    'top bar over the wordmark': layer('SurfacePopup', letters),
+  };
+  for (const [where, glass] of Object.entries(wordmarkLayers)) {
+    for (const token of ['Text1', 'Text2']) check(token, hexToRgb(tokens[token]), glass, 4.5, where);
   }
 
   console.log(`[${theme}] Worst case: ${worst.label} ${worst.where} → ${worst.ratio.toFixed(2)}:1`);

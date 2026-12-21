@@ -1,6 +1,7 @@
 import lightTokens from '@misty-ds/tokens/json';
 import darkTokens from '@misty-ds/tokens/json/dark';
 import { generatePalette } from '@misty-ds/tokens/palette';
+import { t, translate } from './i18n.js';
 
 const px = (v) => parseFloat(v);
 const TOKENS = { light: lightTokens, dark: darkTokens };
@@ -9,11 +10,11 @@ const DEFAULT_ACCENT = lightTokens.ColorIris6.toUpperCase();
 /**
  * Live controls. Defaults are read from the compiled tokens of the active theme, so the lab
  * never drifts from the source of truth. `apply` hands each CSS variable to a setter.
+ * Labels are the `calibrator.<id>` texts in locales.js.
  */
 const SLIDERS = [
   {
     id: 'opacity',
-    label: 'Opacidad del cristal',
     min: 0.2,
     max: 0.9,
     step: 0.01,
@@ -24,7 +25,6 @@ const SLIDERS = [
   },
   {
     id: 'nested',
-    label: 'Opacidad de capas anidadas',
     min: 0.2,
     max: 1,
     step: 0.05,
@@ -35,7 +35,6 @@ const SLIDERS = [
   },
   {
     id: 'blur',
-    label: 'Blur (esmerilado)',
     min: 0,
     max: 32,
     step: 1,
@@ -47,7 +46,6 @@ const SLIDERS = [
   },
   {
     id: 'saturate',
-    label: 'Saturación del fondo',
     min: 100,
     max: 200,
     step: 5,
@@ -59,7 +57,6 @@ const SLIDERS = [
   },
   {
     id: 'edge',
-    label: 'Borde de cristal',
     min: 0,
     max: 1,
     step: 0.05,
@@ -70,7 +67,6 @@ const SLIDERS = [
   },
   {
     id: 'specular',
-    label: 'Brillo especular Aero',
     min: 0,
     max: 1,
     step: 0.05,
@@ -81,7 +77,6 @@ const SLIDERS = [
   },
   {
     id: 'shadow',
-    label: 'Intensidad de sombra',
     min: 0,
     max: 2,
     step: 0.1,
@@ -92,7 +87,6 @@ const SLIDERS = [
   },
   {
     id: 'badgeBorder',
-    label: 'Grosor borde de badges',
     min: 1,
     max: 3,
     step: 1, // browsers floor fractional border widths, so only whole pixels are meaningful
@@ -104,7 +98,6 @@ const SLIDERS = [
   },
   {
     id: 'radius',
-    label: 'Radio de esquinas',
     min: 0,
     max: 16,
     step: 1,
@@ -159,8 +152,8 @@ export function initCalibrator({ theme = 'light', tints, onAccentChange } = {}) 
   function setSlider(def, value) {
     const entry = state.get(def.id);
     entry.value = value;
-    entry.input.value = String(value);
-    entry.readout.textContent = def.format(value);
+    for (const input of entry.inputs) input.value = String(value);
+    for (const readout of entry.readouts) readout.textContent = def.format(value);
     entry.touched = value !== defaultOf(def);
     def.apply(value, entry.touched ? set : clear);
   }
@@ -169,15 +162,18 @@ export function initCalibrator({ theme = 'light', tints, onAccentChange } = {}) 
     const item = document.createElement('label');
     item.className = 'slider-item';
     item.innerHTML = `<span class="slider-header"><span></span><code></code></span><input type="range" />`;
-    item.querySelector('.slider-header span').textContent = def.label;
-
-    const input = item.querySelector('input');
-    Object.assign(input, { min: def.min, max: def.max, step: def.step });
-    const readout = item.querySelector('code');
-
-    state.set(def.id, { input, readout });
-    input.addEventListener('input', () => setSlider(def, Number(input.value)));
+    item.querySelector('.slider-header span').dataset.i18n = `calibrator.${def.id}`;
+    translate(item);
     container.appendChild(item);
+
+    // Other sliders on the page (the welcome window) can drive the same setting.
+    const inputs = [item.querySelector('input'), ...document.querySelectorAll(`[data-calibrate="${def.id}"]`)];
+    const readouts = [item.querySelector('code'), ...document.querySelectorAll(`[data-calibrate-value="${def.id}"]`)];
+    state.set(def.id, { inputs, readouts });
+    for (const input of inputs) {
+      Object.assign(input, { min: def.min, max: def.max, step: def.step });
+      input.addEventListener('input', () => setSlider(def, Number(input.value)));
+    }
     setSlider(def, defaultOf(def));
   }
 
@@ -225,15 +221,12 @@ export function initCalibrator({ theme = 'light', tints, onAccentChange } = {}) 
     for (const { def, apply } of switches) apply(defaultOf(def));
     tints?.reset();
     applyAccent(DEFAULT_ACCENT);
-    flash('Valores restaurados.');
+    flash(t('calibrator.restored'));
   });
 
   document.getElementById('btn-copy').addEventListener('click', async () => {
     const snapshot = {
-      $description:
-        theme === 'dark'
-          ? 'Tema oscuro: "glass" y "badge" van en packages/tokens/src/themes/dark.json; "radius" es común (primitive/dimension.json)'
-          : 'Tema claro: packages/tokens/src/primitive/glass.json, primitive/dimension.json y semantic/components.json',
+      $description: t(theme === 'dark' ? 'calibrator.darkNote' : 'calibrator.lightNote'),
       glass: {},
       radius: {},
     };
@@ -255,17 +248,17 @@ export function initCalibrator({ theme = 'light', tints, onAccentChange } = {}) 
     // Exported only when changed: the light token is a reference to the palette's white.
     if (tints?.override) snapshot.glass.tint = { $value: tints.override };
     snapshot.$palette = {
-      $description: 'Pon este color como base de "iris" en packages/tokens/scripts/build-palettes.mjs',
+      $description: t('calibrator.paletteNote'),
       iris: accent,
     };
 
     const text = JSON.stringify(snapshot, null, 2);
     try {
       await navigator.clipboard.writeText(text);
-      flash('Tokens copiados al portapapeles (formato DTCG).');
+      flash(t('calibrator.copied'));
     } catch {
       console.info('Misty calibrated tokens:\n', text);
-      flash('Portapapeles no disponible: revisa la consola.');
+      flash(t('calibrator.noClipboard'));
     }
   });
 

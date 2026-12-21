@@ -8,13 +8,13 @@
 **[Demo en vivo](https://taoreta-ed.github.io/misty/)**
 -->
 
-![Laboratorio de Misty sobre el fondo Misty Sky](docs/images/lab-sky-light.png)
+![Página de inicio de Misty sobre el fondo Milky Way](docs/images/lab-milkyway-light.png)
 
 ---
 
 ## Capturas
 
-El laboratorio sobre sus seis fondos de prueba y cada grupo de componentes. Se regeneran con `pnpm screenshots`.
+La bienvenida del laboratorio sobre sus seis fondos y cada grupo de componentes. Se regeneran con `pnpm screenshots`.
 
 | Misty Sky | Frosted Meadow |
 | --- | --- |
@@ -40,13 +40,13 @@ El laboratorio sobre sus seis fondos de prueba y cada grupo de componentes. Se r
 
 ![Controles de entrada](docs/images/04-controles-de-entrada-light.png)
 
-**Badges y vista compuesta**
+**Badges**
 
-![Badges y vista compuesta](docs/images/05-badges-y-vista-compuesta-light.png)
+![Badges](docs/images/05-badges-light.png)
 
-**Formulario nativo**
+**En contexto**
 
-![Formulario nativo](docs/images/06-formulario-nativo-light.png)
+![Panel compuesto y formulario nativo](docs/images/06-en-contexto-light.png)
 
 ### Modo oscuro
 
@@ -79,13 +79,13 @@ Los mismos fondos en versión nocturna. *8-bit Day* pasa a ser **8-bit Night**.
 
 ![Controles de entrada (modo oscuro)](docs/images/04-controles-de-entrada-dark.png)
 
-**Badges y vista compuesta**
+**Badges**
 
-![Badges y vista compuesta (modo oscuro)](docs/images/05-badges-y-vista-compuesta-dark.png)
+![Badges (modo oscuro)](docs/images/05-badges-dark.png)
 
-**Formulario nativo**
+**En contexto**
 
-![Formulario nativo (modo oscuro)](docs/images/06-formulario-nativo-dark.png)
+![Panel compuesto y formulario nativo (modo oscuro)](docs/images/06-en-contexto-dark.png)
 
 </details>
 
@@ -111,7 +111,7 @@ pnpm tokens:check
 # Build completo: tokens + contraste + laboratorio
 pnpm build
 
-# Regenerar las capturas de docs/images/ (después de pnpm build)
+# Regenerar las capturas de docs/images/ y la imagen para compartir (después de pnpm build)
 pnpm screenshots
 ```
 
@@ -162,7 +162,7 @@ misty/
 │   ├── tokens/     # Fuente de verdad W3C DTCG + generador de paletas + Style Dictionary v4
 │   └── web/        # Web Components con Lit, form-associated (@misty-ds/web)
 ├── apps/
-│   └── lab/        # Laboratorio visual interactivo en Vite (@misty-ds/lab)
+│   └── lab/        # Página de inicio y laboratorio visual interactivo en Vite (@misty-ds/lab)
 └── docs/           # Documentación viva del sistema de diseño (docs-as-code)
 ```
 

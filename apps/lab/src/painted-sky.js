@@ -56,16 +56,18 @@ function createNoise(random) {
 /* ---------- Milky Way ---------- */
 
 const MILKY_WAY = {
+  // Misty night: no pure blacks and soft stars, the counterpart of the pale dawn below. The stars
+  // are as light as the text, so brighter ones would disturb it wherever it sits on the sky.
   dark: {
-    sky: { top: [8, 12, 28], bottom: [17, 22, 48] },
-    haze: [52, 54, 98],
-    core: [86, 75, 100],
+    sky: { top: [24, 29, 58], bottom: [36, 40, 76] },
+    haze: [64, 63, 108],
+    core: [82, 72, 98],
     stars: [
-      [255, 255, 255],
-      [205, 220, 255],
-      [255, 236, 214],
+      [118, 126, 162],
+      [106, 120, 168],
+      [130, 120, 142],
     ],
-    halo: [190, 210, 255, 0.35],
+    halo: [110, 124, 172, 0.3],
   },
   // Dawn: the galaxy is still visible, in pearl and rose, over a pale blue sky.
   light: {
@@ -174,8 +176,9 @@ const PIXEL_ART = {
     details: paintPixelClouds,
   },
 };
-// Softer than pure white: a 4px block is large enough to disturb text, even through the glass.
-const PIXEL_STARS = ['#4F5890', '#7883BA', '#A0ABD8', '#BCAA80'];
+// Dim on purpose: a 4px block is large enough to disturb text, so text passes AA even over a star.
+// The lightest one is listed in check-contrast.mjs.
+const PIXEL_STARS = ['#333968', '#3E457A', '#474E84', '#544C61'];
 const PIXEL_CLOUD = { light: '#FFFFFF', shade: '#DCE6FA' };
 const PIXEL_SUN = { core: '#FFF3C4', rim: '#FFE39A' };
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -283,6 +286,12 @@ function paintPixelArt(canvas, width, height, theme) {
 /* ---------- Controller ---------- */
 
 const PAINTERS = { milkyway: paintMilkyWay, pixel: paintPixelArt };
+
+/** Paints a scene at a small size, for thumbnails. CSS decides how large the canvas is shown. */
+export function paintPreview(canvas, scene, theme) {
+  PAINTERS[scene](canvas, 480, 300, theme);
+  canvas.removeAttribute('style');
+}
 
 /** Paints the active scene and repaints it when the theme or the window size changes. */
 export function initPaintedSky(canvas, { theme = 'light' } = {}) {
