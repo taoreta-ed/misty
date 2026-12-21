@@ -4,9 +4,7 @@
 
 **Misty** is a technology-agnostic design system whose visual identity combines **light, frosted glass** (inspired by Windows 7 Aero), **subtle physical hierarchy through elevation** (inspired by Material Design) and a **layered translucent color system** (inspired by Arco Design): 10-step palettes plus fills, borders and tints with alpha.
 
-<!-- When GitHub Pages is live:
 **[Live demo](https://taoreta-ed.github.io/misty/)**
--->
 
 ![Misty welcome screen on the Milky Way background](docs/images/lab-milkyway-light.png)
 
