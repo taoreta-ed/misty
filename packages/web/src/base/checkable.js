@@ -1,5 +1,18 @@
 import { MistyFormControl } from './form-control.js';
 
+let nativeMessage;
+
+/** The browser's own "required checkbox" message, in the browser's language. */
+function nativeMissingMessage() {
+  if (!nativeMessage) {
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.required = true;
+    nativeMessage = input.validationMessage;
+  }
+  return nativeMessage;
+}
+
 /**
  * Shared behaviour for binary controls (toggle, checkbox):
  * checked state, keyboard handling, ARIA, form value and required validation.
@@ -10,6 +23,8 @@ export class MistyCheckable extends MistyFormControl {
     checked: { type: Boolean, reflect: true },
     label: {},
     value: {},
+    // No default in the constructor: subclasses may override it with a getter.
+    missingMessage: { attribute: 'missing-message' },
   };
 
   /** Keys that toggle the control. Switches also accept Enter. */
@@ -28,17 +43,14 @@ export class MistyCheckable extends MistyFormControl {
     this._defaultChecked = this.hasAttribute('checked');
   }
 
-  get missingMessage() {
-    return 'Marca esta opción para continuar.';
-  }
-
   updated(changed) {
     super.updated(changed);
-    if (changed.has('checked') || changed.has('value') || changed.has('required')) {
+    if (['checked', 'value', 'required', 'missingMessage'].some((name) => changed.has(name))) {
       this.internals.setFormValue(this.checked ? this.value : null, String(this.checked));
       const anchor = this.renderRoot.querySelector('.control');
       if (this.required && !this.checked) {
-        this.internals.setValidity({ valueMissing: true }, this.missingMessage, anchor ?? undefined);
+        const message = this.missingMessage || nativeMissingMessage();
+        this.internals.setValidity({ valueMissing: true }, message, anchor ?? undefined);
       } else {
         this.internals.setValidity({});
       }

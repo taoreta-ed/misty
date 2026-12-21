@@ -4,7 +4,7 @@ import { reset, motion, focusRing } from '../styles/shared.js';
 
 /**
  * Checkbox (`role="checkbox"`) with a tinted fill when checked.
- * @attr checked, indeterminate, label, name, value, required, disabled
+ * @attr checked, indeterminate, label, name, value, required, missing-message, disabled
  * @fires input, change
  */
 export class MistyCheckbox extends MistyCheckable {

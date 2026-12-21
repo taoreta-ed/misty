@@ -25,6 +25,12 @@ import '@misty-ds/web';          // registra todos los elementos
 
 Los componentes siguen el tema de los tokens: con `data-theme="dark"` en `<html>` (o en un contenedor) pasan a modo oscuro.
 
+Los mensajes de validación de los campos `required` son los nativos del navegador, en su idioma. En `misty-toggle` y `misty-checkbox` puedes cambiar el texto con `missing-message`:
+
+```html
+<misty-checkbox label="Acepto los términos" required missing-message="Acepta los términos para continuar."></misty-checkbox>
+```
+
 Para registrar solo algunos componentes, importa las clases y defínelas tú:
 
 ```js

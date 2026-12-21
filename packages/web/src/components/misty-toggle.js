@@ -4,7 +4,7 @@ import { reset, motion, focusRing } from '../styles/shared.js';
 
 /**
  * Binary switch (`role="switch"`) with a glass track and a flat knob.
- * @attr checked, label, name, value, required, disabled
+ * @attr checked, label, name, value, required, missing-message, disabled
  * @fires input, change
  */
 export class MistyToggle extends MistyCheckable {

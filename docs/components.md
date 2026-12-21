@@ -52,7 +52,7 @@ Atributos: `label`, `placeholder`, `value`, `helper`, `error`, `type`, `name`, `
 ---
 
 ## Toggle: `<misty-toggle>`
-Interruptor (`role="switch"`). Atributos: `checked`, `label`, `name`, `value` (por defecto `on`), `required`, `disabled`.
+Interruptor (`role="switch"`). Atributos: `checked`, `label`, `name`, `value` (por defecto `on`), `required`, `missing-message`, `disabled`.
 Teclado: `Space` y `Enter`. Pista translúcida (`fill-3`) que se vuelve sólida (`accent-6`) al activarse.
 
 ## Checkbox: `<misty-checkbox>`
@@ -60,6 +60,12 @@ Casilla (`role="checkbox"`). Mismos atributos que el toggle, más `indeterminate
 Teclado: `Space`.
 
 Ambos comparten la clase base `MistyCheckable`.
+
+Con `required` y sin marcar, reportan `valueMissing` en su `validity`. El mensaje es el nativo del navegador, en su idioma. Para usar otro texto, indícalo en `missing-message` (propiedad `missingMessage`):
+
+```html
+<misty-checkbox label="Acepto los términos" required missing-message="Acepta los términos para continuar."></misty-checkbox>
+```
 
 Radio de esquinas: pista del toggle `--misty-radius-pill` con perilla circular (`50%`); casilla del checkbox `--misty-radius-sm`.
 
