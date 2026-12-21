@@ -1,0 +1,95 @@
+/* Switchable backdrops to stress-test frosted opaque glass. The thumbnails of the background
+   menu share the gradients, so both always match. */
+.lab-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  transition: background 320ms ease;
+}
+
+:is(body[data-scene="sky"] .lab-backdrop, [data-scene-btn="sky"] .scene-thumb i) {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 82% 20%, rgba(129, 140, 248, 0.45) 0%, transparent 48%),
+    radial-gradient(circle at 60% 82%, rgba(14, 165, 233, 0.35) 0%, transparent 50%),
+    linear-gradient(135deg, #DBEAFE 0%, #E0F2FE 48%, #EEF2FF 100%);
+}
+
+:is(body[data-scene="meadow"] .lab-backdrop, [data-scene-btn="meadow"] .scene-thumb i) {
+  background:
+    radial-gradient(circle at 12% 25%, rgba(20, 184, 166, 0.65) 0%, transparent 42%),
+    radial-gradient(circle at 85% 22%, rgba(251, 146, 60, 0.52) 0%, transparent 44%),
+    radial-gradient(circle at 48% 85%, rgba(59, 130, 246, 0.55) 0%, transparent 50%),
+    linear-gradient(135deg, #CCFBF1 0%, #E0F2FE 55%, #FFEDD5 100%);
+}
+
+:is(body[data-scene="grid"] .lab-backdrop, [data-scene-btn="grid"] .scene-thumb i) {
+  background-color: #E2E8F0;
+  background-image:
+    radial-gradient(circle at 22% 30%, rgba(14, 120, 213, 0.45) 0 140px, transparent 141px),
+    radial-gradient(circle at 75% 65%, rgba(217, 119, 6, 0.38) 0 180px, transparent 181px),
+    linear-gradient(to right, rgba(15, 23, 42, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+:is(body[data-scene="neutral"] .lab-backdrop, [data-scene-btn="neutral"] .scene-thumb i) {
+  background: linear-gradient(180deg, #F1F5F9 0%, #E2E8F0 100%);
+}
+
+/* Night versions: same composition as the light scenes over deep bases. The brightest spot of
+   each one is listed in packages/tokens/scripts/check-contrast.mjs; update it if you brighten them. */
+[data-theme="dark"] :is(body[data-scene="sky"] .lab-backdrop, [data-scene-btn="sky"] .scene-thumb i) {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 82% 20%, rgba(99, 102, 241, 0.32) 0%, transparent 48%),
+    radial-gradient(circle at 60% 82%, rgba(14, 165, 233, 0.2) 0%, transparent 50%),
+    linear-gradient(135deg, #0B1226 0%, #0E1B33 48%, #151433 100%);
+}
+
+[data-theme="dark"] :is(body[data-scene="meadow"] .lab-backdrop, [data-scene-btn="meadow"] .scene-thumb i) {
+  background:
+    radial-gradient(circle at 12% 25%, rgba(20, 184, 166, 0.36) 0%, transparent 42%),
+    radial-gradient(circle at 85% 22%, rgba(251, 146, 60, 0.26) 0%, transparent 44%),
+    radial-gradient(circle at 48% 85%, rgba(59, 130, 246, 0.3) 0%, transparent 50%),
+    linear-gradient(135deg, #0A1F24 0%, #0D1828 55%, #1E1714 100%);
+}
+
+[data-theme="dark"] :is(body[data-scene="grid"] .lab-backdrop, [data-scene-btn="grid"] .scene-thumb i) {
+  background-color: #0E1524;
+  background-image:
+    radial-gradient(circle at 22% 30%, rgba(14, 120, 213, 0.42) 0 140px, transparent 141px),
+    radial-gradient(circle at 75% 65%, rgba(217, 119, 6, 0.34) 0 180px, transparent 181px),
+    linear-gradient(to right, rgba(226, 232, 240, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.08) 1px, transparent 1px);
+}
+
+[data-theme="dark"] :is(body[data-scene="neutral"] .lab-backdrop, [data-scene-btn="neutral"] .scene-thumb i) {
+  background: linear-gradient(180deg, #111827 0%, #0B1120 100%);
+}
+
+/* Milky Way and 8-bit, painted by painted-sky.js in a day and a night version */
+#painted-sky {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+body[data-scene="milkyway"] .lab-backdrop { background: #A6BEEE; }
+body[data-scene="pixel"] .lab-backdrop { background: #8FC4F2; }
+[data-theme="dark"] body[data-scene="milkyway"] .lab-backdrop { background: #181D3A; }
+[data-theme="dark"] body[data-scene="pixel"] .lab-backdrop { background: #0A0A20; }
+
+body[data-scene="milkyway"] #painted-sky,
+body[data-scene="pixel"] #painted-sky {
+  display: block;
+}
+
+body[data-scene="pixel"] #painted-sky {
+  image-rendering: pixelated;
+}
+
+/* Links and tags directly on the backdrop have no glass to lighten what is behind them, so by day
+   they take a darker step of the accent. */
+[data-theme="light"] .on-sky { --misty-accent-text: var(--misty-accent-9); }

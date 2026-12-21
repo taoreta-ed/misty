@@ -1,173 +1,80 @@
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+/* The lab: chapters, component demos and the calibrator. */
 
-html, body {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
-  font-family: var(--misty-font-family-sans);
-  color: var(--misty-text-1);
-  font-size: var(--misty-font-size-md);
-}
-
-/* Switchable backdrops to stress-test frosted opaque glass */
-.lab-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  transition: background 320ms ease;
-}
-
-body[data-scene="sky"] .lab-backdrop {
-  background:
-    radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.55) 0%, transparent 45%),
-    radial-gradient(circle at 82% 20%, rgba(129, 140, 248, 0.45) 0%, transparent 48%),
-    radial-gradient(circle at 60% 82%, rgba(14, 165, 233, 0.35) 0%, transparent 50%),
-    linear-gradient(135deg, #DBEAFE 0%, #E0F2FE 48%, #EEF2FF 100%);
-}
-
-body[data-scene="meadow"] .lab-backdrop {
-  background:
-    radial-gradient(circle at 12% 25%, rgba(20, 184, 166, 0.65) 0%, transparent 42%),
-    radial-gradient(circle at 85% 22%, rgba(251, 146, 60, 0.52) 0%, transparent 44%),
-    radial-gradient(circle at 48% 85%, rgba(59, 130, 246, 0.55) 0%, transparent 50%),
-    linear-gradient(135deg, #CCFBF1 0%, #E0F2FE 55%, #FFEDD5 100%);
-}
-
-body[data-scene="grid"] .lab-backdrop {
-  background-color: #E2E8F0;
-  background-image:
-    radial-gradient(circle at 22% 30%, rgba(14, 120, 213, 0.45) 0 140px, transparent 141px),
-    radial-gradient(circle at 75% 65%, rgba(217, 119, 6, 0.38) 0 180px, transparent 181px),
-    linear-gradient(to right, rgba(15, 23, 42, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.14) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-}
-
-body[data-scene="neutral"] .lab-backdrop {
-  background: linear-gradient(180deg, #F1F5F9 0%, #E2E8F0 100%);
-}
-
-.lab-shell {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 20px 24px 48px;
-}
-
-code {
-  font-family: var(--misty-font-family-mono);
-  font-size: 0.92em;
-}
-
-.lab-header {
-  position: sticky;
-  top: 16px;
-  z-index: 20;
-  margin-bottom: 24px;
-}
-
-.header-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--misty-radius-md);
-  background: linear-gradient(135deg, var(--misty-accent-4), var(--misty-accent-7));
-  box-shadow: var(--misty-elevation-1);
-}
-
-.brand h1 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: var(--misty-font-weight-semibold);
-  line-height: 1.2;
-}
-
-.brand p {
-  margin: 2px 0 0;
-  font-size: var(--misty-font-size-xs);
-  color: var(--misty-text-2);
-}
-
-.scene-switcher {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.scene-label {
-  font-size: var(--misty-font-size-sm);
-  font-weight: var(--misty-font-weight-medium);
-  color: var(--misty-text-2);
-  margin-right: 4px;
-}
-
-.lab-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 24px;
-  align-items: start;
-}
-
-@media (max-width: 1024px) {
-  .lab-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
-.lab-showcase {
+.lab {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 128px;
+  padding-top: 64px;
+}
+
+.chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.chapter-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: -16px;
+}
+
+.chapter-head h2 {
+  font-size: clamp(34px, 5cqi, 56px);
+  font-weight: var(--misty-font-weight-semibold);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.chapter-head p {
+  max-width: 60ch;
+  font-size: var(--misty-font-size-lg);
+  line-height: 1.5;
+  color: var(--misty-text-2);
 }
 
 .showcase-section {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-}
-
-.section-head h2 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: var(--misty-font-weight-semibold);
-}
-
-.section-head p {
-  margin: 4px 0 0;
-  font-size: var(--misty-font-size-sm);
-  color: var(--misty-text-2);
-  max-width: 70ch;
-}
-
-.grid-3,
-.grid-2 {
-  display: grid;
   gap: 16px;
 }
 
-.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.section-head h3,
+.spec-info h3 {
+  font-size: 22px;
+  font-weight: var(--misty-font-weight-semibold);
+  letter-spacing: -0.015em;
+}
 
-@media (max-width: 760px) {
-  .grid-3,
-  .grid-2 {
-    grid-template-columns: 1fr;
-  }
+.section-head p,
+.spec-info p {
+  max-width: 70ch;
+  margin-top: 6px;
+  line-height: 1.5;
+  color: var(--misty-text-2);
+}
+
+/* Component sheet: what it is on the left, the demo on the right. */
+.spec {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 20px 32px;
+  align-items: start;
+}
+
+.spec-info {
+  position: sticky;
+  top: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.spec-info .tag {
+  font-size: var(--misty-font-size-sm);
+  color: var(--misty-accent-text);
 }
 
 .card-stack {
@@ -183,15 +90,13 @@ code {
 }
 
 .card-stack h3,
-.nested-row h3,
-.widget-head h3 {
-  margin: 0;
+.form-fields h3,
+.lab h4 {
   font-size: 15px;
   font-weight: var(--misty-font-weight-semibold);
 }
 
 .muted {
-  margin: 0;
   font-size: var(--misty-font-size-sm);
   line-height: 1.45;
   color: var(--misty-text-2);
@@ -235,11 +140,19 @@ code {
   opacity: 0.85;
 }
 
-@media (max-width: 760px) {
+@container page (max-width: 760px) {
   .ramp { grid-template-columns: repeat(10, minmax(0, 1fr)); }
   .ramp-label { grid-column: 1 / -1; }
   .ramp-chip small { display: none; }
 }
+
+.layer-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+
+.layer-group h4 { margin-bottom: 10px; }
 
 .layer-row {
   width: 100%;
@@ -264,14 +177,101 @@ code {
 .layer.outline { border-width: 2px; background: transparent; }
 
 .text-levels {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  font-size: var(--misty-font-size-sm);
-  font-weight: var(--misty-font-weight-medium);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
 }
 
-/* Surfaces */
+.text-levels div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.text-levels span {
+  font-size: clamp(18px, 2.2cqi, 26px);
+  font-weight: var(--misty-font-weight-semibold);
+  letter-spacing: -0.015em;
+}
+
+.text-levels code { font-size: var(--misty-font-size-xs); }
+
+@container page (max-width: 760px) {
+  .layer-groups { grid-template-columns: minmax(0, 1fr); }
+  .text-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Glass tint comparison */
+/* Six cards in the light theme and eight in the dark one: the columns keep full rows. */
+.tint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+[data-theme="dark"] .tint-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@container page (max-width: 960px) {
+  .tint-grid,
+  [data-theme="dark"] .tint-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* On a phone the cards become a strip, to keep comparing them side by side. */
+@container page (max-width: 560px) {
+  .tint-grid,
+  [data-theme="dark"] .tint-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 240px;
+    margin: 0 calc(var(--shell-pad) * -1);
+    padding: 0 var(--shell-pad);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding: var(--shell-pad);
+  }
+  .tint-grid > * { scroll-snap-align: start; }
+}
+
+.tint-grid code {
+  font-size: var(--misty-font-size-xs);
+  color: var(--misty-text-2);
+}
+
+.tint-nested { width: 100%; }
+
+.tint-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nested-row .muted { margin-top: 4px; }
+
+/* Surfaces: three planes that climb over each other. */
+.planes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  margin-bottom: 8px;
+}
+
+.plane::part(surface) { min-height: 176px; }
+.plane:nth-child(1) { margin-top: 88px; }
+.plane:nth-child(2) { margin-top: 44px; }
+/* Each plane covers this much of the one before, which keeps its text out of the way. */
+.plane:not(:first-child) { margin-left: -64px; }
+.plane:not(:last-child)::part(surface) { padding-right: 84px; }
+
+@container page (max-width: 760px) {
+  .planes { grid-template-columns: minmax(0, 1fr); }
+  .plane::part(surface) { min-height: 0; }
+  .plane:nth-child(n) { margin: 0; }
+  .plane:nth-child(2) { margin: -28px 0 0 20px; }
+  .plane:nth-child(3) { margin: -28px 0 0 40px; }
+  .plane:not(:last-child)::part(surface) { padding-right: 20px; padding-bottom: 48px; }
+}
+
 .nested-row {
   display: flex;
   flex-wrap: wrap;
@@ -291,30 +291,54 @@ code {
   font-size: var(--misty-font-size-sm);
 }
 
-/* Buttons */
-.button-matrix {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+/* Variant tables (buttons and badges) */
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
 }
 
-.button-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.row-label {
-  width: 68px;
+.matrix th {
+  font-family: var(--misty-font-family-mono);
   font-size: var(--misty-font-size-xs);
-  font-weight: var(--misty-font-weight-semibold);
-  color: var(--misty-text-3);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-weight: var(--misty-font-weight-medium);
+  color: var(--misty-text-2);
+  text-align: left;
+}
+
+.matrix thead :is(th, td) { padding: 0 12px 10px 0; }
+.matrix tbody :is(th, td) { padding: 10px 12px 10px 0; border-top: 1px solid var(--misty-border-1); }
+.matrix tr > :last-child { padding-right: 0; }
+.matrix tbody tr:last-child > * { padding-bottom: 0; }
+
+/* Without room for columns, each variant becomes its own row of samples. */
+@container page (max-width: 720px) {
+  .matrix, .matrix tbody { display: block; }
+  .matrix thead { display: none; }
+  .matrix tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--misty-border-1);
+  }
+  .matrix tbody tr:first-child { padding-top: 0; border-top: 0; }
+  .matrix tbody tr:last-child { padding-bottom: 0; }
+  .matrix tbody :is(th, td) { padding: 0; border: 0; }
+  .matrix tbody th { width: 100%; }
 }
 
 /* Controls */
+.control-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+@container page (max-width: 760px) {
+  .control-panels { grid-template-columns: minmax(0, 1fr); }
+}
+
 .controls-list {
   display: flex;
   flex-direction: column;
@@ -327,22 +351,6 @@ code {
   border: 0;
   border-top: 1px solid var(--misty-border-2);
   margin: 4px 0;
-}
-
-.badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-}
-
-.card-stack .row-label {
-  width: auto;
-  margin-bottom: -4px;
-  /* Sentence case so the labels never look like a plain neutral badge. */
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: var(--misty-font-weight-medium);
 }
 
 .widget-head {
@@ -361,16 +369,43 @@ code {
   margin-top: 4px;
 }
 
-/* Form demo */
+/* In context: the composed panel next to the native form */
+.context-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  gap: 16px;
+  align-items: start;
+}
+
 .demo-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.form-fields {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
+@container page (max-width: 960px) {
+  .context-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container page (max-width: 640px) {
+  .demo-form { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container page (max-width: 860px) {
+  .spec { grid-template-columns: minmax(0, 1fr); }
+  .spec-info { position: static; }
+}
+
 .form-output {
+  min-width: 0;
   margin: 0;
-  padding: 10px 12px;
+  padding: 14px 16px;
   border-radius: var(--misty-radius-sm);
   background: var(--misty-fill-1);
   border: 1px solid var(--misty-border-1);
@@ -378,29 +413,79 @@ code {
   font-size: var(--misty-font-size-xs);
   color: var(--misty-text-2);
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* Calibrator */
-.lab-calibrator {
-  position: sticky;
-  top: 104px;
+.calibrator-launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 15;
+}
+
+.calibrator {
+  position: fixed;
+  top: 88px;
+  right: 24px;
+  bottom: 24px;
+  z-index: 15;
+  width: var(--panel-width);
+}
+
+.calibrator > misty-surface { height: 100%; }
+
+.calibrator > misty-surface::part(surface) {
+  display: flex;
+  flex-direction: column;
 }
 
 .calibrator-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 6px;
+  gap: 10px;
+  padding: 14px 12px 10px 20px;
 }
 
 .calibrator-head h2 {
-  margin: 0;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: var(--misty-font-weight-semibold);
+  letter-spacing: -0.01em;
 }
 
-.calibrator-desc {
-  margin-bottom: 16px;
+.calibrator-head misty-button { margin-left: auto; }
+
+.calibrator-body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.calibrator-body > .muted { margin-bottom: 16px; }
+
+.calibrator-foot {
+  padding: 12px 20px 10px;
+  border-top: 1px solid var(--misty-border-1);
+}
+
+/* Without room beside the page, it becomes a bottom sheet that leaves the effect in view. */
+@media (max-width: 1099px) {
+  .calibrator {
+    top: auto;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+    max-width: 480px;
+    height: 60vh;
+    height: 60svh;
+    margin-left: auto;
+  }
+  .calibrator > misty-surface::part(surface) { background: var(--misty-surface-popup); }
+  .calibrator-launcher { right: 16px; bottom: 16px; }
+  body[data-calibrating] { padding-bottom: 60vh; }
 }
 
 .slider-group {
@@ -438,6 +523,11 @@ input[type='range'] {
   margin: 0;
   accent-color: var(--misty-accent-6);
   cursor: pointer;
+}
+
+/* Chromium paints a white track when the accent is too dark for a dark one. */
+[data-theme="dark"] input[type='range'] {
+  accent-color: var(--misty-accent-5);
 }
 
 .switch-group {
@@ -481,7 +571,7 @@ input[type='range'] {
   box-shadow: 0 0 0 3px var(--misty-focus-ring);
 }
 
-#accent-picker {
+.color-picker {
   width: 28px;
   height: 28px;
   padding: 0;

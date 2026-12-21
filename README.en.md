@@ -8,19 +8,21 @@
 **[Live demo](https://taoreta-ed.github.io/misty/)**
 -->
 
-![Misty lab on the Misty Sky background](docs/images/lab-sky-light.png)
+![Misty welcome screen on the Milky Way background](docs/images/lab-milkyway-light.png)
 
 ---
 
 ## Screenshots
 
-The lab on its four test backgrounds, and each group of components. Regenerate them with `pnpm screenshots`.
+The lab's welcome screen on its six backgrounds, and each group of components. Regenerate them with `pnpm screenshots`.
 
 | Misty Sky | Frosted Meadow |
 | --- | --- |
 | ![Misty Sky](docs/images/lab-sky-light.png) | ![Frosted Meadow](docs/images/lab-meadow-light.png) |
 | **Geometric Grid** | **Clean Neutral** |
 | ![Geometric Grid](docs/images/lab-grid-light.png) | ![Clean Neutral](docs/images/lab-neutral-light.png) |
+| **Milky Way** | **8-bit Day** |
+| ![Milky Way](docs/images/lab-milkyway-light.png) | ![8-bit Day](docs/images/lab-pixel-light.png) |
 
 **Color**
 
@@ -38,13 +40,54 @@ The lab on its four test backgrounds, and each group of components. Regenerate t
 
 ![Input controls](docs/images/04-controles-de-entrada-light.png)
 
-**Badges and composed view**
+**Badges**
 
-![Badges and composed view](docs/images/05-badges-y-vista-compuesta-light.png)
+![Badges](docs/images/05-badges-light.png)
 
-**Native form**
+**In context**
 
-![Native form](docs/images/06-formulario-nativo-light.png)
+![Composed panel and native form](docs/images/06-en-contexto-light.png)
+
+### Dark mode
+
+Night versions of the same backgrounds. *8-bit Day* becomes **8-bit Night**.
+
+| Misty Sky | Milky Way |
+| --- | --- |
+| ![Misty Sky (dark mode)](docs/images/lab-sky-dark.png) | ![Milky Way (dark mode)](docs/images/lab-milkyway-dark.png) |
+| **8-bit Night** | **Frosted Meadow** |
+| ![8-bit Night (dark mode)](docs/images/lab-pixel-dark.png) | ![Frosted Meadow (dark mode)](docs/images/lab-meadow-dark.png) |
+| **Geometric Grid** | **Clean Neutral** |
+| ![Geometric Grid (dark mode)](docs/images/lab-grid-dark.png) | ![Clean Neutral (dark mode)](docs/images/lab-neutral-dark.png) |
+
+<details>
+<summary>Components in dark mode</summary>
+
+**Color**
+
+![Color (dark mode)](docs/images/01-color-dark.png)
+
+**Surfaces and elevation**
+
+![Surfaces and elevation (dark mode)](docs/images/02-superficies-y-elevacion-dark.png)
+
+**Buttons**
+
+![Buttons (dark mode)](docs/images/03-botones-dark.png)
+
+**Input controls**
+
+![Input controls (dark mode)](docs/images/04-controles-de-entrada-dark.png)
+
+**Badges**
+
+![Badges (dark mode)](docs/images/05-badges-dark.png)
+
+**In context**
+
+![Composed panel and native form (dark mode)](docs/images/06-en-contexto-dark.png)
+
+</details>
 
 ---
 
@@ -68,7 +111,7 @@ pnpm tokens:check
 # Full build: tokens + contrast + lab
 pnpm build
 
-# Regenerate the screenshots in docs/images/ (after pnpm build)
+# Regenerate the screenshots in docs/images/ and the social image (after pnpm build)
 pnpm screenshots
 ```
 
@@ -85,6 +128,8 @@ import '@misty-ds/tokens/css';   // --misty-* variables (required)
 import '@misty-ds/tokens/fonts'; // Figtree + JetBrains Mono (optional)
 import '@misty-ds/web';          // registers <misty-surface>, <misty-button>, …
 ```
+
+Light is the default theme. For dark, set `data-theme="dark"` on `<html>` or on any container ([details](docs/tokens.md#7-modo-oscuro)).
 
 To try changes without publishing, link the local monorepo from the other project (run `pnpm tokens:build` here first):
 
@@ -117,7 +162,7 @@ misty/
 │   ├── tokens/     # W3C DTCG source of truth + palette generator + Style Dictionary v4
 │   └── web/        # Form-associated Lit Web Components (@misty-ds/web)
 ├── apps/
-│   └── lab/        # Interactive visual lab built with Vite (@misty-ds/lab)
+│   └── lab/        # Landing page and interactive visual lab built with Vite (@misty-ds/lab)
 └── docs/           # Living design system documentation (docs-as-code)
 ```
 
@@ -131,7 +176,7 @@ The detailed docs are in Spanish for now.
 - [Agnostic architecture](docs/architecture.md): how tokens, specs and adapters are separated (Web and future Rust support).
 - [Design tokens](docs/tokens.md): 10-step palettes, translucent semantic layers, glass parameters and the calibration flow.
 - [Component spec](docs/components.md): anatomy, variants, states and accessibility contracts of the base components.
-- [Roadmap](docs/roadmap.md): phased plan (typography, background generator, dark mode and a native Rust target).
+- [Roadmap](docs/roadmap.md): phased plan (typography, background generator and a native Rust target).
 
 ---
 

@@ -3,17 +3,17 @@
     "tint": {
       "$value": "{color.white}",
       "$type": "color",
-      "$description": "Milky base color mixed into every glass surface (swap to a smoky tone for dark mode)"
+      "$description": "Milky base color mixed into every glass surface (the dark theme swaps it for a smoky tone)"
     },
     "opacity": {
-      "$value": 0.5,
+      "$value": 0.55,
       "$type": "number",
       "$description": "Base glass alpha (surface-2). surface-1/3/popup derive from it."
     },
     "nested": {
-      "$value": 0.5,
+      "$value": 0.9,
       "$type": "number",
-      "$description": "Alpha multiplier for glass placed inside another glass layer. Stacked layers add up (0.64 over 0.40 ≈ 78% white), so nested surfaces are thinned to keep them translucent."
+      "$description": "Alpha multiplier for glass placed inside another glass layer. Stacked layers add up (0.69 over 0.45 ≈ 83% white), so nested surfaces are thinned to keep them translucent."
     },
     "blur": {
       "$value": "4px",
@@ -21,7 +21,7 @@
       "$description": "Backdrop blur radius"
     },
     "saturate": {
-      "$value": "145%",
+      "$value": "160%",
       "$type": "string",
       "$description": "Backdrop saturation boost that keeps colors alive behind the frost"
     },
@@ -36,9 +36,9 @@
       "$description": "Alpha of the crisp white 1px glass edge"
     },
     "outline": {
-      "$value": 1,
+      "$value": 0,
       "$type": "number",
-      "$description": "Dark 1px outline that separates panels from the backdrop. 1 = on, 0 = off."
+      "$description": "1px outline that separates panels from the backdrop (dark on light glass, light on dark glass). 1 = on, 0 = off."
     },
     "shadow-strength": {
       "$value": 0,
