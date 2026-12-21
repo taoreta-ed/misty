@@ -112,7 +112,7 @@ for (const [theme, scenes] of Object.entries(THEMES)) {
   await page.click('[data-scene-btn="sky"]');
   await page.waitForFunction(() => document.body.dataset.scene === 'sky');
   const hideHeader = await page.addStyleTag({ content: '.lab-header { visibility: hidden !important; }' });
-  const sections = await page.locator('.showcase-section').all();
+  const sections = await page.locator('.showcase-section:not([data-lab-only])').all();
   for (const [i, section] of sections.entries()) {
     const title = slug(await section.locator('h2').first().innerText());
     const box = await section.evaluate((el, margin) => {

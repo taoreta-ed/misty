@@ -1,14 +1,9 @@
 {
   "glass": {
     "tint": {
-      "$value": "{color.gray.10}",
+      "$value": "#1E1E24",
       "$type": "color",
-      "$description": "Smoky base color mixed into every glass surface. Lighter than the night backdrops, so denser layers read as raised"
-    },
-    "opacity": {
-      "$value": 0.6,
-      "$type": "number",
-      "$description": "Base glass alpha (surface-2). Higher than light so text keeps AA over the brightest night backdrops"
+      "$description": "Smoky, near-neutral base color mixed into every glass surface. Lighter than the night backdrops, so denser layers read as raised"
     }
   },
   "text": {

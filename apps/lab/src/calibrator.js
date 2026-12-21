@@ -135,7 +135,7 @@ const SWITCHES = [
 
 const PALETTE_STEPS = Array.from({ length: 10 }, (_, i) => i + 1);
 
-export function initCalibrator({ theme = 'light', onAccentChange } = {}) {
+export function initCalibrator({ theme = 'light', tints, onAccentChange } = {}) {
   const root = document.documentElement;
   const set = (name, value) => root.style.setProperty(name, String(value));
   // A control at its default leaves no inline override, so the theme stylesheet stays in charge.
@@ -223,6 +223,7 @@ export function initCalibrator({ theme = 'light', onAccentChange } = {}) {
   document.getElementById('btn-reset').addEventListener('click', () => {
     for (const def of SLIDERS) setSlider(def, defaultOf(def));
     for (const { def, apply } of switches) apply(defaultOf(def));
+    tints?.reset();
     applyAccent(DEFAULT_ACCENT);
     flash('Valores restaurados.');
   });
@@ -251,6 +252,8 @@ export function initCalibrator({ theme = 'light', onAccentChange } = {}) {
       snapshot[group] ??= {};
       snapshot[group][key] = { $value: toggle.checked ? 1 : 0 };
     }
+    // Exported only when changed: the light token is a reference to the palette's white.
+    if (tints?.override) snapshot.glass.tint = { $value: tints.override };
     snapshot.$palette = {
       $description: 'Pon este color como base de "iris" en packages/tokens/scripts/build-palettes.mjs',
       iris: accent,

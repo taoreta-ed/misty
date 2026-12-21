@@ -65,13 +65,13 @@ Las transparencias usan `color-mix(in srgb, <color> N%, transparent)`, así que 
 | Token CSS | Valor | Descripción |
 | :--- | :--- | :--- |
 | `--misty-glass-tint` | `#FFFFFF` | Color lechoso del cristal (en modo oscuro, un tono ahumado) |
-| `--misty-glass-opacity` | `0.5` | Alfa base, que corresponde a `surface-2` |
-| `--misty-glass-nested` | `0.5` | Multiplicador de opacidad para el cristal dentro de otro cristal (ver *Cristal anidado*) |
+| `--misty-glass-opacity` | `0.55` | Alfa base, que corresponde a `surface-2` |
+| `--misty-glass-nested` | `0.9` | Multiplicador de opacidad para el cristal dentro de otro cristal (ver *Cristal anidado*) |
 | `--misty-glass-blur` | `4px` | Desenfoque del `backdrop-filter` |
-| `--misty-glass-saturate` | `145%` | Realce de saturación del fondo |
+| `--misty-glass-saturate` | `160%` | Realce de saturación del fondo |
 | `--misty-glass-specular` | `0` | Highlight interior superior (borde Aero); `0` = desactivado |
 | `--misty-glass-edge` | `0` | Alfa del canto blanco de 1 px |
-| `--misty-glass-outline` | `1` | Contorno de 1 px que separa los paneles del fondo: oscuro en el tema claro y claro en el oscuro (`1` = activado, `0` = desactivado) |
+| `--misty-glass-outline` | `0` | Contorno de 1 px que separa los paneles del fondo: oscuro en el tema claro y claro en el oscuro (`1` = activado, `0` = desactivado) |
 | `--misty-glass-shadow-strength` | `0` | Multiplicador global de las sombras |
 | `--misty-badge-outline` | `1` | Borde tintado de 1 px en los badges, que los distingue de los botones (`1` = activado, `0` = desactivado; en `semantic/components.json`) |
 | `--misty-badge-border-width` | `2px` | Grosor del borde de los badges, mayor que el de 1 px de los botones |
@@ -80,8 +80,8 @@ Las transparencias usan `color-mix(in srgb, <color> N%, transparent)`, así que 
 ---
 
 ### Cristal anidado
-Las capas translúcidas se suman: un surface-3 (64 %) sobre un surface-1 (40 %) queda en torno al 78 % de blanco. Además, un segundo `backdrop-filter` solo captura el relleno lechoso del panel padre y lo vuelve a pintar. Por eso, cuando un `misty-surface` está dentro de otro:
-- su opacidad se multiplica por `--misty-glass-nested` (0.5 por defecto);
+Las capas translúcidas se suman: un surface-3 (69 %) sobre un surface-1 (45 %) queda en torno al 83 % de blanco. Además, un segundo `backdrop-filter` solo captura el relleno lechoso del panel padre y lo vuelve a pintar. Por eso, cuando un `misty-surface` está dentro de otro:
+- su opacidad se multiplica por `--misty-glass-nested` (0.9 por defecto);
 - su desenfoque se desactiva, porque el padre ya desenfoca la página.
 
 Las superficies de primer nivel (header, tarjetas, calibrador) no cambian.
@@ -112,6 +112,7 @@ Si no se cargan, los tokens caen a la fuente del sistema. Escala de tamaños: `2
 
 1. `pnpm dev` abre el laboratorio.
 2. Ajusta los sliders y el color de acento: la paleta se regenera en vivo con el mismo `generatePalette()` del build.
+   La sección **Tinte del cristal** compara varios `glass.tint` a la vez sobre el fondo activo y permite aplicar uno a toda la página.
 3. **Copiar tokens** genera un snapshot DTCG: copia los valores a `glass.json` y `dimension.json`, y el color base de acento a `BASES.iris` en `build-palettes.mjs`. En modo oscuro, los valores del cristal van en `themes/dark.json`. Al cambiar de tema, los controles que no has tocado toman los valores del nuevo tema y los calibrados se conservan.
 4. `pnpm build` recompila los tokens, verifica el contraste y construye el lab.
 
@@ -139,18 +140,18 @@ Notas:
 
 ## 7. Modo oscuro
 
-El tema claro se emite bajo `:root, [data-theme="light"]` y el oscuro bajo `[data-theme="dark"]`, ambos en el mismo `tokens.css`. `src/themes/dark.json` contiene solo lo que cambia; los componentes son los mismos.
+El tema claro se emite bajo `:root, [data-theme="light"]` y el oscuro bajo `[data-theme="dark"]`, ambos en el mismo `tokens.css`. `src/themes/dark.json` contiene solo lo que cambia; los componentes son los mismos. Los demás parámetros del cristal (opacidad, anidado, desenfoque, saturación y contorno) son comunes a ambos temas.
 
 | Grupo | Claro | Oscuro |
 | :--- | :--- | :--- |
-| `glass.tint` / `glass.opacity` | blanco / `0.5` | gray-10 (ahumado) / `0.6` |
+| `glass.tint` | blanco | `#1E1E24` (ahumado casi neutro) |
 | `text-1…4` | gray-10 / 9 / 8 / 5 | gray-1 / 3 / 4 / 6 |
 | `fill-1…4` | gray-10 al 4 / 7 / 11 / 16 % | blanco al 5 / 9 / 13 / 17 % |
 | `border-1…4` | gray-10 al 6 / 10 / 16 / 26 % | blanco al 8 / 12 / 18 / 28 % |
 | `accent-text` y textos de estado | pasos 8–9 | paso 3 |
 | `*-light-1…4` | paso 6 al 8 / 14 / 22 / 32 % | paso 6 al 14 / 22 / 32 / 44 % |
 | `focus-ring` | accent-6 al 32 % | accent-5 al 55 % |
-| `glass-effect-outline` | gray-10 al 6 % | blanco al 10 % |
+| `glass-effect-outline` | gray-10 al 6 % (si `glass.outline` es `1`) | blanco al 10 % (si `glass.outline` es `1`) |
 | `elevation-1…3` | sombras gray-10 | sombras negras con más alfa |
 
 Notas:

@@ -357,6 +357,26 @@ code {
   font-weight: var(--misty-font-weight-medium);
 }
 
+/* Glass tint comparison */
+.tint-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.tint-grid code {
+  font-size: var(--misty-font-size-xs);
+  color: var(--misty-text-2);
+}
+
+.tint-nested { width: 100%; }
+
+.tint-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 /* Surfaces */
 .nested-row {
   display: flex;
@@ -572,7 +592,7 @@ input[type='range'] {
   box-shadow: 0 0 0 3px var(--misty-focus-ring);
 }
 
-#accent-picker {
+.color-picker {
   width: 28px;
   height: 28px;
   padding: 0;

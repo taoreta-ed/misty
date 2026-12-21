@@ -5,6 +5,7 @@ import './lab.css';
 import { initCalibrator, PALETTE_STEPS } from './calibrator.js';
 import { initNightSky } from './night-sky.js';
 import { initTheme } from './theme.js';
+import { initTints } from './tints.js';
 
 const RAMPS = [
   { name: 'iris', label: 'Acento (iris)' },
@@ -93,13 +94,16 @@ function initFormDemo() {
 
 const scenes = initSceneSwitcher();
 initFormDemo();
+const tints = initTints({ theme: document.documentElement.dataset.theme });
 const calibrator = initCalibrator({
+  tints,
   theme: document.documentElement.dataset.theme,
   onAccentChange: () => requestAnimationFrame(renderRamps),
 });
 initTheme({
   onChange(theme) {
     scenes.setTheme(theme);
+    tints.setTheme(theme);
     calibrator.setTheme(theme);
   },
 });

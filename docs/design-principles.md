@@ -7,7 +7,7 @@ Misty busca una interfaz luminosa, serena y legible: superficies translúcidas c
 ## Pilares visuales
 
 1. **Cristal ligero y esmerilado (*Crisp Light Frost*)**
-   Las superficies dejan respirar el fondo (`glass.opacity` 0.5, blur 4 px y saturación 145 %), con esquinas generosas (radio 15 px en superficies y 30 px, tipo píldora, en botones) y sin canto blanco (`glass.edge: 0`). Un contorno oscuro casi imperceptible (`glass.outline`) separa los paneles del fondo; se puede desactivar desde el calibrador. Hay cuatro densidades (`surface-1/2/3/popup`) que suben en escalones fijos desde la opacidad base, así que un solo parámetro recalibra todo el sistema.
+   Las superficies dejan respirar el fondo (`glass.opacity` 0.55, blur 4 px y saturación 160 %), con esquinas generosas (radio 15 px en superficies y 30 px, tipo píldora, en botones) y sin canto blanco (`glass.edge: 0`). El contorno de los paneles (`glass.outline`) está desactivado por defecto; se puede activar desde el calibrador. Hay cuatro densidades (`surface-1/2/3/popup`) que suben en escalones fijos desde la opacidad base, así que un solo parámetro recalibra todo el sistema.
 
 2. **Color en capas translúcidas (*Layered Translucent Color*)**
    Inspirado en Arco: cada color nace de una **paleta de 10 pasos** y se aplica en niveles semánticos (`fill-1…4`, `border-1…4`, `accent-light-1…4`). En Misty esos niveles **son alfa, no grises opacos**: un hover o un botón tintado se ven como una veladura sobre el cristal, nunca como un parche sólido.
@@ -28,7 +28,7 @@ Misty busca una interfaz luminosa, serena y legible: superficies translúcidas c
    Transiciones cortas (120 y 220 ms), *ripple* de baja opacidad y respeto a `prefers-reduced-motion`.
 
 8. **Noche, no negativo (*Smoky Glass*)**
-   El modo oscuro no invierte los colores: el cristal pasa a ser ahumado y algo más opaco (`glass.opacity` 0.6), y los rellenos y bordes son veladuras blancas. La regla de elevación se mantiene: cuanto más densa es una capa, más se separa del fondo. Los fondos nocturnos son profundos y sin zonas claras grandes, para que el texto siempre se lea.
+   El modo oscuro no invierte los colores: el cristal pasa a ser ahumado, con la misma opacidad que en claro, y los rellenos y bordes son veladuras blancas. La regla de elevación se mantiene: cuanto más densa es una capa, más se separa del fondo. Los fondos nocturnos son profundos y sin zonas claras grandes, para que el texto siempre se lea.
 
 ---
 
