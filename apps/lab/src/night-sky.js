@@ -1,0 +1,238 @@
+/**
+ * Starry backdrops for dark mode, painted on one canvas: a realistic Milky Way and an
+ * 8-bit night. A fixed seed keeps every render (and screenshot) identical.
+ *
+ * Static on purpose: animating anything behind the glass would force the browser to
+ * recompute every panel's backdrop blur on each frame.
+ *
+ * Text must stay readable on top, so large areas never get brighter than the values
+ * listed in packages/tokens/scripts/check-contrast.mjs. Only the stars are brighter.
+ */
+
+/** Seeded PRNG (mulberry32) → function returning 0..1 */
+function createRandom(seed) {
+  let a = seed;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const rgb = (c, alpha = 1) => `rgba(${c.map(Math.round).join(', ')}, ${alpha})`;
+
+/** Smooth value noise summed over a few octaves → function (x, y) returning ~0..1 */
+function createNoise(random) {
+  const SIZE = 64;
+  const grid = Float32Array.from({ length: SIZE * SIZE }, random);
+  const at = (x, y) => grid[(y & (SIZE - 1)) * SIZE + (x & (SIZE - 1))];
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const value = (x, y) => {
+    const xi = Math.floor(x);
+    const yi = Math.floor(y);
+    const u = smooth(x - xi);
+    const v = smooth(y - yi);
+    const top = at(xi, yi) * (1 - u) + at(xi + 1, yi) * u;
+    const bottom = at(xi, yi + 1) * (1 - u) + at(xi + 1, yi + 1) * u;
+    return top * (1 - v) + bottom * v;
+  };
+  return (x, y) => {
+    let sum = 0;
+    let amplitude = 0.5;
+    for (let octave = 0; octave < 5; octave++) {
+      sum += value(x, y) * amplitude;
+      x = x * 2 + 17.3;
+      y = y * 2 + 9.1;
+      amplitude /= 2;
+    }
+    return sum / 0.97;
+  };
+}
+
+/* ---------- Milky Way ---------- */
+
+const SKY = { top: [8, 12, 28], bottom: [17, 22, 48] };
+const HAZE = [52, 54, 98];
+const CORE = [86, 75, 100];
+const STAR_TINTS = [
+  [255, 255, 255],
+  [205, 220, 255],
+  [255, 236, 214],
+];
+const HAZE_SCALE = 3; // the haze is soft, so it is computed at a third of the resolution
+
+function paintMilkyWay(canvas, width, height) {
+  const random = createRandom(7);
+  const noise = createNoise(random);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  canvas.style.width = `${width}px`;
+  canvas.style.height = `${height}px`;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  // The galaxy crosses the screen from the bottom left to the top right.
+  const unit = Math.hypot(width, height);
+  const normal = [height / unit, width / unit];
+  const bandAt = (x, y) => {
+    const u = x / unit;
+    const v = y / unit;
+    const bend = (noise(u * 3 + 5, v * 3) - 0.5) * 0.16;
+    const distance = ((x - width / 2) * normal[0] + (y - height / 2) * normal[1]) / unit + bend;
+    const clouds = noise(u * 9, v * 9 + 20);
+    const glow = Math.exp(-((distance / 0.15) ** 2)) * (0.35 + 0.95 * clouds);
+    // Dark dust lanes split the bright core, like the Great Rift.
+    const dust = clamp01((noise(u * 13 + 40, v * 13) - 0.47) * 5) * Math.exp(-((distance / 0.07) ** 2));
+    return { glow: clamp01(glow * (1 - 0.72 * dust)), core: Math.exp(-((distance / 0.065) ** 2)) * (1 - dust) * clouds };
+  };
+
+  const haze = document.createElement('canvas');
+  haze.width = Math.ceil(width / HAZE_SCALE);
+  haze.height = Math.ceil(height / HAZE_SCALE);
+  const hazeCtx = haze.getContext('2d');
+  const image = hazeCtx.createImageData(haze.width, haze.height);
+  for (let y = 0, i = 0; y < haze.height; y++) {
+    for (let x = 0; x < haze.width; x++, i += 4) {
+      const { glow, core } = bandAt(x * HAZE_SCALE, y * HAZE_SCALE);
+      const color = mix(mix(mix(SKY.top, SKY.bottom, y / haze.height), HAZE, glow * 0.85), CORE, clamp01(core * 1.25));
+      const grain = random() - 0.5; // hides 8-bit color banding
+      for (let c = 0; c < 3; c++) image.data[i + c] = color[c] + grain;
+      image.data[i + 3] = 255;
+    }
+  }
+  hazeCtx.putImageData(image, 0, 0);
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(haze, 0, 0, haze.width * HAZE_SCALE, haze.height * HAZE_SCALE);
+
+  const star = (x, y, radius, alpha) => {
+    ctx.fillStyle = rgb(STAR_TINTS[Math.floor(random() * STAR_TINTS.length)], alpha);
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  };
+
+  // Star dust: faint points that gather along the galaxy.
+  const area = width * height;
+  for (let n = 0; n < area / 90; n++) {
+    const x = random() * width;
+    const y = random() * height;
+    if (random() < 0.07 + bandAt(x, y).glow * 0.75) star(x, y, 0.3 + random() * 0.35, 0.2 + random() * 0.4);
+  }
+  // Field stars, mostly small.
+  for (let n = 0; n < area / 4200; n++) {
+    const size = random() ** 4;
+    star(random() * width, random() * height, 0.5 + size * 0.9, 0.5 + random() * 0.5);
+  }
+  // A few bright ones with a halo.
+  for (let n = 0; n < area / 75000; n++) {
+    const x = random() * width;
+    const y = random() * height;
+    const halo = ctx.createRadialGradient(x, y, 0, x, y, 7);
+    halo.addColorStop(0, 'rgba(190, 210, 255, 0.35)');
+    halo.addColorStop(1, 'rgba(190, 210, 255, 0)');
+    ctx.fillStyle = halo;
+    ctx.fillRect(x - 7, y - 7, 14, 14);
+    star(x, y, 1.3, 1);
+  }
+}
+
+/* ---------- 8-bit Night ---------- */
+
+const PIXEL = 4; // CSS px per "pixel"
+const PIXEL_SKY = ['#0A0A20', '#10102E', '#17143D', '#21194C', '#2F1F5A', '#432766', '#5A2F6E'];
+// Softer than pure white: a 4px block is large enough to disturb text, even through the glass.
+const PIXEL_STARS = ['#4F5890', '#7883BA', '#A0ABD8', '#BCAA80'];
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+
+function paintPixelNight(canvas, width, height) {
+  const random = createRandom(21);
+  const w = Math.ceil(width / PIXEL);
+  const h = Math.ceil(height / PIXEL);
+  canvas.width = w;
+  canvas.height = h;
+  canvas.style.width = `${w * PIXEL}px`;
+  canvas.style.height = `${h * PIXEL}px`;
+  const ctx = canvas.getContext('2d');
+  const dot = (x, y, color) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, 1, 1);
+  };
+
+  // Sky: a limited palette blended with ordered (Bayer) dithering.
+  for (let y = 0; y < h; y++) {
+    const level = (y / h) ** 1.3 * (PIXEL_SKY.length - 1);
+    const base = Math.floor(level);
+    for (let x = 0; x < w; x++) {
+      const threshold = (BAYER[(y % 4) * 4 + (x % 4)] + 0.5) / 16;
+      dot(x, y, PIXEL_SKY[Math.min(PIXEL_SKY.length - 1, base + (level - base > threshold ? 1 : 0))]);
+    }
+  }
+
+  // Stars thin out toward the horizon.
+  for (let n = 0; n < (w * h) / 170; n++) {
+    const x = Math.floor(random() * w);
+    const y = Math.floor(random() ** 1.5 * h * 0.85);
+    const kind = random();
+    dot(x, y, PIXEL_STARS[kind < 0.6 ? 0 : kind < 0.88 ? 1 : kind < 0.96 ? 2 : 3]);
+  }
+  // Sparkles: a bright center with four dim arms.
+  for (let n = 0; n < (w * h) / 5200; n++) {
+    const x = Math.floor(random() * w);
+    const y = Math.floor(random() * h * 0.6);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) dot(x + dx, y + dy, PIXEL_STARS[0]);
+    dot(x, y, PIXEL_STARS[2]);
+  }
+
+  // Two mountain ranges drawn as stepped silhouettes.
+  const range = (color, baseHeight, roughness) => {
+    const phase = random() * 100;
+    ctx.fillStyle = color;
+    for (let x = 0; x < w; x += 2) {
+      const ridge =
+        Math.abs(Math.sin(x * 0.021 + phase)) * 0.6 +
+        Math.abs(Math.sin(x * 0.053 + phase * 2)) * 0.28 +
+        Math.abs(Math.sin(x * 0.17 + phase * 3)) * 0.12;
+      const top = Math.round(h * (baseHeight + ridge * roughness));
+      ctx.fillRect(x, h - top, 2, top);
+    }
+  };
+  range('#2A1C50', 0.1, 0.2);
+  range('#140F30', 0.03, 0.14);
+}
+
+/* ---------- Controller ---------- */
+
+const PAINTERS = { milkyway: paintMilkyWay, pixel: paintPixelNight };
+
+/** Paints the active starry scene and repaints it when the window size changes. */
+export function initNightSky(canvas) {
+  let scene = null;
+  let painted = '';
+
+  const paint = () => {
+    const painter = PAINTERS[scene];
+    if (!painter) return;
+    const { innerWidth: width, innerHeight: height, devicePixelRatio } = window;
+    const key = [scene, width, height, devicePixelRatio].join();
+    if (key === painted) return;
+    painter(canvas, width, height);
+    painted = key;
+  };
+
+  let timer;
+  window.addEventListener('resize', () => {
+    clearTimeout(timer);
+    timer = setTimeout(paint, 120);
+  });
+
+  return {
+    show(next) {
+      scene = next;
+      paint();
+    },
+  };
+}

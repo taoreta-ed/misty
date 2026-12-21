@@ -4,9 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Misty — Laboratorio Visual</title>
+    <script>
+      // Runs before first paint so the page never flashes the wrong theme. Kept in sync with src/theme.js.
+      (() => {
+        let saved = null;
+        try { saved = localStorage.getItem('misty-lab-theme'); } catch {}
+        const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : system;
+      })();
+    </script>
   </head>
   <body data-scene="sky">
-    <div class="lab-backdrop" aria-hidden="true"></div>
+    <div class="lab-backdrop" aria-hidden="true"><canvas id="night-sky"></canvas></div>
 
     <div class="lab-shell">
       <header class="lab-header">
@@ -18,15 +27,27 @@
                 <h1>Misty Design System</h1>
                 <p>Cristal esmerilado · color en capas translúcidas</p>
               </div>
-              <misty-badge variant="accent">v0.2 Light</misty-badge>
+              <misty-badge variant="accent">v0.2 <span id="theme-name">Light</span></misty-badge>
             </div>
 
             <div class="scene-switcher" role="group" aria-label="Fondos de prueba">
               <span class="scene-label">Fondo</span>
               <misty-button size="sm" variant="tinted" data-scene-btn="sky" aria-pressed="true">Misty Sky</misty-button>
+              <misty-button size="sm" variant="glass" data-scene-btn="milkyway" data-dark-only>Milky Way</misty-button>
+              <misty-button size="sm" variant="glass" data-scene-btn="pixel" data-dark-only>8-bit Night</misty-button>
               <misty-button size="sm" variant="glass" data-scene-btn="meadow">Frosted Meadow</misty-button>
               <misty-button size="sm" variant="glass" data-scene-btn="grid">Geometric Grid</misty-button>
               <misty-button size="sm" variant="glass" data-scene-btn="neutral">Clean Neutral</misty-button>
+              <misty-button size="sm" variant="ghost" id="theme-toggle">
+                <svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path class="icon-moon" d="M13.4 9.8A5.8 5.8 0 0 1 6.2 2.6a5.8 5.8 0 1 0 7.2 7.2Z" />
+                  <g class="icon-sun">
+                    <circle cx="8" cy="8" r="2.8" />
+                    <path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1" />
+                  </g>
+                </svg>
+                <span class="visually-hidden" id="theme-toggle-label">Cambiar a modo oscuro</span>
+              </misty-button>
             </div>
           </div>
         </misty-surface>

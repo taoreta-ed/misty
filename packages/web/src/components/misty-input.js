@@ -44,7 +44,7 @@ export class MistyInput extends MistyFormControl {
       }
 
       .required {
-        color: var(--misty-danger-6);
+        color: var(--misty-danger-text);
         margin-left: 2px;
       }
 

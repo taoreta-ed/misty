@@ -26,9 +26,9 @@
 ---
 
 ## Fase 2 — Presentación, Temas y Fondos (Siguiente)
-- ~~**Capturas en el README**~~ ✔ `pnpm build && pnpm screenshots` (Playwright) genera las vistas del laboratorio sobre cada fondo y una imagen por sección en `docs/images/`. Se enlazan con URL absoluta de GitHub para que también se vean en npm. Hay que regenerarlas tras cada cambio visual y añadir el tema oscuro cuando exista.
+- ~~**Capturas en el README**~~ ✔ `pnpm build && pnpm screenshots` (Playwright) genera las vistas del laboratorio sobre cada fondo y una imagen por sección en `docs/images/`. Se enlazan con URL absoluta de GitHub para que también se vean en npm. Hay que regenerarlas tras cada cambio visual.
 - **Rediseño del laboratorio**: nueva página que sirva de escaparate y de documentación viva, con espacio para el selector de tema, el editor de fondos y las fichas de cada componente.
-- **Modo oscuro** (`dark.json` bajo `[data-theme="dark"]`): `glass.tint` ahumado, `fill` y `border` en blanco con alfa (como los fills oscuros de Arco), `text` invertido y la verificación de contraste extendida a ese tema. Los componentes no cambian.
+- ~~**Modo oscuro**~~ ✔ `src/themes/dark.json` bajo `[data-theme="dark"]`: cristal ahumado, rellenos y bordes en blanco con alfa, texto invertido y contraste verificado en ambos temas. El laboratorio incluye el selector de tema, la versión nocturna de los cuatro fondos y dos cielos estrellados (*Milky Way* y *8-bit Night*). Ver [tokens.md](tokens.md#7-modo-oscuro).
 - **Fondos y editor de gradientes**: herramienta en el laboratorio para crear, personalizar y exportar fondos (gradientes, mallas suaves, auroras) en armonía con el acento activo, inspirados en *Misty Sky* y *Frosted Meadow*. Los fondos prediseñados se publicarán con los tokens (p. ej. `@misty-ds/tokens/backgrounds`).
 - **Reglas de construcción y uso**: ficha por componente con cuándo usarlo y cuándo no, combinaciones recomendadas y ejemplos correctos e incorrectos, acompañada de sus capturas; en `docs/` y en el laboratorio. Incluye la guía para crear componentes nuevos a partir de `MistyFormControl` y `MistyCheckable`.
 

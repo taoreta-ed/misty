@@ -3,7 +3,7 @@
     "tint": {
       "$value": "{color.white}",
       "$type": "color",
-      "$description": "Milky base color mixed into every glass surface (swap to a smoky tone for dark mode)"
+      "$description": "Milky base color mixed into every glass surface (the dark theme swaps it for a smoky tone)"
     },
     "opacity": {
       "$value": 0.5,
@@ -38,7 +38,7 @@
     "outline": {
       "$value": 1,
       "$type": "number",
-      "$description": "Dark 1px outline that separates panels from the backdrop. 1 = on, 0 = off."
+      "$description": "1px outline that separates panels from the backdrop (dark on light glass, light on dark glass). 1 = on, 0 = off."
     },
     "shadow-strength": {
       "$value": 0,

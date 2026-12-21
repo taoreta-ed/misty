@@ -1,6 +1,6 @@
 # Design Tokens
 
-Los tokens viven en `packages/tokens/src/` en formato **W3C DTCG** y se compilan con Style Dictionary v4 a `dist/css/tokens.css` (variables `--misty-*`) y `dist/json/tokens.json`.
+Los tokens viven en `packages/tokens/src/` en formato **W3C DTCG** y se compilan con Style Dictionary v4 a `dist/css/tokens.css` (variables `--misty-*`, con ambos temas) y `dist/json/tokens.json` / `tokens.dark.json`.
 
 ```text
 packages/tokens/
@@ -9,6 +9,7 @@ packages/tokens/
 ├── scripts/check-contrast.mjs # Verificación WCAG de texto sobre cristal
 └── src/
     ├── primitive/  palette.json (generado) · glass.json · dimension.json
+    ├── themes/     dark.json (solo lo que cambia en oscuro)
     └── semantic/   light.json · elevation.json · motion.json · typography.json · components.json
 ```
 
@@ -34,6 +35,8 @@ Familias actuales (en `scripts/build-palettes.mjs`): `iris` (acento, `#5B5CE6`),
 ---
 
 ## 2. Capas semánticas translúcidas
+
+Los valores de esta sección y la siguiente son los del tema claro; los del oscuro están en [Modo oscuro](#7-modo-oscuro).
 
 Los componentes **solo** consumen tokens semánticos. A diferencia de Arco, donde los rellenos son grises opacos, en Misty **son colores con alfa**, de modo que los controles se funden con el cristal y con el fondo.
 
@@ -61,14 +64,14 @@ Las transparencias usan `color-mix(in srgb, <color> N%, transparent)`, así que 
 
 | Token CSS | Valor | Descripción |
 | :--- | :--- | :--- |
-| `--misty-glass-tint` | `#FFFFFF` | Color lechoso del cristal (en modo oscuro será un tono ahumado) |
+| `--misty-glass-tint` | `#FFFFFF` | Color lechoso del cristal (en modo oscuro, un tono ahumado) |
 | `--misty-glass-opacity` | `0.5` | Alfa base, que corresponde a `surface-2` |
 | `--misty-glass-nested` | `0.5` | Multiplicador de opacidad para el cristal dentro de otro cristal (ver *Cristal anidado*) |
 | `--misty-glass-blur` | `4px` | Desenfoque del `backdrop-filter` |
 | `--misty-glass-saturate` | `145%` | Realce de saturación del fondo |
 | `--misty-glass-specular` | `0` | Highlight interior superior (borde Aero); `0` = desactivado |
 | `--misty-glass-edge` | `0` | Alfa del canto blanco de 1 px |
-| `--misty-glass-outline` | `1` | Contorno oscuro de 1 px que separa los paneles del fondo (`1` = activado, `0` = desactivado) |
+| `--misty-glass-outline` | `1` | Contorno de 1 px que separa los paneles del fondo: oscuro en el tema claro y claro en el oscuro (`1` = activado, `0` = desactivado) |
 | `--misty-glass-shadow-strength` | `0` | Multiplicador global de las sombras |
 | `--misty-badge-outline` | `1` | Borde tintado de 1 px en los badges, que los distingue de los botones (`1` = activado, `0` = desactivado; en `semantic/components.json`) |
 | `--misty-badge-border-width` | `2px` | Grosor del borde de los badges, mayor que el de 1 px de los botones |
@@ -101,7 +104,7 @@ Si no se cargan, los tokens caen a la fuente del sistema. Escala de tamaños: `2
 
 ## 4. Contraste garantizado
 
-`pnpm tokens:check` compone cada superficie translúcida sobre seis fondos representativos (blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. También comprueba el texto de cada badge sobre su propio tinte (`*-light-2`) encima del cristal. Se ejecuta automáticamente dentro de `pnpm build`.
+`pnpm tokens:check` compone cada superficie translúcida sobre fondos representativos (en claro, blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. También comprueba el texto de cada badge sobre su propio tinte (`*-light-2`) encima del cristal. Cada tema se mide contra sus propios fondos; en el oscuro son diez e incluyen las escenas nocturnas, y además se comprueban `text-1` y `text-2` directamente sobre el fondo, sin cristal. Se ejecuta automáticamente dentro de `pnpm build`.
 
 ---
 
@@ -109,7 +112,7 @@ Si no se cargan, los tokens caen a la fuente del sistema. Escala de tamaños: `2
 
 1. `pnpm dev` abre el laboratorio.
 2. Ajusta los sliders y el color de acento: la paleta se regenera en vivo con el mismo `generatePalette()` del build.
-3. **Copiar tokens** genera un snapshot DTCG: copia los valores a `glass.json` y `dimension.json`, y el color base de acento a `BASES.iris` en `build-palettes.mjs`.
+3. **Copiar tokens** genera un snapshot DTCG: copia los valores a `glass.json` y `dimension.json`, y el color base de acento a `BASES.iris` en `build-palettes.mjs`. En modo oscuro, los valores del cristal van en `themes/dark.json`. Al cambiar de tema, los controles que no has tocado toman los valores del nuevo tema y los calibrados se conservan.
 4. `pnpm build` recompila los tokens, verifica el contraste y construye el lab.
 
 ---
@@ -134,6 +137,28 @@ Notas:
 
 ---
 
-## Preparado para modo oscuro
+## 7. Modo oscuro
 
-Todos los tokens se emiten bajo `:root, [data-theme="light"]`. Un tema oscuro solo necesita un `dark.json` que sobrescriba la capa semántica (por ejemplo `glass.tint` ahumado, `fill` en blanco con alfa y `text` invertido) y una segunda salida con el selector `[data-theme="dark"]`. Los componentes no cambian.
+El tema claro se emite bajo `:root, [data-theme="light"]` y el oscuro bajo `[data-theme="dark"]`, ambos en el mismo `tokens.css`. `src/themes/dark.json` contiene solo lo que cambia; los componentes son los mismos.
+
+| Grupo | Claro | Oscuro |
+| :--- | :--- | :--- |
+| `glass.tint` / `glass.opacity` | blanco / `0.5` | gray-10 (ahumado) / `0.6` |
+| `text-1…4` | gray-10 / 9 / 8 / 5 | gray-1 / 3 / 4 / 6 |
+| `fill-1…4` | gray-10 al 4 / 7 / 11 / 16 % | blanco al 5 / 9 / 13 / 17 % |
+| `border-1…4` | gray-10 al 6 / 10 / 16 / 26 % | blanco al 8 / 12 / 18 / 28 % |
+| `accent-text` y textos de estado | pasos 8–9 | paso 3 |
+| `*-light-1…4` | paso 6 al 8 / 14 / 22 / 32 % | paso 6 al 14 / 22 / 32 / 44 % |
+| `focus-ring` | accent-6 al 32 % | accent-5 al 55 % |
+| `glass-effect-outline` | gray-10 al 6 % | blanco al 10 % |
+| `elevation-1…3` | sombras gray-10 | sombras negras con más alfa |
+
+Notas:
+
+- **Se activa de forma explícita** con `data-theme="dark"` en `<html>` o en cualquier contenedor. Actualizar el paquete no cambia el aspecto de una aplicación existente.
+- **El bloque oscuro repite todos los tokens que dependen del tema**, no solo los sobrescritos. Una variable como `--misty-surface-2` resuelve sus `var()` donde se declara; sin repetirla, un contenedor oscuro heredaría el cristal ya calculado en claro.
+- Cada bloque declara su `color-scheme`, así que los controles nativos y las barras de desplazamiento también cambian.
+- **El fondo lo pone la aplicación.** El tinte ahumado es más claro que un fondo nocturno, de modo que una capa más densa se ve más elevada. Sobre fondos claros el tema oscuro no garantiza el contraste.
+
+### Fondos nocturnos
+Los fondos del laboratorio están en `apps/lab/src/lab.css`; *Milky Way* y *8-bit Night* los dibuja `apps/lab/src/night-sky.js` en un `<canvas>`, con semilla fija. Son estáticos: animar algo detrás del cristal obligaría a recalcular el desenfoque de todos los paneles en cada fotograma. Si haces uno más luminoso, actualiza su punto más brillante en `check-contrast.mjs`.

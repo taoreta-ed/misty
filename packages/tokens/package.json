@@ -27,6 +27,7 @@
   "exports": {
     "./css": "./dist/css/tokens.css",
     "./json": "./dist/json/tokens.json",
+    "./json/dark": "./dist/json/tokens.dark.json",
     "./palette": "./lib/palette.mjs",
     "./fonts": "./fonts.css"
   },

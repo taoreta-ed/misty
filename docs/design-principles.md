@@ -27,6 +27,9 @@ Misty busca una interfaz luminosa, serena y legible: superficies translúcidas c
 7. **Movimiento suave**
    Transiciones cortas (120 y 220 ms), *ripple* de baja opacidad y respeto a `prefers-reduced-motion`.
 
+8. **Noche, no negativo (*Smoky Glass*)**
+   El modo oscuro no invierte los colores: el cristal pasa a ser ahumado y algo más opaco (`glass.opacity` 0.6), y los rellenos y bordes son veladuras blancas. La regla de elevación se mantiene: cuanto más densa es una capa, más se separa del fondo. Los fondos nocturnos son profundos y sin zonas claras grandes, para que el texto siempre se lea.
+
 ---
 
 ## Qué hacer y qué evitar
@@ -37,4 +40,5 @@ Misty busca una interfaz luminosa, serena y legible: superficies translúcidas c
 | Una sola acción `primary` por vista; `tinted`, `glass` o `ghost` para el resto. | Varias acciones sólidas compitiendo entre sí. |
 | `elevation="1"` para agrupar y `3` para lo que flota (cabeceras fijas, paneles). | Apilar más de dos niveles de cristal sin cambiar de elevación. |
 | Cambiar el color base en `build-palettes.mjs` y regenerar. | Editar pasos sueltos de una paleta a mano. |
+| Usar un fondo oscuro detrás del cristal con `data-theme="dark"`. | Poner el tema oscuro sobre fondos claros o con grandes zonas brillantes. |
 | Ejecutar `pnpm tokens:check` tras tocar opacidades o colores de texto. | Bajar `glass.opacity` sin verificar el contraste. |

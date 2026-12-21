@@ -49,6 +49,92 @@ body[data-scene="neutral"] .lab-backdrop {
   background: linear-gradient(180deg, #F1F5F9 0%, #E2E8F0 100%);
 }
 
+/* Night versions: same composition as the light scenes over deep bases. The brightest spot of
+   each one is listed in packages/tokens/scripts/check-contrast.mjs; update it if you brighten them. */
+[data-theme="dark"] body[data-scene="sky"] .lab-backdrop {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 82% 20%, rgba(99, 102, 241, 0.32) 0%, transparent 48%),
+    radial-gradient(circle at 60% 82%, rgba(14, 165, 233, 0.2) 0%, transparent 50%),
+    linear-gradient(135deg, #0B1226 0%, #0E1B33 48%, #151433 100%);
+}
+
+[data-theme="dark"] body[data-scene="meadow"] .lab-backdrop {
+  background:
+    radial-gradient(circle at 12% 25%, rgba(20, 184, 166, 0.36) 0%, transparent 42%),
+    radial-gradient(circle at 85% 22%, rgba(251, 146, 60, 0.26) 0%, transparent 44%),
+    radial-gradient(circle at 48% 85%, rgba(59, 130, 246, 0.3) 0%, transparent 50%),
+    linear-gradient(135deg, #0A1F24 0%, #0D1828 55%, #1E1714 100%);
+}
+
+[data-theme="dark"] body[data-scene="grid"] .lab-backdrop {
+  background-color: #0E1524;
+  background-image:
+    radial-gradient(circle at 22% 30%, rgba(14, 120, 213, 0.42) 0 140px, transparent 141px),
+    radial-gradient(circle at 75% 65%, rgba(217, 119, 6, 0.34) 0 180px, transparent 181px),
+    linear-gradient(to right, rgba(226, 232, 240, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.08) 1px, transparent 1px);
+}
+
+[data-theme="dark"] body[data-scene="neutral"] .lab-backdrop {
+  background: linear-gradient(180deg, #111827 0%, #0B1120 100%);
+}
+
+/* Starry scenes (dark only), painted by night-sky.js */
+#night-sky {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+body[data-scene="milkyway"] .lab-backdrop { background: #080C1C; }
+body[data-scene="pixel"] .lab-backdrop { background: #0A0A20; }
+
+body[data-scene="milkyway"] #night-sky,
+body[data-scene="pixel"] #night-sky {
+  display: block;
+}
+
+body[data-scene="pixel"] #night-sky {
+  image-rendering: pixelated;
+}
+
+/* Section titles sit directly on the sky: a soft halo keeps stars from touching the letters. */
+body[data-scene="milkyway"] .section-head,
+body[data-scene="pixel"] .section-head {
+  text-shadow: 0 0 2px #0A0E20, 0 0 3px #0A0E20, 0 0 5px #0A0E20, 0 0 8px #0A0E20, 0 0 8px #0A0E20;
+}
+
+[data-theme="light"] [data-dark-only] {
+  display: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.theme-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-theme="light"] .icon-sun,
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
 .lab-shell {
   max-width: 1360px;
   margin: 0 auto;
@@ -438,6 +524,11 @@ input[type='range'] {
   margin: 0;
   accent-color: var(--misty-accent-6);
   cursor: pointer;
+}
+
+/* Chromium paints a white track when the accent is too dark for a dark one. */
+[data-theme="dark"] input[type='range'] {
+  accent-color: var(--misty-accent-5);
 }
 
 .switch-group {

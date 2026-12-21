@@ -7,7 +7,7 @@
 // LAB_URL=http://localhost:5173/ pnpm screenshots   # captura un laboratorio que ya está corriendo
 //
 // La primera vez en una máquina nueva: pnpm exec playwright install chromium
-// Cuando exista el modo oscuro, cambia THEMES a ['light', 'dark'].
+// Cada tema se captura sobre sus propios fondos: los cielos estrellados solo existen en oscuro.
 
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
@@ -19,7 +19,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DIST = join(ROOT, 'apps/lab/dist');
 const OUT = join(ROOT, 'docs/images');
 const SCENES = ['sky', 'meadow', 'grid', 'neutral'];
-const THEMES = ['light'];
+const THEMES = { light: SCENES, dark: [...SCENES, 'milkyway', 'pixel'] };
 const SECTION_MARGIN = 24;
 const VIEWPORT = { width: 1440, height: 900 };
 
@@ -70,7 +70,7 @@ const baseUrl = process.env.LAB_URL ?? server.url;
 await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: VIEWPORT, deviceScaleFactor: 2 });
-await page.emulateMedia({ reducedMotion: 'reduce' });
+await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
 await page.goto(baseUrl, { waitUntil: 'networkidle' });
 
 // Espera a que se registren los componentes y carguen las fuentes, y apaga las
@@ -91,11 +91,13 @@ const shoot = async (target, name, options = {}) => {
   written.push(name);
 };
 
-for (const theme of THEMES) {
-  await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+for (const [theme, scenes] of Object.entries(THEMES)) {
+  // Con el botón del laboratorio, para que el calibrador y los fondos también cambien de tema.
+  if ((await page.evaluate(() => document.documentElement.dataset.theme)) !== theme) await page.click('#theme-toggle');
+  await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme);
 
   // Vista general del laboratorio sobre cada fondo
-  for (const scene of SCENES) {
+  for (const scene of scenes) {
     await page.click(`[data-scene-btn="${scene}"]`);
     await page.waitForFunction((s) => document.body.dataset.scene === s, scene);
     await page.evaluate(() => window.scrollTo(0, 0));

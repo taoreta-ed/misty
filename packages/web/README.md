@@ -23,6 +23,8 @@ import '@misty-ds/web';          // registra todos los elementos
 </misty-surface>
 ```
 
+Los componentes siguen el tema de los tokens: con `data-theme="dark"` en `<html>` (o en un contenedor) pasan a modo oscuro.
+
 Para registrar solo algunos componentes, importa las clases y defínelas tú:
 
 ```js

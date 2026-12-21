@@ -3,6 +3,8 @@ import '@misty-ds/tokens/fonts';
 import '@misty-ds/web';
 import './lab.css';
 import { initCalibrator, PALETTE_STEPS } from './calibrator.js';
+import { initNightSky } from './night-sky.js';
+import { initTheme } from './theme.js';
 
 const RAMPS = [
   { name: 'iris', label: 'Acento (iris)' },
@@ -14,17 +16,28 @@ const RAMPS = [
 ];
 
 function initSceneSwitcher() {
-  const buttons = document.querySelectorAll('[data-scene-btn]');
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.body.dataset.scene = btn.dataset.sceneBtn;
-      buttons.forEach((b) => {
-        const active = b === btn;
-        b.variant = active ? 'tinted' : 'glass';
-        b.setAttribute('aria-pressed', String(active));
-      });
+  const buttons = [...document.querySelectorAll('[data-scene-btn]')];
+  const nightSky = initNightSky(document.getElementById('night-sky'));
+
+  function setScene(scene) {
+    document.body.dataset.scene = scene;
+    nightSky.show(scene);
+    buttons.forEach((b) => {
+      const active = b.dataset.sceneBtn === scene;
+      b.variant = active ? 'tinted' : 'glass';
+      b.setAttribute('aria-pressed', String(active));
     });
-  });
+  }
+
+  buttons.forEach((btn) => btn.addEventListener('click', () => setScene(btn.dataset.sceneBtn)));
+
+  return {
+    /** Starry scenes only exist at night: light mode falls back to Misty Sky. */
+    setTheme(theme) {
+      const current = buttons.find((b) => b.dataset.sceneBtn === document.body.dataset.scene);
+      if (theme === 'light' && current?.hasAttribute('data-dark-only')) setScene('sky');
+    },
+  };
 }
 
 /** Draws each 10-step ramp; hex labels are read back from the live CSS variables. */
@@ -45,7 +58,7 @@ function renderRamps() {
         const chip = document.createElement('div');
         chip.className = 'ramp-chip';
         chip.style.background = `var(${cssVar})`;
-        chip.style.color = step >= 6 ? '#fff' : 'var(--misty-text-1)';
+        chip.style.color = step >= 6 ? '#fff' : 'var(--misty-color-gray-10)';
         chip.title = `${cssVar}: ${hex}`;
         chip.innerHTML = `<b>${step}</b><small>${hex}</small>`;
         row.append(chip);
@@ -78,6 +91,15 @@ function initFormDemo() {
   });
 }
 
-initSceneSwitcher();
+const scenes = initSceneSwitcher();
 initFormDemo();
-initCalibrator({ onAccentChange: () => requestAnimationFrame(renderRamps) });
+const calibrator = initCalibrator({
+  theme: document.documentElement.dataset.theme,
+  onAccentChange: () => requestAnimationFrame(renderRamps),
+});
+initTheme({
+  onChange(theme) {
+    scenes.setTheme(theme);
+    calibrator.setTheme(theme);
+  },
+});

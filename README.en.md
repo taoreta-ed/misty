@@ -46,6 +46,47 @@ The lab on its four test backgrounds, and each group of components. Regenerate t
 
 ![Native form](docs/images/06-formulario-nativo-light.png)
 
+### Dark mode
+
+Night versions of the same backgrounds, plus two starry skies that only exist in dark mode: **Milky Way** and **8-bit Night**.
+
+| Misty Sky | Milky Way |
+| --- | --- |
+| ![Misty Sky (dark mode)](docs/images/lab-sky-dark.png) | ![Milky Way (dark mode)](docs/images/lab-milkyway-dark.png) |
+| **8-bit Night** | **Frosted Meadow** |
+| ![8-bit Night (dark mode)](docs/images/lab-pixel-dark.png) | ![Frosted Meadow (dark mode)](docs/images/lab-meadow-dark.png) |
+| **Geometric Grid** | **Clean Neutral** |
+| ![Geometric Grid (dark mode)](docs/images/lab-grid-dark.png) | ![Clean Neutral (dark mode)](docs/images/lab-neutral-dark.png) |
+
+<details>
+<summary>Components in dark mode</summary>
+
+**Color**
+
+![Color (dark mode)](docs/images/01-color-dark.png)
+
+**Surfaces and elevation**
+
+![Surfaces and elevation (dark mode)](docs/images/02-superficies-y-elevacion-dark.png)
+
+**Buttons**
+
+![Buttons (dark mode)](docs/images/03-botones-dark.png)
+
+**Input controls**
+
+![Input controls (dark mode)](docs/images/04-controles-de-entrada-dark.png)
+
+**Badges and composed view**
+
+![Badges and composed view (dark mode)](docs/images/05-badges-y-vista-compuesta-dark.png)
+
+**Native form**
+
+![Native form (dark mode)](docs/images/06-formulario-nativo-dark.png)
+
+</details>
+
 ---
 
 ## Quick start
@@ -85,6 +126,8 @@ import '@misty-ds/tokens/css';   // --misty-* variables (required)
 import '@misty-ds/tokens/fonts'; // Figtree + JetBrains Mono (optional)
 import '@misty-ds/web';          // registers <misty-surface>, <misty-button>, …
 ```
+
+Light is the default theme. For dark, set `data-theme="dark"` on `<html>` or on any container ([details](docs/tokens.md#7-modo-oscuro)).
 
 To try changes without publishing, link the local monorepo from the other project (run `pnpm tokens:build` here first):
 
@@ -131,7 +174,7 @@ The detailed docs are in Spanish for now.
 - [Agnostic architecture](docs/architecture.md): how tokens, specs and adapters are separated (Web and future Rust support).
 - [Design tokens](docs/tokens.md): 10-step palettes, translucent semantic layers, glass parameters and the calibration flow.
 - [Component spec](docs/components.md): anatomy, variants, states and accessibility contracts of the base components.
-- [Roadmap](docs/roadmap.md): phased plan (typography, background generator, dark mode and a native Rust target).
+- [Roadmap](docs/roadmap.md): phased plan (typography, background generator and a native Rust target).
 
 ---
 

@@ -46,6 +46,47 @@ El laboratorio sobre sus cuatro fondos de prueba y cada grupo de componentes. Se
 
 ![Formulario nativo](docs/images/06-formulario-nativo-light.png)
 
+### Modo oscuro
+
+Los mismos fondos en versión nocturna, más dos cielos estrellados que solo existen en oscuro: **Milky Way** y **8-bit Night**.
+
+| Misty Sky | Milky Way |
+| --- | --- |
+| ![Misty Sky (modo oscuro)](docs/images/lab-sky-dark.png) | ![Milky Way (modo oscuro)](docs/images/lab-milkyway-dark.png) |
+| **8-bit Night** | **Frosted Meadow** |
+| ![8-bit Night (modo oscuro)](docs/images/lab-pixel-dark.png) | ![Frosted Meadow (modo oscuro)](docs/images/lab-meadow-dark.png) |
+| **Geometric Grid** | **Clean Neutral** |
+| ![Geometric Grid (modo oscuro)](docs/images/lab-grid-dark.png) | ![Clean Neutral (modo oscuro)](docs/images/lab-neutral-dark.png) |
+
+<details>
+<summary>Componentes en modo oscuro</summary>
+
+**Color**
+
+![Color (modo oscuro)](docs/images/01-color-dark.png)
+
+**Superficies y elevación**
+
+![Superficies y elevación (modo oscuro)](docs/images/02-superficies-y-elevacion-dark.png)
+
+**Botones**
+
+![Botones (modo oscuro)](docs/images/03-botones-dark.png)
+
+**Controles de entrada**
+
+![Controles de entrada (modo oscuro)](docs/images/04-controles-de-entrada-dark.png)
+
+**Badges y vista compuesta**
+
+![Badges y vista compuesta (modo oscuro)](docs/images/05-badges-y-vista-compuesta-dark.png)
+
+**Formulario nativo**
+
+![Formulario nativo (modo oscuro)](docs/images/06-formulario-nativo-dark.png)
+
+</details>
+
 ---
 
 ## Inicio Rápido
@@ -85,6 +126,8 @@ import '@misty-ds/tokens/css';   // variables --misty-* (obligatorio)
 import '@misty-ds/tokens/fonts'; // Figtree + JetBrains Mono (opcional)
 import '@misty-ds/web';          // registra <misty-surface>, <misty-button>, …
 ```
+
+El tema por defecto es el claro. Para el oscuro, pon `data-theme="dark"` en `<html>` o en cualquier contenedor ([detalles](docs/tokens.md#7-modo-oscuro)).
 
 Para probar cambios sin publicar, enlaza el monorepo local desde el otro proyecto (ejecuta antes `pnpm tokens:build` aquí):
 
@@ -129,7 +172,7 @@ misty/
 - [Arquitectura Agnóstica](docs/architecture.md) — Cómo se separan tokens, especificaciones y adaptadores (Web y futuro soporte para Rust).
 - [Design Tokens](docs/tokens.md) — Paletas de 10 pasos, capas semánticas translúcidas, parámetros del cristal y flujo de calibración.
 - [Especificación de Componentes](docs/components.md) — Anatomía, variantes, estados y contratos de accesibilidad de los componentes base.
-- [Roadmap](docs/roadmap.md) — Plan por fases (tipografías, generador de fondos, modo oscuro y target nativo en Rust).
+- [Roadmap](docs/roadmap.md) — Plan por fases (tipografías, generador de fondos y target nativo en Rust).
 
 ---
 
