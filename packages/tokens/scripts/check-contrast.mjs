@@ -32,13 +32,13 @@ function parseGlass(value) {
 
 /**
  * `bare` lists text levels that also sit directly on the backdrop, without glass
- * (section titles in the lab). Night scenes must stay dark enough for them.
+ * (section titles in the lab). Night scenes must stay dark enough for them, and day scenes light enough.
  */
 const THEMES = [
   {
     name: 'light',
     tokens: await loadTokens('tokens.json'),
-    bare: [],
+    bare: ['Text1', 'Text2'],
     backdrops: {
       white: '#FFFFFF',
       'neutral scene': '#E2E8F0',
@@ -46,6 +46,9 @@ const THEMES = [
       'meadow scene (teal glow)': '#5ED3C1',
       'grid scene (blue disc)': '#82B6E4',
       'grid scene (amber disc)': '#DEA868',
+      'milky way (dawn sky)': '#A6BEEE',
+      '8-bit day (sky)': '#8FC4F2',
+      '8-bit day (front mountains)': '#97A6DC',
     },
   },
   {

@@ -14,8 +14,8 @@
       })();
     </script>
   </head>
-  <body data-scene="sky">
-    <div class="lab-backdrop" aria-hidden="true"><canvas id="night-sky"></canvas></div>
+  <body data-scene="milkyway">
+    <div class="lab-backdrop" aria-hidden="true"><canvas id="painted-sky"></canvas></div>
 
     <div class="lab-shell">
       <header class="lab-header">
@@ -32,9 +32,9 @@
 
             <div class="scene-switcher" role="group" aria-label="Fondos de prueba">
               <span class="scene-label">Fondo</span>
-              <misty-button size="sm" variant="tinted" data-scene-btn="sky" aria-pressed="true">Misty Sky</misty-button>
-              <misty-button size="sm" variant="glass" data-scene-btn="milkyway" data-dark-only>Milky Way</misty-button>
-              <misty-button size="sm" variant="glass" data-scene-btn="pixel" data-dark-only>8-bit Night</misty-button>
+              <misty-button size="sm" variant="glass" data-scene-btn="sky">Misty Sky</misty-button>
+              <misty-button size="sm" variant="tinted" data-scene-btn="milkyway" aria-pressed="true">Milky Way</misty-button>
+              <misty-button size="sm" variant="glass" data-scene-btn="pixel"><span>8-bit <span data-only="light">Day</span><span data-only="dark">Night</span></span></misty-button>
               <misty-button size="sm" variant="glass" data-scene-btn="meadow">Frosted Meadow</misty-button>
               <misty-button size="sm" variant="glass" data-scene-btn="grid">Geometric Grid</misty-button>
               <misty-button size="sm" variant="glass" data-scene-btn="neutral">Clean Neutral</misty-button>

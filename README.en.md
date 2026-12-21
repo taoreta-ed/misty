@@ -14,13 +14,15 @@
 
 ## Screenshots
 
-The lab on its four test backgrounds, and each group of components. Regenerate them with `pnpm screenshots`.
+The lab on its six test backgrounds, and each group of components. Regenerate them with `pnpm screenshots`.
 
 | Misty Sky | Frosted Meadow |
 | --- | --- |
 | ![Misty Sky](docs/images/lab-sky-light.png) | ![Frosted Meadow](docs/images/lab-meadow-light.png) |
 | **Geometric Grid** | **Clean Neutral** |
 | ![Geometric Grid](docs/images/lab-grid-light.png) | ![Clean Neutral](docs/images/lab-neutral-light.png) |
+| **Milky Way** | **8-bit Day** |
+| ![Milky Way](docs/images/lab-milkyway-light.png) | ![8-bit Day](docs/images/lab-pixel-light.png) |
 
 **Color**
 
@@ -48,7 +50,7 @@ The lab on its four test backgrounds, and each group of components. Regenerate t
 
 ### Dark mode
 
-Night versions of the same backgrounds, plus two starry skies that only exist in dark mode: **Milky Way** and **8-bit Night**.
+Night versions of the same backgrounds. *8-bit Day* becomes **8-bit Night**.
 
 | Misty Sky | Milky Way |
 | --- | --- |

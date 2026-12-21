@@ -14,13 +14,15 @@
 
 ## Capturas
 
-El laboratorio sobre sus cuatro fondos de prueba y cada grupo de componentes. Se regeneran con `pnpm screenshots`.
+El laboratorio sobre sus seis fondos de prueba y cada grupo de componentes. Se regeneran con `pnpm screenshots`.
 
 | Misty Sky | Frosted Meadow |
 | --- | --- |
 | ![Misty Sky](docs/images/lab-sky-light.png) | ![Frosted Meadow](docs/images/lab-meadow-light.png) |
 | **Geometric Grid** | **Clean Neutral** |
 | ![Geometric Grid](docs/images/lab-grid-light.png) | ![Clean Neutral](docs/images/lab-neutral-light.png) |
+| **Milky Way** | **8-bit Day** |
+| ![Milky Way](docs/images/lab-milkyway-light.png) | ![8-bit Day](docs/images/lab-pixel-light.png) |
 
 **Color**
 
@@ -48,7 +50,7 @@ El laboratorio sobre sus cuatro fondos de prueba y cada grupo de componentes. Se
 
 ### Modo oscuro
 
-Los mismos fondos en versión nocturna, más dos cielos estrellados que solo existen en oscuro: **Milky Way** y **8-bit Night**.
+Los mismos fondos en versión nocturna. *8-bit Day* pasa a ser **8-bit Night**.
 
 | Misty Sky | Milky Way |
 | --- | --- |

@@ -7,7 +7,7 @@
 // LAB_URL=http://localhost:5173/ pnpm screenshots   # captura un laboratorio que ya está corriendo
 //
 // La primera vez en una máquina nueva: pnpm exec playwright install chromium
-// Cada tema se captura sobre sus propios fondos: los cielos estrellados solo existen en oscuro.
+// Todos los fondos se capturan en ambos temas.
 
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
@@ -18,8 +18,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DIST = join(ROOT, 'apps/lab/dist');
 const OUT = join(ROOT, 'docs/images');
-const SCENES = ['sky', 'meadow', 'grid', 'neutral'];
-const THEMES = { light: SCENES, dark: [...SCENES, 'milkyway', 'pixel'] };
+const SCENES = ['sky', 'meadow', 'grid', 'neutral', 'milkyway', 'pixel'];
+const THEMES = ['light', 'dark'];
 const SECTION_MARGIN = 24;
 const VIEWPORT = { width: 1440, height: 900 };
 
@@ -91,13 +91,13 @@ const shoot = async (target, name, options = {}) => {
   written.push(name);
 };
 
-for (const [theme, scenes] of Object.entries(THEMES)) {
+for (const theme of THEMES) {
   // Con el botón del laboratorio, para que el calibrador y los fondos también cambien de tema.
   if ((await page.evaluate(() => document.documentElement.dataset.theme)) !== theme) await page.click('#theme-toggle');
   await page.waitForFunction((t) => document.documentElement.dataset.theme === t, theme);
 
   // Vista general del laboratorio sobre cada fondo
-  for (const scene of scenes) {
+  for (const scene of SCENES) {
     await page.click(`[data-scene-btn="${scene}"]`);
     await page.waitForFunction((s) => document.body.dataset.scene === s, scene);
     await page.evaluate(() => window.scrollTo(0, 0));

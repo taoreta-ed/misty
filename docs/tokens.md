@@ -104,7 +104,7 @@ Si no se cargan, los tokens caen a la fuente del sistema. Escala de tamaños: `2
 
 ## 4. Contraste garantizado
 
-`pnpm tokens:check` compone cada superficie translúcida sobre fondos representativos (en claro, blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. También comprueba el texto de cada badge sobre su propio tinte (`*-light-2`) encima del cristal. Cada tema se mide contra sus propios fondos; en el oscuro son diez e incluyen las escenas nocturnas, y además se comprueban `text-1` y `text-2` directamente sobre el fondo, sin cristal. Se ejecuta automáticamente dentro de `pnpm build`.
+`pnpm tokens:check` compone cada superficie translúcida sobre fondos representativos (en claro, blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. También comprueba el texto de cada badge sobre su propio tinte (`*-light-2`) encima del cristal. Cada tema se mide contra sus propios fondos; nueve en el claro y diez en el oscuro, y además se comprueban `text-1` y `text-2` directamente sobre el fondo, sin cristal. Se ejecuta automáticamente dentro de `pnpm build`.
 
 ---
 
@@ -161,5 +161,5 @@ Notas:
 - Cada bloque declara su `color-scheme`, así que los controles nativos y las barras de desplazamiento también cambian.
 - **El fondo lo pone la aplicación.** El tinte ahumado es más claro que un fondo nocturno, de modo que una capa más densa se ve más elevada. Sobre fondos claros el tema oscuro no garantiza el contraste.
 
-### Fondos nocturnos
-Los fondos del laboratorio están en `apps/lab/src/lab.css`; *Milky Way* y *8-bit Night* los dibuja `apps/lab/src/night-sky.js` en un `<canvas>`, con semilla fija. Son estáticos: animar algo detrás del cristal obligaría a recalcular el desenfoque de todos los paneles en cada fotograma. Si haces uno más luminoso, actualiza su punto más brillante en `check-contrast.mjs`.
+### Fondos del laboratorio
+Los fondos del laboratorio están en `apps/lab/src/lab.css`; los seis tienen versión clara y oscura. *Milky Way* y *8-bit Day / Night* los dibuja `apps/lab/src/painted-sky.js` en un `<canvas>`, con semilla fija. Son estáticos: animar algo detrás del cristal obligaría a recalcular el desenfoque de todos los paneles en cada fotograma. Si cambias sus colores, actualiza en `check-contrast.mjs` el punto más brillante del fondo nocturno o el más oscuro del diurno.

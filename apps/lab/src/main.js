@@ -3,7 +3,7 @@ import '@misty-ds/tokens/fonts';
 import '@misty-ds/web';
 import './lab.css';
 import { initCalibrator, PALETTE_STEPS } from './calibrator.js';
-import { initNightSky } from './night-sky.js';
+import { initPaintedSky } from './painted-sky.js';
 import { initTheme } from './theme.js';
 import { initTints } from './tints.js';
 
@@ -18,11 +18,13 @@ const RAMPS = [
 
 function initSceneSwitcher() {
   const buttons = [...document.querySelectorAll('[data-scene-btn]')];
-  const nightSky = initNightSky(document.getElementById('night-sky'));
+  const paintedSky = initPaintedSky(document.getElementById('painted-sky'), {
+    theme: document.documentElement.dataset.theme,
+  });
 
   function setScene(scene) {
     document.body.dataset.scene = scene;
-    nightSky.show(scene);
+    paintedSky.show(scene);
     buttons.forEach((b) => {
       const active = b.dataset.sceneBtn === scene;
       b.variant = active ? 'tinted' : 'glass';
@@ -32,13 +34,9 @@ function initSceneSwitcher() {
 
   buttons.forEach((btn) => btn.addEventListener('click', () => setScene(btn.dataset.sceneBtn)));
 
-  return {
-    /** Starry scenes only exist at night: light mode falls back to Misty Sky. */
-    setTheme(theme) {
-      const current = buttons.find((b) => b.dataset.sceneBtn === document.body.dataset.scene);
-      if (theme === 'light' && current?.hasAttribute('data-dark-only')) setScene('sky');
-    },
-  };
+  setScene(document.body.dataset.scene); // the default scene is set in index.html
+
+  return { setTheme: paintedSky.setTheme };
 }
 
 /** Draws each 10-step ramp; hex labels are read back from the live CSS variables. */

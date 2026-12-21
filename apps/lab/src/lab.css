@@ -80,33 +80,36 @@ body[data-scene="neutral"] .lab-backdrop {
   background: linear-gradient(180deg, #111827 0%, #0B1120 100%);
 }
 
-/* Starry scenes (dark only), painted by night-sky.js */
-#night-sky {
+/* Milky Way and 8-bit, painted by painted-sky.js in a day and a night version */
+#painted-sky {
   display: none;
   position: absolute;
   top: 0;
   left: 0;
 }
 
-body[data-scene="milkyway"] .lab-backdrop { background: #080C1C; }
-body[data-scene="pixel"] .lab-backdrop { background: #0A0A20; }
+body[data-scene="milkyway"] .lab-backdrop { background: #A6BEEE; }
+body[data-scene="pixel"] .lab-backdrop { background: #8FC4F2; }
+[data-theme="dark"] body[data-scene="milkyway"] .lab-backdrop { background: #080C1C; }
+[data-theme="dark"] body[data-scene="pixel"] .lab-backdrop { background: #0A0A20; }
 
-body[data-scene="milkyway"] #night-sky,
-body[data-scene="pixel"] #night-sky {
+body[data-scene="milkyway"] #painted-sky,
+body[data-scene="pixel"] #painted-sky {
   display: block;
 }
 
-body[data-scene="pixel"] #night-sky {
+body[data-scene="pixel"] #painted-sky {
   image-rendering: pixelated;
 }
 
 /* Section titles sit directly on the sky: a soft halo keeps stars from touching the letters. */
-body[data-scene="milkyway"] .section-head,
-body[data-scene="pixel"] .section-head {
+[data-theme="dark"] body[data-scene="milkyway"] .section-head,
+[data-theme="dark"] body[data-scene="pixel"] .section-head {
   text-shadow: 0 0 2px #0A0E20, 0 0 3px #0A0E20, 0 0 5px #0A0E20, 0 0 8px #0A0E20, 0 0 8px #0A0E20;
 }
 
-[data-theme="light"] [data-dark-only] {
+[data-theme="light"] [data-only="dark"],
+[data-theme="dark"] [data-only="light"] {
   display: none;
 }
 

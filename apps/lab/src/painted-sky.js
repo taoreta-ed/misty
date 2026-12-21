@@ -1,12 +1,13 @@
 /**
- * Starry backdrops for dark mode, painted on one canvas: a realistic Milky Way and an
- * 8-bit night. A fixed seed keeps every render (and screenshot) identical.
+ * Backdrops painted on one canvas: a realistic Milky Way and an 8-bit landscape. Each has a
+ * night version for dark mode and a daytime one for light mode, with the same composition.
+ * A fixed seed keeps every render (and screenshot) identical.
  *
  * Static on purpose: animating anything behind the glass would force the browser to
  * recompute every panel's backdrop blur on each frame.
  *
- * Text must stay readable on top, so large areas never get brighter than the values
- * listed in packages/tokens/scripts/check-contrast.mjs. Only the stars are brighter.
+ * Text must stay readable on top, so large areas never get brighter (night) or darker (day)
+ * than the values listed in packages/tokens/scripts/check-contrast.mjs.
  */
 
 /** Seeded PRNG (mulberry32) → function returning 0..1 */
@@ -54,17 +55,35 @@ function createNoise(random) {
 
 /* ---------- Milky Way ---------- */
 
-const SKY = { top: [8, 12, 28], bottom: [17, 22, 48] };
-const HAZE = [52, 54, 98];
-const CORE = [86, 75, 100];
-const STAR_TINTS = [
-  [255, 255, 255],
-  [205, 220, 255],
-  [255, 236, 214],
-];
+const MILKY_WAY = {
+  dark: {
+    sky: { top: [8, 12, 28], bottom: [17, 22, 48] },
+    haze: [52, 54, 98],
+    core: [86, 75, 100],
+    stars: [
+      [255, 255, 255],
+      [205, 220, 255],
+      [255, 236, 214],
+    ],
+    halo: [190, 210, 255, 0.35],
+  },
+  // Dawn: the galaxy is still visible, in pearl and rose, over a pale blue sky.
+  light: {
+    sky: { top: [166, 190, 238], bottom: [204, 210, 246] },
+    haze: [226, 212, 248],
+    core: [255, 226, 222],
+    stars: [
+      [255, 255, 255],
+      [255, 255, 255],
+      [255, 248, 232],
+    ],
+    halo: [255, 255, 255, 0.7],
+  },
+};
 const HAZE_SCALE = 3; // the haze is soft, so it is computed at a third of the resolution
 
-function paintMilkyWay(canvas, width, height) {
+function paintMilkyWay(canvas, width, height, theme) {
+  const { sky, haze: hazeColor, core: coreColor, stars, halo: haloColor } = MILKY_WAY[theme];
   const random = createRandom(7);
   const noise = createNoise(random);
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -98,7 +117,7 @@ function paintMilkyWay(canvas, width, height) {
   for (let y = 0, i = 0; y < haze.height; y++) {
     for (let x = 0; x < haze.width; x++, i += 4) {
       const { glow, core } = bandAt(x * HAZE_SCALE, y * HAZE_SCALE);
-      const color = mix(mix(mix(SKY.top, SKY.bottom, y / haze.height), HAZE, glow * 0.85), CORE, clamp01(core * 1.25));
+      const color = mix(mix(mix(sky.top, sky.bottom, y / haze.height), hazeColor, glow * 0.85), coreColor, clamp01(core * 1.25));
       const grain = random() - 0.5; // hides 8-bit color banding
       for (let c = 0; c < 3; c++) image.data[i + c] = color[c] + grain;
       image.data[i + 3] = 255;
@@ -109,7 +128,7 @@ function paintMilkyWay(canvas, width, height) {
   ctx.drawImage(haze, 0, 0, haze.width * HAZE_SCALE, haze.height * HAZE_SCALE);
 
   const star = (x, y, radius, alpha) => {
-    ctx.fillStyle = rgb(STAR_TINTS[Math.floor(random() * STAR_TINTS.length)], alpha);
+    ctx.fillStyle = rgb(stars[Math.floor(random() * stars.length)], alpha);
     ctx.beginPath();
     ctx.arc(x, y, radius, 0, Math.PI * 2);
     ctx.fill();
@@ -132,23 +151,93 @@ function paintMilkyWay(canvas, width, height) {
     const x = random() * width;
     const y = random() * height;
     const halo = ctx.createRadialGradient(x, y, 0, x, y, 7);
-    halo.addColorStop(0, 'rgba(190, 210, 255, 0.35)');
-    halo.addColorStop(1, 'rgba(190, 210, 255, 0)');
+    halo.addColorStop(0, rgb(haloColor.slice(0, 3), haloColor[3]));
+    halo.addColorStop(1, rgb(haloColor.slice(0, 3), 0));
     ctx.fillStyle = halo;
     ctx.fillRect(x - 7, y - 7, 14, 14);
     star(x, y, 1.3, 1);
   }
 }
 
-/* ---------- 8-bit Night ---------- */
+/* ---------- 8-bit Night / 8-bit Day ---------- */
 
 const PIXEL = 4; // CSS px per "pixel"
-const PIXEL_SKY = ['#0A0A20', '#10102E', '#17143D', '#21194C', '#2F1F5A', '#432766', '#5A2F6E'];
+const PIXEL_ART = {
+  dark: {
+    sky: ['#0A0A20', '#10102E', '#17143D', '#21194C', '#2F1F5A', '#432766', '#5A2F6E'],
+    ranges: ['#2A1C50', '#140F30'],
+    details: paintPixelStars,
+  },
+  light: {
+    sky: ['#8FC4F2', '#A3D0F5', '#B8DBF7', '#CDE4F8', '#E2E6F6', '#F5E3EA', '#FFE0D6'],
+    ranges: ['#BDB4E6', '#97A6DC'],
+    details: paintPixelClouds,
+  },
+};
 // Softer than pure white: a 4px block is large enough to disturb text, even through the glass.
 const PIXEL_STARS = ['#4F5890', '#7883BA', '#A0ABD8', '#BCAA80'];
+const PIXEL_CLOUD = { light: '#FFFFFF', shade: '#DCE6FA' };
+const PIXEL_SUN = { core: '#FFF3C4', rim: '#FFE39A' };
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
-function paintPixelNight(canvas, width, height) {
+function paintPixelStars({ w, h, random, dot }) {
+  // Stars thin out toward the horizon.
+  for (let n = 0; n < (w * h) / 170; n++) {
+    const x = Math.floor(random() * w);
+    const y = Math.floor(random() ** 1.5 * h * 0.85);
+    const kind = random();
+    dot(x, y, PIXEL_STARS[kind < 0.6 ? 0 : kind < 0.88 ? 1 : kind < 0.96 ? 2 : 3]);
+  }
+  // Sparkles: a bright center with four dim arms.
+  for (let n = 0; n < (w * h) / 5200; n++) {
+    const x = Math.floor(random() * w);
+    const y = Math.floor(random() * h * 0.6);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) dot(x + dx, y + dy, PIXEL_STARS[0]);
+    dot(x, y, PIXEL_STARS[2]);
+  }
+}
+
+function paintPixelClouds({ w, h, random: shared, dot }) {
+  // Advance the shared sequence exactly as the stars do, so both themes get the same mountains.
+  paintPixelStars({ w, h, random: shared, dot: () => {} });
+  const random = createRandom(5);
+
+  const disc = (cx, cy, radius, color) => {
+    for (let y = -radius; y <= radius; y++) {
+      for (let x = -radius; x <= radius; x++) {
+        if (x * x + y * y <= radius * radius + 1) dot(cx + x, cy + y, color);
+      }
+    }
+  };
+  const sunX = Math.round(w * 0.95);
+  const sunY = Math.round(h * 0.17);
+  disc(sunX, sunY, 14, PIXEL_SUN.rim);
+  disc(sunX, sunY, 11, PIXEL_SUN.core);
+
+  // Clouds: overlapping puffs cut flat at the base, with a shaded underside. One per cell of
+  // a loose grid, so they spread evenly instead of piling up.
+  const columns = Math.max(2, Math.round(w / 80));
+  for (let row = 0; row < 4; row++) {
+    for (let column = 0; column < columns; column++) {
+      const length = 18 + Math.floor(random() * 22);
+      const left = Math.floor(((column + (row % 2) * 0.5 + random() * 0.5) / columns) * w - length / 2);
+      const base = Math.floor(h * (0.1 + row * 0.17 + random() * 0.08));
+      const puffs = Array.from({ length: 4 }, (_, i) => ({
+        x: length * (0.18 + i * 0.21),
+        r: (i === 0 || i === 3 ? 3 : 5) + random() * 3,
+      }));
+      const start = Math.ceil(Math.min(...puffs.map((p) => p.x - p.r)));
+      const end = Math.floor(Math.max(...puffs.map((p) => p.x + p.r)));
+      for (let x = start; x <= end; x++) {
+        const top = Math.max(2, ...puffs.map((p) => Math.sqrt(Math.max(0, p.r ** 2 - (x - p.x) ** 2))));
+        for (let y = 0; y < Math.round(top); y++) dot(left + x, base - y, y < 2 ? PIXEL_CLOUD.shade : PIXEL_CLOUD.light);
+      }
+    }
+  }
+}
+
+function paintPixelArt(canvas, width, height, theme) {
+  const { sky, ranges, details } = PIXEL_ART[theme];
   const random = createRandom(21);
   const w = Math.ceil(width / PIXEL);
   const h = Math.ceil(height / PIXEL);
@@ -164,28 +253,15 @@ function paintPixelNight(canvas, width, height) {
 
   // Sky: a limited palette blended with ordered (Bayer) dithering.
   for (let y = 0; y < h; y++) {
-    const level = (y / h) ** 1.3 * (PIXEL_SKY.length - 1);
+    const level = (y / h) ** 1.3 * (sky.length - 1);
     const base = Math.floor(level);
     for (let x = 0; x < w; x++) {
       const threshold = (BAYER[(y % 4) * 4 + (x % 4)] + 0.5) / 16;
-      dot(x, y, PIXEL_SKY[Math.min(PIXEL_SKY.length - 1, base + (level - base > threshold ? 1 : 0))]);
+      dot(x, y, sky[Math.min(sky.length - 1, base + (level - base > threshold ? 1 : 0))]);
     }
   }
 
-  // Stars thin out toward the horizon.
-  for (let n = 0; n < (w * h) / 170; n++) {
-    const x = Math.floor(random() * w);
-    const y = Math.floor(random() ** 1.5 * h * 0.85);
-    const kind = random();
-    dot(x, y, PIXEL_STARS[kind < 0.6 ? 0 : kind < 0.88 ? 1 : kind < 0.96 ? 2 : 3]);
-  }
-  // Sparkles: a bright center with four dim arms.
-  for (let n = 0; n < (w * h) / 5200; n++) {
-    const x = Math.floor(random() * w);
-    const y = Math.floor(random() * h * 0.6);
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) dot(x + dx, y + dy, PIXEL_STARS[0]);
-    dot(x, y, PIXEL_STARS[2]);
-  }
+  details({ w, h, random, dot });
 
   // Two mountain ranges drawn as stepped silhouettes.
   const range = (color, baseHeight, roughness) => {
@@ -200,16 +276,16 @@ function paintPixelNight(canvas, width, height) {
       ctx.fillRect(x, h - top, 2, top);
     }
   };
-  range('#2A1C50', 0.1, 0.2);
-  range('#140F30', 0.03, 0.14);
+  range(ranges[0], 0.1, 0.2);
+  range(ranges[1], 0.03, 0.14);
 }
 
 /* ---------- Controller ---------- */
 
-const PAINTERS = { milkyway: paintMilkyWay, pixel: paintPixelNight };
+const PAINTERS = { milkyway: paintMilkyWay, pixel: paintPixelArt };
 
-/** Paints the active starry scene and repaints it when the window size changes. */
-export function initNightSky(canvas) {
+/** Paints the active scene and repaints it when the theme or the window size changes. */
+export function initPaintedSky(canvas, { theme = 'light' } = {}) {
   let scene = null;
   let painted = '';
 
@@ -217,9 +293,9 @@ export function initNightSky(canvas) {
     const painter = PAINTERS[scene];
     if (!painter) return;
     const { innerWidth: width, innerHeight: height, devicePixelRatio } = window;
-    const key = [scene, width, height, devicePixelRatio].join();
+    const key = [scene, theme, width, height, devicePixelRatio].join();
     if (key === painted) return;
-    painter(canvas, width, height);
+    painter(canvas, width, height, theme);
     painted = key;
   };
 
@@ -232,6 +308,10 @@ export function initNightSky(canvas) {
   return {
     show(next) {
       scene = next;
+      paint();
+    },
+    setTheme(next) {
+      theme = next;
       paint();
     },
   };
