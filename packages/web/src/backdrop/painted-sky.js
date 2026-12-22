@@ -25,26 +25,32 @@ const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const rgb = (c, alpha = 1) => `rgba(${c.map(Math.round).join(', ')}, ${alpha})`;
 
-/** Smooth value noise summed over a few octaves → function (x, y) returning ~0..1 */
+/**
+ * Smooth value noise summed over a few octaves → function (x, y) returning ~0..1.
+ * It runs hundreds of thousands of times per painting, so it is written inline: helper functions
+ * made it slower.
+ */
 function createNoise(random) {
   const SIZE = 64;
+  const MASK = SIZE - 1;
   const grid = Float32Array.from({ length: SIZE * SIZE }, random);
-  const at = (x, y) => grid[(y & (SIZE - 1)) * SIZE + (x & (SIZE - 1))];
-  const smooth = (t) => t * t * (3 - 2 * t);
-  const value = (x, y) => {
-    const xi = Math.floor(x);
-    const yi = Math.floor(y);
-    const u = smooth(x - xi);
-    const v = smooth(y - yi);
-    const top = at(xi, yi) * (1 - u) + at(xi + 1, yi) * u;
-    const bottom = at(xi, yi + 1) * (1 - u) + at(xi + 1, yi + 1) * u;
-    return top * (1 - v) + bottom * v;
-  };
   return (x, y) => {
     let sum = 0;
     let amplitude = 0.5;
     for (let octave = 0; octave < 5; octave++) {
-      sum += value(x, y) * amplitude;
+      const xi = Math.floor(x);
+      const yi = Math.floor(y);
+      const tx = x - xi;
+      const ty = y - yi;
+      const u = tx * tx * (3 - 2 * tx);
+      const v = ty * ty * (3 - 2 * ty);
+      const left = xi & MASK;
+      const right = (xi + 1) & MASK;
+      const row = (yi & MASK) * SIZE;
+      const next = ((yi + 1) & MASK) * SIZE;
+      const top = grid[row + left] * (1 - u) + grid[row + right] * u;
+      const bottom = grid[next + left] * (1 - u) + grid[next + right] * u;
+      sum += (top * (1 - v) + bottom * v) * amplitude;
       x = x * 2 + 17.3;
       y = y * 2 + 9.1;
       amplitude /= 2;
@@ -116,13 +122,20 @@ function paintMilkyWay(canvas, width, height, theme) {
   haze.height = Math.ceil(height / HAZE_SCALE);
   const hazeCtx = haze.getContext('2d');
   const image = hazeCtx.createImageData(haze.width, haze.height);
-  for (let y = 0, i = 0; y < haze.height; y++) {
-    for (let x = 0; x < haze.width; x++, i += 4) {
+  // Plain numbers in this loop: creating arrays for every pixel made it slower.
+  const { data, width: columns, height: rows } = image;
+  for (let y = 0, i = 0; y < rows; y++) {
+    const skyColor = mix(sky.top, sky.bottom, y / rows);
+    for (let x = 0; x < columns; x++, i += 4) {
       const { glow, core } = bandAt(x * HAZE_SCALE, y * HAZE_SCALE);
-      const color = mix(mix(mix(sky.top, sky.bottom, y / haze.height), hazeColor, glow * 0.85), coreColor, clamp01(core * 1.25));
       const grain = random() - 0.5; // hides 8-bit color banding
-      for (let c = 0; c < 3; c++) image.data[i + c] = color[c] + grain;
-      image.data[i + 3] = 255;
+      const hazeAmount = glow * 0.85;
+      const coreAmount = clamp01(core * 1.25);
+      for (let c = 0; c < 3; c++) {
+        const base = skyColor[c] + (hazeColor[c] - skyColor[c]) * hazeAmount;
+        data[i + c] = base + (coreColor[c] - base) * coreAmount + grain;
+      }
+      data[i + 3] = 255;
     }
   }
   hazeCtx.putImageData(image, 0, 0);
