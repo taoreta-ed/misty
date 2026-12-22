@@ -73,7 +73,7 @@ Las transparencias usan `color-mix(in srgb, <color> N%, transparent)`, así que 
 | `--misty-glass-edge` | `0` | Alfa del canto blanco de 1 px |
 | `--misty-glass-outline` | `0` | Contorno de 1 px que separa los paneles del fondo: oscuro en el tema claro y claro en el oscuro (`1` = activado, `0` = desactivado) |
 | `--misty-glass-shadow-strength` | `0` | Multiplicador global de las sombras |
-| `--misty-badge-outline` | `1` | Borde tintado de 1 px en los badges, que los distingue de los botones (`1` = activado, `0` = desactivado; en `semantic/components.json`) |
+| `--misty-badge-outline` | `1` | Borde tintado de los badges, que los distingue de los botones (`1` = activado, `0` = desactivado; en `semantic/components.json`) |
 | `--misty-badge-border-width` | `2px` | Grosor del borde de los badges, mayor que el de 1 px de los botones |
 | `--misty-radius-sm / md / lg` | `11 / 15 / 30px` | Controles / superficies / botones |
 
@@ -86,7 +86,7 @@ Las capas translúcidas se suman: un surface-3 (69 %) sobre un surface-1 (45 %) 
 
 Las superficies de primer nivel (header, tarjetas, calibrador) no cambian.
 
-## Tipografía
+### Tipografía
 
 | Token CSS | Familia | Uso |
 | :--- | :--- | :--- |
@@ -100,11 +100,21 @@ import '@misty-ds/tokens/css';
 import '@misty-ds/tokens/fonts';
 ```
 
-Si no se cargan, los tokens caen a la fuente del sistema. Escala de tamaños: `2xs` 11 px (badges), `xs` 12, `sm` 13, `md` 14, `lg` 16 y `xl` 20 px.
+Si no se cargan, los tokens caen a la fuente del sistema. Escala de tamaños: `2xs` 11 px (badges), `xs` 12, `sm` 13, `md` 14, `lg` 16 y `xl` 20 px. Pesos (`--misty-font-weight-*`): `regular` 400, `medium` 500, `semibold` 600 y `bold` 700.
+
+### Espaciado y movimiento
+
+| Token CSS | Valor |
+| :--- | :--- |
+| `--misty-space-1 / 2 / 3 / 4 / 5 / 6 / 8` | `4 / 8 / 12 / 16 / 20 / 24 / 32px` |
+| `--misty-motion-duration-fast / normal` | `120ms` / `220ms` |
+| `--misty-motion-easing-standard` | `cubic-bezier(0.2, 0, 0, 1)` |
+
+---
 
 ## 4. Contraste garantizado
 
-`pnpm tokens:check` compone cada superficie translúcida sobre fondos representativos (en claro, blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. También comprueba el texto de cada badge sobre su propio tinte (`*-light-2`) encima del cristal. Cada tema se mide contra sus propios fondos; nueve en el claro y once en el oscuro, y además se comprueban `text-1`, `text-2` y el acento de los enlaces (`accent-9` en claro, `accent-text` en oscuro) directamente sobre el fondo, sin cristal. El nombre grande de la bienvenida cuenta como un fondo más: se verifica el texto de la ventana y de la barra superior encima de sus letras. Se ejecuta automáticamente dentro de `pnpm build`.
+`pnpm tokens:check` compone cada superficie translúcida sobre fondos representativos (en claro, blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. También comprueba el texto de cada badge sobre su propio tinte (`*-light-2`, o `fill-2` en el neutro) encima del cristal. Cada tema se mide contra sus propios fondos; nueve en el claro y once en el oscuro, y además se comprueban `text-1`, `text-2` y el acento de los enlaces (`accent-9` en claro, `accent-text` en oscuro) directamente sobre el fondo, sin cristal. El nombre grande de la bienvenida cuenta como un fondo más: se verifica el texto de la ventana y de la barra superior encima de sus letras. Se ejecuta automáticamente dentro de `pnpm build`.
 
 ---
 
@@ -113,7 +123,7 @@ Si no se cargan, los tokens caen a la fuente del sistema. Escala de tamaños: `2
 1. `pnpm dev` abre el laboratorio. El botón **Calibrar** abre el panel de ajustes; la ventana de la bienvenida controla los mismos valores de opacidad y desenfoque.
 2. Ajusta los sliders y el color de acento: la paleta se regenera en vivo con el mismo `generatePalette()` del build.
    La sección **Tinte del cristal** compara varios `glass.tint` a la vez sobre el fondo activo y permite aplicar uno a toda la página.
-3. **Copiar tokens** genera un snapshot DTCG: copia los valores a `glass.json` y `dimension.json`, y el color base de acento a `BASES.iris` en `build-palettes.mjs`. En modo oscuro, los valores del cristal van en `themes/dark.json`. Al cambiar de tema, los controles que no has tocado toman los valores del nuevo tema y los calibrados se conservan.
+3. **Copiar tokens** genera un snapshot DTCG: copia los valores de `glass` a `glass.json`, los de `radius` a `dimension.json`, los de `badge` a `semantic/components.json` y el color base de acento a `BASES.iris` en `build-palettes.mjs`. En modo oscuro, `glass` y `badge` van en `themes/dark.json`. Al cambiar de tema, los controles que no has tocado toman los valores del nuevo tema y los calibrados se conservan, salvo el tinte, que vuelve al del nuevo tema.
 4. `pnpm build` recompila los tokens, verifica el contraste y construye el lab.
 
 ---
@@ -139,6 +149,8 @@ Notas:
 ---
 
 ## 7. Modo oscuro
+
+> Requiere una versión de `@misty-ds/tokens` posterior a la `0.2.0`.
 
 El tema claro se emite bajo `:root, [data-theme="light"]` y el oscuro bajo `[data-theme="dark"]`, ambos en el mismo `tokens.css`. `src/themes/dark.json` contiene solo lo que cambia; los componentes son los mismos. Los demás parámetros del cristal (opacidad, anidado, desenfoque, saturación y contorno) son comunes a ambos temas.
 

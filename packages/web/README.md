@@ -23,9 +23,9 @@ import '@misty-ds/web';          // registra todos los elementos
 </misty-surface>
 ```
 
-Los componentes siguen el tema de los tokens: con `data-theme="dark"` en `<html>` (o en un contenedor) pasan a modo oscuro.
+Los componentes siguen el tema de los tokens: con `data-theme="dark"` en `<html>` (o en un contenedor) pasan a modo oscuro (requiere una versión posterior a la `0.2.0` de ambos paquetes).
 
-Los mensajes de validación de los campos `required` son los nativos del navegador, en su idioma. En `misty-toggle` y `misty-checkbox` puedes cambiar el texto con `missing-message`:
+Los mensajes de validación de los campos `required` son los nativos del navegador, en su idioma. En `misty-toggle` y `misty-checkbox` puedes cambiar el texto con `missing-message` (también posterior a la `0.2.0`):
 
 ```html
 <misty-checkbox label="Acepto los términos" required missing-message="Acepta los términos para continuar."></misty-checkbox>

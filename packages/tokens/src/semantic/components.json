@@ -3,7 +3,7 @@
     "outline": {
       "$value": 1,
       "$type": "number",
-      "$description": "Tinted 1px border on badges, which sets them apart from buttons. 1 = on, 0 = off (the border stays transparent, so the size does not change)."
+      "$description": "Tinted border on badges, which sets them apart from buttons. 1 = on, 0 = off (the border stays transparent, so the size does not change)."
     },
     "border-width": {
       "$value": "2px",

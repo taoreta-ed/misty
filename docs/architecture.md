@@ -7,7 +7,7 @@ flowchart LR
     P["Generador de paletas\nlib/palette.mjs (OKLCH)"]
     T["1. Design Tokens\npackages/tokens/src/*.json\n(Estándar W3C DTCG)"]
     C["2. Compilador\nStyle Dictionary v4"]
-    CSS["Web / Tauri / Electron\ndist/css/tokens.css\n(--misty-*)"]
+    CSS["Web / Tauri / Electron\ndist/css/tokens.css\n(--misty-*, claro y oscuro)"]
     RS["(Fase 4) Rust Nativo\ndist/rust/tokens.rs\n(iced / GPUI / Slint)"]
     WC["3. Adaptador Web\npackages/web\n(Web Components con Lit)"]
     LAB["Laboratorio Visual\napps/lab (Vite)"]
@@ -33,10 +33,10 @@ Las paletas de color no se escriben a mano: `lib/palette.mjs` genera rampas de 1
 
 ### 2. Compilador Multi-plataforma (`Style Dictionary v4`)
 Traduce los JSON a artefactos consumibles por cada plataforma:
-- **Hoy:** `dist/css/tokens.css` (variables CSS `--misty-*`) y `dist/json/tokens.json` (mapa plano).
-- **Futuro (Rust):** Al registrar un `format` personalizado en [style-dictionary.config.mjs](../packages/tokens/style-dictionary.config.mjs), el mismo árbol de tokens generará `dist/rust/tokens.rs` con constantes tipadas (`pub const GLASS_OPACITY_BASE: f32 = 0.5;`, colores RGBA, radios y elevaciones) listas para frameworks como `iced`, `GPUI` o `Slint`.
+- **Hoy:** `dist/css/tokens.css` (variables CSS `--misty-*`, con los temas claro y oscuro) y un mapa plano por tema: `dist/json/tokens.json` y `dist/json/tokens.dark.json`.
+- **Futuro (Rust):** Al registrar un `format` personalizado en [style-dictionary.config.mjs](../packages/tokens/style-dictionary.config.mjs), el mismo árbol de tokens generará `dist/rust/tokens.rs` con constantes tipadas (`pub const GLASS_OPACITY: f32 = 0.55;`, colores RGBA, radios y elevaciones) listas para frameworks como `iced`, `GPUI` o `Slint`.
 
 ### 3. Especificación + Adaptadores por Plataforma
 - **Especificación agnóstica** ([components.md](components.md)): define anatomía, variantes, estados y accesibilidad sin amarrarse a un framework.
 - **Adaptador Web (`@misty-ds/web`)**: **Web Components** con [Lit](https://lit.dev) (única dependencia, ~5 KB). Siguen siendo elementos estándar, utilizables en HTML plano, React, Vue, Svelte o Tauri. Los controles son *form-associated* (`ElementInternals`) y comparten las clases base `MistyFormControl` y `MistyCheckable`.
-- **Laboratorio Visual (`apps/lab`)**: entorno interactivo para calibrar materiales en vivo antes de congelar valores en los tokens. Lee sus valores por defecto de `@misty-ds/tokens/json`, así que nunca se desincroniza de la fuente de verdad.
+- **Laboratorio Visual (`apps/lab`)**: entorno interactivo para calibrar materiales en vivo antes de congelar valores en los tokens. Lee sus valores por defecto de `@misty-ds/tokens/json` y `@misty-ds/tokens/json/dark`, así que nunca se desincroniza de la fuente de verdad.

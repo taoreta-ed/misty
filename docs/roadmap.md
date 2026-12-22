@@ -25,8 +25,18 @@
 
 ---
 
+## Cambios posteriores a la 0.2.0
+Ya están en `main` y en la demo, pero no en la `0.2.0` de npm. Al publicar la siguiente versión, indica aquí su número.
+
+- **Modo oscuro**: bloque `[data-theme="dark"]` en `@misty-ds/tokens/css` y nuevo export `@misty-ds/tokens/json/dark`.
+- **Cristal recalibrado** (cambia el aspecto de las aplicaciones existentes): `glass.opacity` 0.5 → 0.55, `glass.nested` 0.5 → 0.9, `glass.saturate` 145 % → 160 % y `glass.outline` 1 → 0.
+- **Mensaje de validación** en toggle y checkbox: por defecto pasa a ser el nativo del navegador, y `missing-message` permite cambiarlo.
+- El asterisco de los campos obligatorios usa `danger-text` en lugar de `danger-6`.
+
+---
+
 ## Fase 2 — Presentación, Temas y Fondos (Siguiente)
-- ~~**Capturas en el README**~~ ✔ `pnpm build && pnpm screenshots` (Playwright) genera la bienvenida del laboratorio sobre cada fondo y una imagen por sección en `docs/images/`, además de la imagen para compartir el enlace (`apps/lab/public/og.png`). Se enlazan con URL absoluta de GitHub para que también se vean en npm. Hay que regenerarlas tras cada cambio visual.
+- ~~**Capturas en el README**~~ ✔ `pnpm build && pnpm screenshots` (Playwright) genera la bienvenida del laboratorio sobre cada fondo y una imagen por sección en `docs/images/`, además de la imagen para compartir el enlace (`apps/lab/public/og.png`). Los README de la raíz las enlazan con rutas relativas; los de los paquetes, con URL absoluta de GitHub para que también se vean en npm. Hay que regenerarlas tras cada cambio visual.
 - ~~**Rediseño del laboratorio**~~ ✔ Página pública en español e inglés: una bienvenida con una ventana de cristal que se arrastra sobre el nombre y, debajo, el laboratorio en tres capítulos (Fundamentos, Componentes y En contexto). El calibrador pasa a ser un panel flotante. Publicada en [GitHub Pages](https://taoreta-ed.github.io/misty/) con el workflow manual `deploy-lab.yml`.
 - ~~**Modo oscuro**~~ ✔ `src/themes/dark.json` bajo `[data-theme="dark"]`: cristal ahumado, rellenos y bordes en blanco con alfa, texto invertido y contraste verificado en ambos temas. El laboratorio incluye el selector de tema y una versión de día y otra de noche de sus seis fondos, incluidos dos cielos pintados (*Milky Way* y *8-bit Day / Night*). Ver [tokens.md](tokens.md#7-modo-oscuro).
 - **Fondos y editor de gradientes**: herramienta en el laboratorio para crear, personalizar y exportar fondos (gradientes, mallas suaves, auroras) en armonía con el acento activo, inspirados en *Misty Sky* y *Frosted Meadow*. Los fondos prediseñados se publicarán con los tokens (p. ej. `@misty-ds/tokens/backgrounds`).

@@ -113,6 +113,8 @@ pnpm build
 pnpm screenshots
 ```
 
+Las capturas usan Playwright. La primera vez, instala su navegador con `pnpm exec playwright install chromium`.
+
 ---
 
 ## Usar Misty en otro proyecto
@@ -129,6 +131,8 @@ import '@misty-ds/web';          // registra <misty-surface>, <misty-button>, �
 
 El tema por defecto es el claro. Para el oscuro, pon `data-theme="dark"` en `<html>` o en cualquier contenedor ([detalles](docs/tokens.md#7-modo-oscuro)).
 
+> El modo oscuro y el atributo `missing-message` requieren una versión posterior a la `0.2.0`. Hasta que se publique, enlaza el monorepo local. Lista completa en el [roadmap](docs/roadmap.md#cambios-posteriores-a-la-020).
+
 Para probar cambios sin publicar, enlaza el monorepo local desde el otro proyecto (ejecuta antes `pnpm tokens:build` aquí):
 
 ```bash
@@ -144,11 +148,14 @@ Los paquetes `@misty-ds/tokens` y `@misty-ds/web` se publican en npm bajo la org
 ```bash
 pnpm version:packages minor   # o patch; sube la versión de ambos paquetes
 pnpm release:check            # build + contraste + simulación de lo que se publicaría
+git commit -am "release: v0.3.0"   # antes de publicar: pnpm exige un árbol de git limpio
 pnpm release                  # publica en npm (requiere `npm login`)
-git commit -am "release: v0.3.0" && git tag v0.3.0 && git push --follow-tags
+git tag v0.3.0 && git push origin main v0.3.0
 ```
 
 `pnpm publish` sustituye `workspace:^` por la versión real y compila los tokens antes de empaquetar (`prepack`).
+
+La demo se publica aparte: ejecuta a mano el workflow *Deploy lab to GitHub Pages* ([deploy-lab.yml](.github/workflows/deploy-lab.yml)) desde la pestaña *Actions* de GitHub.
 
 ---
 
@@ -161,6 +168,7 @@ misty/
 │   └── web/        # Web Components con Lit, form-associated (@misty-ds/web)
 ├── apps/
 │   └── lab/        # Página de inicio y laboratorio visual interactivo en Vite (@misty-ds/lab)
+├── scripts/        # Capturas automáticas del laboratorio (Playwright)
 └── docs/           # Documentación viva del sistema de diseño (docs-as-code)
 ```
 
