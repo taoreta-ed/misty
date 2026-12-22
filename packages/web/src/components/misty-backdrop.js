@@ -25,13 +25,22 @@ function* ancestors(el) {
 /**
  * Page colors set by the backdrop. A constructed stylesheet keeps the inline style of <html> free,
  * and its bare `html` selector is easy to override from the page.
+ *
+ * Safari on iOS shows the page behind its bars but clips fixed elements there, so the bars only get the
+ * background of <html>. To give each bar the color of its edge, that background is split in two and the
+ * split follows the scroll. It stays hidden behind the backdrop, so it only has to be roughly halfway
+ * down the window: it moves in steps instead of on every frame.
  */
 const pageColor = {
   owner: null,
+  edges: null,
   sheet: null,
   meta: null,
-  set(owner, { top, bottom }) {
+  split: null,
+  onScroll: null,
+  set(owner, edges) {
     this.owner = owner;
+    this.edges = edges;
     if (!this.sheet) {
       this.sheet = new CSSStyleSheet();
       document.adoptedStyleSheets = [...document.adoptedStyleSheets, this.sheet];
@@ -42,20 +51,38 @@ const pageColor = {
         document.head.append(this.meta.created);
         this.meta.elements = [this.meta.created];
       }
+      if (CSS.supports('-webkit-touch-callout', 'none')) {
+        this.onScroll = () => this.follow();
+        addEventListener('scroll', this.onScroll, { passive: true });
+        addEventListener('resize', this.onScroll);
+      }
     }
-    // Safari on iOS clips the backdrop to the page until the first scroll, so its bars show the color of
-    // <html>: the top one takes the plain color, and the bottom one what starts half a screen down.
+    this.split = null;
+    if (this.onScroll) this.follow();
+    else this.sheet.replaceSync(`html { background: ${edges.bottom}; }`);
+    for (const el of this.meta.elements) el.content = edges.top;
+  },
+  follow() {
+    const y = Math.max(0, Math.round(scrollY + innerHeight / 2));
+    // Past the end of the page only the plain color shows, so it switches when the end is near.
+    const atEnd = scrollY > innerHeight / 2 && scrollY + innerHeight * 1.5 > document.documentElement.scrollHeight;
+    if (this.split && this.split.atEnd === atEnd && Math.abs(this.split.y - y) < innerHeight / 5) return;
+    this.split = { y, atEnd };
+    const { top, bottom } = this.edges;
     this.sheet.replaceSync(
-      `html { background: ${top} linear-gradient(${bottom}, ${bottom}) 0 50vh / 100% 100% no-repeat; }`,
+      `html { background: ${atEnd ? bottom : top} linear-gradient(${top} ${y}px, ${bottom} ${y}px); }`,
     );
-    for (const el of this.meta.elements) el.content = top;
   },
   release(owner) {
     if (this.owner !== owner) return;
+    if (this.onScroll) {
+      removeEventListener('scroll', this.onScroll);
+      removeEventListener('resize', this.onScroll);
+    }
     document.adoptedStyleSheets = document.adoptedStyleSheets.filter((sheet) => sheet !== this.sheet);
     this.meta.previous.forEach((content, i) => (this.meta.elements[i].content = content));
     this.meta.created?.remove();
-    this.owner = this.sheet = this.meta = null;
+    this.owner = this.edges = this.sheet = this.meta = this.split = this.onScroll = null;
   },
 };
 
@@ -91,15 +118,6 @@ export class MistyBackdrop extends LitElement {
         z-index: -1;
         overflow: hidden;
         pointer-events: none;
-      }
-
-      /* Safari on iOS shows the page behind its bars, outside the area that lvh measures: about 60px
-         on each side. Fixed elements are drawn there only if they stick out. */
-      @supports (-webkit-touch-callout: none) {
-        :host(:not([contained])) {
-          top: -64px;
-          height: calc(100lvh + 128px);
-        }
       }
 
       :host([hidden]) { display: none; }

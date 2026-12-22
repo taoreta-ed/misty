@@ -130,7 +130,7 @@ import '@misty-ds/web/backdrop';
 
 - Sigue el `data-theme` más cercano, como el resto de los componentes.
 - Se coloca detrás de la página (`position: fixed`, `z-index: -1`): `<body>` no debe tener un fondo propio.
-- **Barras del móvil.** El fondo es tan alto como la ventana con las barras del navegador ocultas, y en iOS sobresale para verse también detrás de ellas. Además, da color a `<html>` y a `<meta name="theme-color">`, porque Safari no enseña el fondo ahí hasta el primer scroll. Para usar otro color, define `background` en `:root`. En iOS, un elemento fijo escondido justo por encima de la página puede asomar bajo la barra de estado: ocúltalo también con `opacity: 0`. Con `contained` no toca la página.
+- **Barras del móvil.** El fondo es tan alto como la ventana con las barras del navegador ocultas. Además, da color a `<html>` y a `<meta name="theme-color">`: en iOS, Safari recorta el fondo detrás de sus barras y ahí solo se ve ese color. Cada barra toma el del borde que tiene al lado, así que en una escena con mucho detalle puede notarse una unión suave. Para usar otro color, define `background` en `:root`. En iOS, un elemento fijo escondido justo por encima de la página puede asomar bajo la barra de estado: ocúltalo también con `opacity: 0`. Con `contained` no toca la página.
 - Si la página usa `viewport-fit=cover`, aparta lo que flota con `env(safe-area-inset-*)`.
 - Es estático a propósito: animar algo detrás del cristal obligaría a recalcular todos los desenfoques en cada fotograma.
 - CSS part: `scene`.
