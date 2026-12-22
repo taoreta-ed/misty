@@ -107,6 +107,7 @@ code {
 
 .skip-link:not(:focus) {
   transform: translateY(-80px);
+  opacity: 0; /* Safari on iOS shows what sits right above the page */
 }
 
 .shell {

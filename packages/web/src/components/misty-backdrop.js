@@ -43,7 +43,11 @@ const pageColor = {
         this.meta.elements = [this.meta.created];
       }
     }
-    this.sheet.replaceSync(`html { background-color: ${bottom}; }`);
+    // Safari on iOS clips the backdrop to the page until the first scroll, so its bars show the color of
+    // <html>: the top one takes the plain color, and the bottom one what starts half a screen down.
+    this.sheet.replaceSync(
+      `html { background: ${top} linear-gradient(${bottom}, ${bottom}) 0 50vh / 100% 100% no-repeat; }`,
+    );
     for (const el of this.meta.elements) el.content = top;
   },
   release(owner) {
@@ -83,10 +87,19 @@ export class MistyBackdrop extends LitElement {
         /* As tall as the window with the browser bars hidden, so it never falls short under them
            and does not have to be painted again each time they come and go. */
         height: 100vh;
-        height: calc(100lvh + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px));
+        height: calc(100lvh + env(safe-area-inset-bottom, 0px));
         z-index: -1;
         overflow: hidden;
         pointer-events: none;
+      }
+
+      /* Safari on iOS shows the page behind its bars, outside the area that lvh measures: about 60px
+         on each side. Fixed elements are drawn there only if they stick out. */
+      @supports (-webkit-touch-callout: none) {
+        :host(:not([contained])) {
+          top: -64px;
+          height: calc(100lvh + 128px);
+        }
       }
 
       :host([hidden]) { display: none; }
