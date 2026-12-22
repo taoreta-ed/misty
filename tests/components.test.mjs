@@ -72,6 +72,33 @@ for (const engine of Object.keys(ENGINES)) {
       assert.equal(await page.evaluate(() => window.sent), 'guardar');
     });
 
+    test('una subclase puede cambiar el estilo con el selector `button`', async () => {
+      const page = await openLab();
+      const style = await page.evaluate(async () => {
+        const Base = customElements.get('misty-button');
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync('button { border-radius: 0; height: 60px; }');
+        customElements.define('my-button', class extends Base { static styles = [Base.styles, sheet]; });
+        const el = document.body.appendChild(document.createElement('my-button'));
+        await el.updateComplete;
+        const { borderRadius, height } = getComputedStyle(el.shadowRoot.querySelector('button'));
+        return [borderRadius, height];
+      });
+      assert.deepEqual(style, ['0px', '60px']);
+    });
+
+    test('en claro, el punto del badge sigue al color base que cambie la página', async () => {
+      const variants = ['accent', 'success', 'warning', 'danger', 'info'];
+      const page = await mount(openLab, variants.map((v) => `<misty-badge dot variant="${v}">x</misty-badge>`).join(''));
+      const dots = await page.evaluate((names) => {
+        for (const name of names) document.documentElement.style.setProperty(`--misty-${name}-6`, 'rgb(1, 2, 3)');
+        return [...document.querySelectorAll('[style*="z-index: 99"] misty-badge')].map(
+          (el) => getComputedStyle(el.shadowRoot.querySelector('.dot')).backgroundColor,
+        );
+      }, variants);
+      assert.deepEqual(dots, variants.map(() => 'rgb(1, 2, 3)'));
+    });
+
     test('los badges siempre van en mayúsculas', async () => {
       const page = await mount(openLab, '<misty-badge>Listo</misty-badge><misty-badge appearance="plain">Listo</misty-badge>');
       const cases = await page.evaluate(() =>

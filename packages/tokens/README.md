@@ -34,8 +34,8 @@ También funciona en un contenedor concreto. El tema no cambia solo. Para seguir
 import { initTheme } from '@misty-ds/tokens/theme';
 
 const theme = initTheme();
-button.hidden = theme.forced; // el navegador ya oscurece la página: el botón no haría nada
-button.addEventListener('click', theme.toggle);
+if (theme.forced) button.remove(); // el navegador ya oscurece la página: el botón no haría nada
+else button.addEventListener('click', theme.toggle);
 ```
 
 Para que no se vea un instante el tema equivocado al cargar, inserta también `themeScript()` en el `<head>` ([detalles](https://github.com/taoreta-ed/misty/blob/main/docs/tokens.md#utilidad-para-el-tema)).

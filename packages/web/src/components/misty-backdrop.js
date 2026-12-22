@@ -32,15 +32,15 @@ function* ancestors(el) {
  * down the window: it moves in steps instead of on every frame.
  */
 const pageColor = {
-  owner: null,
+  /** Edge colors of every backdrop on the page. The last one added wins. */
+  owners: new Map(),
   edges: null,
   sheet: null,
   meta: null,
   split: null,
   onScroll: null,
   set(owner, edges) {
-    this.owner = owner;
-    this.edges = edges;
+    this.owners.set(owner, edges);
     if (!this.sheet) {
       this.sheet = new CSSStyleSheet();
       document.adoptedStyleSheets = [...document.adoptedStyleSheets, this.sheet];
@@ -57,10 +57,14 @@ const pageColor = {
         addEventListener('resize', this.onScroll);
       }
     }
+    this.apply();
+  },
+  apply() {
+    this.edges = [...this.owners.values()].at(-1);
     this.split = null;
     if (this.onScroll) this.follow();
-    else this.sheet.replaceSync(`html { background: ${edges.bottom}; }`);
-    for (const el of this.meta.elements) el.content = edges.top;
+    else this.sheet.replaceSync(`html { background: ${this.edges.bottom}; }`);
+    for (const el of this.meta.elements) el.content = this.edges.top;
   },
   follow() {
     const y = Math.max(0, Math.round(scrollY + innerHeight / 2));
@@ -74,7 +78,8 @@ const pageColor = {
     );
   },
   release(owner) {
-    if (this.owner !== owner) return;
+    if (!this.owners.delete(owner)) return;
+    if (this.owners.size) return this.apply();
     if (this.onScroll) {
       removeEventListener('scroll', this.onScroll);
       removeEventListener('resize', this.onScroll);
@@ -82,7 +87,7 @@ const pageColor = {
     document.adoptedStyleSheets = document.adoptedStyleSheets.filter((sheet) => sheet !== this.sheet);
     this.meta.previous.forEach((content, i) => (this.meta.elements[i].content = content));
     this.meta.created?.remove();
-    this.owner = this.edges = this.sheet = this.meta = this.split = this.onScroll = null;
+    this.edges = this.sheet = this.meta = this.split = this.onScroll = null;
   },
 };
 
@@ -132,6 +137,10 @@ export class MistyBackdrop extends LitElement {
       .scene {
         position: absolute;
         inset: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        :host(:not([contained])) .scene { transition: background 320ms ease; }
       }
 
       canvas {

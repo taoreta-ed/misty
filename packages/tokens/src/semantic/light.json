@@ -158,7 +158,7 @@
       "$description": "Accent-colored text directly on the page backdrop, without glass behind it"
     },
     "icon": {
-      "$value": "{color.iris.6}",
+      "$value": "{accent.6}",
       "$type": "color",
       "$description": "Icons and status dots"
     }
@@ -190,7 +190,7 @@
       }
     },
     "icon": {
-      "$value": "{color.green.6}",
+      "$value": "{success.6}",
       "$type": "color"
     }
   },
@@ -218,7 +218,7 @@
       }
     },
     "icon": {
-      "$value": "{color.orange.6}",
+      "$value": "{warning.6}",
       "$type": "color"
     }
   },
@@ -246,7 +246,7 @@
       }
     },
     "icon": {
-      "$value": "{color.red.6}",
+      "$value": "{danger.6}",
       "$type": "color"
     }
   },
@@ -274,7 +274,7 @@
       }
     },
     "icon": {
-      "$value": "{color.blue.6}",
+      "$value": "{info.6}",
       "$type": "color"
     }
   }

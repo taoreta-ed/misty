@@ -17,6 +17,7 @@ import '@misty-ds/tokens/fonts';
 import '@misty-ds/web';
 import '@misty-ds/web/backdrop';
 import { MistyButton } from '@misty-ds/web/components/misty-button.js';
+import { MistyBadge } from '@misty-ds/web/components/misty-badge';
 import { initTheme, themeScript } from '@misty-ds/tokens/theme';
 import { generatePalette } from '@misty-ds/tokens/palette';
 const button: MistyButton = document.createElement('misty-button');
@@ -26,7 +27,7 @@ button.focus();
 document.querySelector('misty-backdrop')!.scene = 'pixel';
 const theme = initTheme({ storageKey: 'a', onChange: (name) => name === 'dark' });
 if (!theme.forced) theme.toggle();
-export const texts: string[] = [themeScript(), ...generatePalette('#5B5CE6')];
+export const texts: string[] = [new MistyBadge().localName, themeScript(), ...generatePalette('#5B5CE6')];
 `;
 const BAD = `
 import '@misty-ds/web';

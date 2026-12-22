@@ -27,8 +27,10 @@ function resolveTheme(storageKey) {
   document.head.append(probe);
   const canvas = getComputedStyle(probe).backgroundColor;
   probe.remove();
-  // A browser that does not know the `canvas` color leaves the background transparent.
-  const forced = /^rgb\(/.test(canvas) && canvas !== 'rgb(255, 255, 255)';
+  // A browser that does not know the `canvas` color leaves the background transparent. In high contrast
+  // mode the system picks that color, which says nothing about the page being darkened.
+  const forced =
+    /^rgb\(/.test(canvas) && canvas !== 'rgb(255, 255, 255)' && !matchMedia('(forced-colors: active)').matches;
 
   let saved = null;
   try {

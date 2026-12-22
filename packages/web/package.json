@@ -37,6 +37,10 @@
       "types": "./types/components/*.d.ts",
       "default": "./src/components/*.js"
     },
+    "./components/*": {
+      "types": "./types/components/*.d.ts",
+      "default": "./src/components/*.js"
+    },
     "./custom-elements.json": "./custom-elements.json",
     "./html-custom-data.json": "./html-custom-data.json",
     "./package.json": "./package.json"

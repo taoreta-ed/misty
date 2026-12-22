@@ -10,7 +10,7 @@ Cambios de `@misty-ds/web`. Mientras la versión sea `0.x`, un cambio *minor* pu
 - Tipos de TypeScript, `custom-elements.json` y `html-custom-data.json` para el autocompletado del editor.
 
 ### Cambiado
-- El punto de `misty-badge` usa los tokens `--misty-*-icon`: en oscuro se ve más claro. Necesita la versión de `@misty-ds/tokens` que los incluye; con una anterior, el punto de color no se ve.
+- El punto de `misty-badge` usa los tokens `--misty-*-icon`: en oscuro se ve más claro. Si cambiaste `--misty-success-6` (o el de otro estado), en oscuro cambia también `--misty-success-icon`; para el acento, `--misty-accent-4`.
 
 ## 0.3.0
 

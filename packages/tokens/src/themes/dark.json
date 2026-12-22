@@ -98,7 +98,7 @@
       "$description": "Accent-colored text directly on the page backdrop, without glass behind it"
     },
     "icon": {
-      "$value": "{color.iris.4}",
+      "$value": "{accent.4}",
       "$type": "color",
       "$description": "Icons and status dots. Lighter than accent-6, which looks dull on dark glass"
     }

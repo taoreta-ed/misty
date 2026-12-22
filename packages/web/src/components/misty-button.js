@@ -37,7 +37,8 @@ export class MistyButton extends MistyFormControl {
       :host([size='sm']) { --_h: 28px; --_px: var(--misty-space-3); --_fs: var(--misty-font-size-xs); }
       :host([size='lg']) { --_h: 44px; --_px: var(--misty-space-6); --_fs: var(--misty-font-size-lg); }
 
-      .button {
+      /* Plain element selectors, so a subclass can still restyle the button with one. */
+      :is(button, a) {
         position: relative;
         overflow: hidden;
         isolation: isolate;
@@ -66,18 +67,18 @@ export class MistyButton extends MistyFormControl {
       }
 
       /* primary (default) — solid accent, white text */
-      .button {
+      :is(button, a) {
         --_fg: var(--misty-text-on-accent);
         --_bg: var(--misty-accent-6);
         --_bd: transparent;
         --_ripple: color-mix(in srgb, white 28%, transparent);
         --_shadow: var(--misty-elevation-1);
       }
-      :host([variant='primary']) .button:hover:not(.disabled) { --_bg: var(--misty-accent-5); }
-      :host([variant='primary']) .button:active:not(.disabled) { --_bg: var(--misty-accent-7); --_shadow: none; }
+      :host([variant='primary']) :is(button, a):hover:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-accent-5); }
+      :host([variant='primary']) :is(button, a):active:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-accent-7); --_shadow: none; }
 
       /* tinted — translucent accent glass */
-      :host([variant='tinted']) .button {
+      :host([variant='tinted']) :is(button, a) {
         --_fg: var(--misty-accent-text);
         --_bg: var(--misty-accent-light-2);
         --_bd: var(--misty-accent-light-3);
@@ -86,11 +87,11 @@ export class MistyButton extends MistyFormControl {
         -webkit-backdrop-filter: var(--misty-glass-effect-filter);
         backdrop-filter: var(--misty-glass-effect-filter);
       }
-      :host([variant='tinted']) .button:hover:not(.disabled) { --_bg: var(--misty-accent-light-3); --_bd: var(--misty-accent-light-4); }
-      :host([variant='tinted']) .button:active:not(.disabled) { --_bg: var(--misty-accent-light-4); }
+      :host([variant='tinted']) :is(button, a):hover:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-accent-light-3); --_bd: var(--misty-accent-light-4); }
+      :host([variant='tinted']) :is(button, a):active:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-accent-light-4); }
 
       /* glass — neutral frosted */
-      :host([variant='glass']) .button {
+      :host([variant='glass']) :is(button, a) {
         --_fg: var(--misty-text-1);
         --_bg: var(--misty-surface-1);
         --_bd: var(--misty-glass-effect-edge);
@@ -99,26 +100,26 @@ export class MistyButton extends MistyFormControl {
         -webkit-backdrop-filter: var(--misty-glass-effect-filter);
         backdrop-filter: var(--misty-glass-effect-filter);
       }
-      :host([variant='glass']) .button:hover:not(.disabled) { --_bg: var(--misty-surface-3); --_shadow: 0 0 0 1px var(--misty-border-3); }
-      :host([variant='glass']) .button:active:not(.disabled) { --_bg: var(--misty-surface-2); }
+      :host([variant='glass']) :is(button, a):hover:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-surface-3); --_shadow: 0 0 0 1px var(--misty-border-3); }
+      :host([variant='glass']) :is(button, a):active:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-surface-2); }
 
       /* ghost — invisible until hovered */
-      :host([variant='ghost']) .button {
+      :host([variant='ghost']) :is(button, a) {
         --_fg: var(--misty-text-2);
         --_bg: transparent;
         --_bd: transparent;
         --_ripple: var(--misty-fill-3);
         --_shadow: none;
       }
-      :host([variant='ghost']) .button:hover:not(.disabled) { --_fg: var(--misty-text-1); --_bg: var(--misty-fill-2); }
-      :host([variant='ghost']) .button:active:not(.disabled) { --_bg: var(--misty-fill-3); }
+      :host([variant='ghost']) :is(button, a):hover:not(:disabled, [aria-disabled='true']) { --_fg: var(--misty-text-1); --_bg: var(--misty-fill-2); }
+      :host([variant='ghost']) :is(button, a):active:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-fill-3); }
 
-      .button:focus-visible {
+      :is(button, a):focus-visible {
         outline: none;
         box-shadow: var(--_focus-ring);
       }
 
-      .button.disabled {
+      :is(button, a):is(:disabled, [aria-disabled='true']) {
         opacity: 0.45;
         cursor: not-allowed;
         box-shadow: none;
@@ -193,7 +194,7 @@ export class MistyButton extends MistyFormControl {
 
   /** @param {FocusOptions} [options] */
   focus(options) {
-    this.renderRoot.querySelector('.button')?.focus(options);
+    this.renderRoot.querySelector('button, a')?.focus(options);
   }
 
   render() {
@@ -203,7 +204,6 @@ export class MistyButton extends MistyFormControl {
   _renderButton() {
     return html`
       <button
-        class="button ${this.isDisabled ? 'disabled' : ''}"
         part="button"
         type="button"
         ?disabled=${this.isDisabled}
@@ -220,7 +220,6 @@ export class MistyButton extends MistyFormControl {
     const off = this.isDisabled;
     return html`
       <a
-        class="button ${off ? 'disabled' : ''}"
         part="button"
         href=${off ? nothing : this.href}
         target=${this.target ?? nothing}

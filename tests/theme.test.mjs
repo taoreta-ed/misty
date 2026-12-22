@@ -63,6 +63,11 @@ describe('tema · modo oscuro forzado', { concurrency: true }, () => {
     assert.deepEqual([await theme(page), await buttonHidden(page), await saved(page)], ['dark', true, 'light']);
   });
 
+  test('el modo de alto contraste no cuenta como oscuro forzado', async () => {
+    const page = await openLab({ forcedColors: 'active', colorScheme: 'dark', init: save('light') });
+    assert.deepEqual([await theme(page), await buttonHidden(page)], ['light', false]);
+  });
+
   test('si respeta `only light`, la elección «claro» se mantiene', async () => {
     const page = await openLab({ forcedDark: true, colorScheme: 'dark', init: save('light') });
     assert.deepEqual([await theme(page), await buttonHidden(page)], ['light', false]);

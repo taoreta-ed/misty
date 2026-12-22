@@ -39,6 +39,25 @@ for (const engine of Object.keys(ENGINES)) {
       assert.equal(await page.evaluate(() => document.adoptedStyleSheets.length), 0);
     });
 
+    test('con dos fondos, quitar uno deja los colores del otro', async () => {
+      const page = await openLab();
+      await page.evaluate(async () => {
+        const second = Object.assign(document.createElement('misty-backdrop'), { scene: 'grid' });
+        document.body.append(second);
+        await second.updateComplete;
+      });
+      assert.equal(await themeColor(page), '#DAE0E8');
+      await page.evaluate(() => document.querySelector('body > misty-backdrop[scene="grid"]').remove());
+      assert.deepEqual([await pageColor(page), await themeColor(page)], [rgb('#D5D4F4'), '#BCC6EE']);
+    });
+
+    test('cambia de escena con un fundido, salvo con movimiento reducido', async () => {
+      const duration = (page) =>
+        page.evaluate(() => getComputedStyle(document.querySelector('#backdrop').shadowRoot.querySelector('.scene')).transitionDuration);
+      assert.equal(await duration(await openLab({ reducedMotion: 'no-preference' })), '0.32s');
+      assert.equal(await duration(await openLab()), '0s');
+    });
+
     test('`contained` llena su contenedor, sigue su tema y no toca la página', async () => {
       const page = await openLab({ colorScheme: 'dark' });
       const before = await themeColor(page);
