@@ -17,6 +17,7 @@ const DARK_QUERY = '(prefers-color-scheme: dark)';
  * but not images or canvases, which leaves light text on a light backdrop. A page opts out with
  * `color-scheme: only light` (tokens.css does), and the probe tells whether the browser honors it:
  * if not, white comes out dark. The dark theme is then the only readable one.
+ * A light color other than white is just a page color picked in the browser's settings.
  *
  * Samsung Internet is not covered: its own dark mode ignores `color-scheme` and still reports white,
  * so a page cannot tell (checked on version 31).
@@ -32,7 +33,9 @@ function resolveTheme(storageKey) {
   // A browser that does not know the `canvas` color leaves the background transparent. In high contrast
   // mode the system picks that color, which says nothing about the page being darkened.
   const forced =
-    /^rgb\(/.test(canvas) && canvas !== 'rgb(255, 255, 255)' && !matchMedia('(forced-colors: active)').matches;
+    /^rgb\(/.test(canvas) &&
+    canvas.match(/\d+/g).every((channel) => Number(channel) < 128) &&
+    !matchMedia('(forced-colors: active)').matches;
 
   let saved = null;
   try {
@@ -72,7 +75,7 @@ export function themeScript({ storageKey = DEFAULT_KEY } = {}) {
  * @param {(theme: 'light' | 'dark') => void} [options.onChange] - runs after each change
  * @param {(change: () => void) => void} [options.around] - wraps each change, e.g. to keep the
  *   scroll position or to start a view transition. It must call `change()`.
- * @returns {ThemeController}
+ * @returns {Readonly<ThemeController>}
  */
 export function initTheme({ storageKey = DEFAULT_KEY, onChange, around = (change) => change() } = {}) {
   const root = document.documentElement;

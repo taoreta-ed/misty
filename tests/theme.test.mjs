@@ -69,6 +69,19 @@ describe('tema · modo oscuro forzado', { concurrency: true }, () => {
     assert.deepEqual([await theme(page), await buttonHidden(page)], ['light', false]);
   });
 
+  test('un color de página propio y claro no cuenta como oscuro forzado', async () => {
+    const page = await openLab({
+      init: {
+        script: () => {
+          const real = window.getComputedStyle.bind(window);
+          window.getComputedStyle = (el, pseudo) =>
+            el.style?.backgroundColor === 'canvas' ? { backgroundColor: 'rgb(255, 251, 230)' } : real(el, pseudo);
+        },
+      },
+    });
+    assert.deepEqual([await theme(page), await buttonHidden(page)], ['light', false]);
+  });
+
   test('si respeta `only light`, la elección «claro» se mantiene', async () => {
     const page = await openLab({ forcedDark: true, colorScheme: 'dark', init: save('light') });
     assert.deepEqual([await theme(page), await buttonHidden(page)], ['light', false]);

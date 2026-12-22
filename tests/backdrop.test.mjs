@@ -39,6 +39,37 @@ for (const engine of Object.keys(ENGINES)) {
       assert.equal(await page.evaluate(() => document.adoptedStyleSheets.length), 0);
     });
 
+    test('una actualización pendiente al quitarlo no vuelve a teñir la página', async () => {
+      const page = await openLab();
+      const left = await page.evaluate(async () => {
+        const colors = () => document.adoptedStyleSheets.length + document.querySelectorAll('meta[name="theme-color"]').length;
+        const lab = document.getElementById('backdrop');
+        lab.remove();
+        lab.scene = 'pixel';
+        await lab.updateComplete;
+        const changed = colors();
+        const brief = document.body.appendChild(document.createElement('misty-backdrop'));
+        brief.remove();
+        await brief.updateComplete;
+        return [changed, colors()];
+      });
+      assert.deepEqual(left, [0, 0]);
+    });
+
+    test('oculto no tiñe la página, y al mostrarlo vuelve a hacerlo', async () => {
+      const page = await openLab();
+      const waitForColor = (color) =>
+        page.waitForFunction(
+          (expected) => (document.querySelector('meta[name="theme-color"]')?.content ?? '') === expected,
+          color,
+          { timeout: 3000 },
+        );
+      await page.evaluate(() => (document.getElementById('backdrop').hidden = true));
+      await waitForColor('');
+      await page.evaluate(() => (document.getElementById('backdrop').hidden = false));
+      await waitForColor('#BCC6EE');
+    });
+
     test('con dos fondos, quitar uno deja los colores del otro', async () => {
       const page = await openLab();
       await page.evaluate(async () => {

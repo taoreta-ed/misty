@@ -273,12 +273,15 @@ export class MistyBackdrop extends LitElement {
     this._theme = 'light';
   }
 
+  /** Only a visible backdrop colors the page. An update can still arrive after the element is removed. */
   _syncPage() {
-    if (this.contained) pageColor.release(this);
+    if (this.contained || !this.isConnected || !this.clientHeight) pageColor.release(this);
     else pageColor.set(this, EDGES[this._scene][this._theme]);
   }
 
   _onResize() {
+    // Hiding the element or showing it again also changes its size.
+    if (!this.clientHeight || !pageColor.owners.has(this)) this._syncPage();
     clearTimeout(this._resizeTimer);
     // While the window is being resized the last painting stays; a new one is only urgent when the
     // current scene has none yet, e.g. a thumbnail in a menu that has just opened.
