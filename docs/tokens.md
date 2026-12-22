@@ -203,10 +203,12 @@ Opciones: `storageKey` (por defecto `misty-theme`), `onChange(theme)` y `around(
 Para evitar el parpadeo, el tema se fija antes del primer pintado con un script en el `<head>`. `themeScript({ storageKey })` devuelve su código; insértalo al compilar o en el servidor, con la misma `storageKey`. El laboratorio lo hace con un plugin de Vite de pocas líneas (`apps/lab/vite.config.js`).
 
 #### Navegadores que oscurecen la página
-Algunos navegadores, como Samsung Internet, pueden oscurecer por su cuenta una página clara. Cambian el color del texto y del cristal, pero no el de las imágenes ni el de un `<canvas>`, y el texto claro acaba sobre un fondo claro. Hay dos defensas:
+Algunos navegadores pueden oscurecer por su cuenta una página clara. Cambian el color del texto y del cristal, pero no el de las imágenes ni el de un `<canvas>`, y el texto claro acaba sobre un fondo claro. Hay dos defensas:
 
 1. El tema claro declara `color-scheme: only light`, con lo que pide al navegador que no lo toque.
-2. Si el navegador no lo respeta, `initTheme()` y `themeScript()` lo detectan y usan el tema oscuro, que sigue siendo legible. La elección guardada no se borra, pero `forced` vale `true` y conviene ocultar el botón de tema.
+2. Si Chrome u otro navegador basado en Chromium la oscurece de todos modos, `initTheme()` y `themeScript()` lo detectan y usan el tema oscuro, que sigue siendo legible. La elección guardada no se borra, pero `forced` vale `true` y conviene ocultar el botón de tema. Está comprobado en una simulación, no en un teléfono.
+
+**Limitación conocida: Samsung Internet.** Con su modo oscuro activado, ninguna de las dos funciona. Ignora `color-scheme` y repinta la página sin que esta pueda saberlo: los colores calculados y `prefers-color-scheme` siguen informando de una página y un sistema claros, y `forced` vale `false`. Comprobado en la versión 31. Quien visita la página puede desactivar en ese navegador el modo oscuro forzado para el contenido web, o abrirla en otro. Con el navegador en claro se ve bien.
 
 ### Fondos
 Los seis fondos del laboratorio se publican como [`<misty-backdrop>`](components.md#backdrop-misty-backdrop) y tienen versión clara y oscura. Los degradados están en `packages/web/src/components/misty-backdrop.js`. *Milky Way* y *8-bit Day / Night* los dibuja `packages/web/src/backdrop/painted-sky.js` en un `<canvas>`, con semilla fija. Son estáticos: animar algo detrás del cristal obligaría a recalcular el desenfoque de todos los paneles en cada fotograma. Si cambias sus colores, actualiza en `check-contrast.mjs` el punto más brillante del fondo nocturno o el más oscuro del diurno, y en el componente los colores de sus bordes (`EDGES`).

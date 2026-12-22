@@ -3,7 +3,7 @@ import { after, before } from 'node:test';
 import { chromium, webkit } from 'playwright';
 import { serveDist } from '../scripts/serve-dist.mjs';
 
-/** Chromium stands for Chrome, Edge and Samsung Internet; WebKit, for Safari. */
+/** Chromium stands for Chrome and Edge; WebKit, for Safari. Neither reproduces Samsung Internet's dark mode. */
 export const ENGINES = { chromium, webkit };
 
 export const rgb = (hex) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;

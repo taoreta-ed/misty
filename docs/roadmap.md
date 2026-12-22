@@ -73,4 +73,4 @@ Notas surgidas al usar Misty en otro sitio y comentarios recibidos. Lo marcado s
 - [x] **Tipos y autocompletado**: `.d.ts`, `custom-elements.json` y datos para VS Code, generados al publicar.
 - [x] **`CHANGELOG.md` en cada paquete**.
 - [x] **Franjas blancas en el móvil (iOS)**: Safari recorta el fondo detrás de sus barras, así que la página toma ahí el color del borde más cercano de la escena. Comprobado en un iPhone; ver [testing.md](testing.md#registro).
-- [ ] **Texto ilegible en Samsung Internet**: el navegador oscurecía la página clara por su cuenta; ahora se detecta y se usa el tema oscuro. Falta comprobarlo en un Samsung.
+- [x] **Texto ilegible en Samsung Internet**: descartado. Con su modo oscuro activado, el navegador repinta la página y no permite evitarlo ni detectarlo; no se adaptarán los componentes. Ver [tokens.md](tokens.md#navegadores-que-oscurecen-la-página).

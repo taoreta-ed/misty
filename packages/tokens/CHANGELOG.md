@@ -5,7 +5,7 @@ Cambios de `@misty-ds/tokens`. Mientras la versión sea `0.x`, un cambio *minor*
 ## Sin publicar
 
 ### Añadido
-- `@misty-ds/tokens/theme`: `initTheme()` y `themeScript()` para seguir al sistema, guardar la elección y evitar el parpadeo al cargar. Detecta los navegadores que oscurecen la página por su cuenta, como Samsung Internet, y usa entonces el tema oscuro.
+- `@misty-ds/tokens/theme`: `initTheme()` y `themeScript()` para seguir al sistema, guardar la elección y evitar el parpadeo al cargar. Si detecta que Chromium oscurece la página por su cuenta, usa el tema oscuro. El modo oscuro de Samsung Internet no se puede detectar.
 - `--misty-accent-text-on-backdrop`: texto de acento directamente sobre el fondo, sin cristal detrás.
 - `--misty-accent-icon`, `--misty-success-icon`, `--misty-warning-icon`, `--misty-danger-icon` y `--misty-info-icon`: íconos y puntos de estado. En oscuro son más claros que el paso 6.
 - Tipos de TypeScript.

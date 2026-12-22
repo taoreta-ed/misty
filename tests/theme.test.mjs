@@ -48,7 +48,8 @@ for (const engine of Object.keys(ENGINES)) {
   });
 }
 
-// Samsung Internet: el navegador oscurece la página clara por su cuenta. Solo Chromium permite simularlo.
+// Chromium puede oscurecer una página clara por su cuenta. El modo oscuro de Samsung Internet es otro: no se
+// puede simular ni detectar (ver docs/tokens.md).
 describe('tema · modo oscuro forzado', { concurrency: true }, () => {
   const openLab = useLab('chromium');
   const buttonHidden = (page) => page.evaluate(() => document.getElementById('theme-toggle').hidden);

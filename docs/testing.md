@@ -12,11 +12,11 @@ Qué se comprueba, cómo y cuándo. Las automáticas cubren el comportamiento; l
 
 ## 1. Automáticas: `pnpm test`
 
-Prueban el laboratorio ya compilado, así que ejecuta antes `pnpm build` (que también verifica el contraste). Usan Playwright con dos motores: Chromium (Chrome, Edge, Samsung Internet) y WebKit (Safari). La primera vez, instálalos con `pnpm exec playwright install chromium webkit`.
+Prueban el laboratorio ya compilado, así que ejecuta antes `pnpm build` (que también verifica el contraste). Usan Playwright con dos motores: Chromium (Chrome, Edge) y WebKit (Safari). La primera vez, instálalos con `pnpm exec playwright install chromium webkit`. Samsung Internet también usa Chromium, pero su modo oscuro es propio y no se puede simular.
 
 | Archivo | Qué asegura |
 | :--- | :--- |
-| `tests/theme.test.mjs` | El tema sigue al sistema, guarda la elección, no parpadea al cargar y pasa a oscuro si el navegador oscurece la página por su cuenta |
+| `tests/theme.test.mjs` | El tema sigue al sistema, guarda la elección, no parpadea al cargar y pasa a oscuro si Chromium oscurece la página por su cuenta |
 | `tests/backdrop.test.mjs` | El fondo cubre la ventana, da color a la página y a las barras, y `contained` no afecta al resto |
 | `tests/components.test.mjs` | `misty-button` como botón y como enlace (teclado, deshabilitado, formularios), que se pueda personalizar desde fuera como antes, y badges siempre en mayúsculas |
 | `tests/packages.test.mjs` | Lo que se publicaría en npm: contenido de los paquetes y tipos en un proyecto TypeScript estricto |
@@ -39,7 +39,7 @@ Para ejecutar solo una parte: `node --test tests/theme.test.mjs`.
 | 2 | Bajar hasta la mitad y hasta el final | La franja de arriba sigue el color del borde superior del fondo, y la de abajo el del inferior. En iOS puede notarse una unión suave |
 | 3 | Repetir 1 y 2 en **8-bit** y **Geometric Grid** | Lo mismo; son las escenas donde más se nota |
 | 4 | Repetir en el otro tema | Lo mismo, y todo el texto legible |
-| 5 | Con el modo oscuro del teléfono activado, abrir en una pestaña privada | Tema nocturno completo; nunca texto claro sobre fondo claro |
+| 5 | Con el modo oscuro del teléfono activado, abrir en una pestaña privada | Tema nocturno completo; nunca texto claro sobre fondo claro. Excepción: [Samsung Internet](tokens.md#navegadores-que-oscurecen-la-página) |
 | 6 | Girar el teléfono | Nada queda tapado por la cámara ni por las barras |
 
 Si algo falla, añade `?diagnostico` a la dirección y haz una captura: muestra lo que informa el navegador (tema, tamaños, zona segura, versión) y qué colores repinta por su cuenta.
@@ -50,4 +50,6 @@ Si algo falla, añade `?diagnostico` a la dirección y haz una captura: muestra 
 | :--- | :--- | :--- |
 | 2026-12-22 | iPhone, Safari 27.3 | Sin franjas blancas. En 8-bit, los colores de las barras no correspondían a su borde; corregido en `6f31296` |
 | 2026-12-22 | iPhone, Safari 27.3, con `6f31296` | Pasos 2 a 4 correctos en Milky Way, 8-bit y Geometric Grid, en ambos temas. En Milky Way se nota la unión con las barras. Sin capturas de los pasos 5 y 6 |
-| Pendiente | Samsung Internet | Falta probar, sobre todo el paso 5 |
+| 2026-12-22 | Samsung Internet 31, modo oscuro | Falla el paso 5: el navegador repinta la página y no se puede detectar. [Limitación conocida](tokens.md#navegadores-que-oscurecen-la-página) |
+| 2026-12-22 | Samsung Internet, en claro | Se ve bien, según quien lo probó; sin capturas |
+| 2026-12-22 | Android, Chrome en oscuro | Tema nocturno correcto y legible en la bienvenida. Sin capturas del resto |

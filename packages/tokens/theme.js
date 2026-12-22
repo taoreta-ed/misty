@@ -13,11 +13,13 @@ const DARK_QUERY = '(prefers-color-scheme: dark)';
  * Self-contained on purpose: `themeScript()` turns it into text, so it cannot use anything from
  * this module.
  *
- * `forced`: some browsers (Samsung Internet, for one) can darken light pages on their own. They
- * recolor text and surfaces but not images or canvases, which leaves light text on a light
- * backdrop. A page opts out with `color-scheme: only light` (tokens.css does), and the probe tells
- * whether the browser honors it: if not, white comes out dark. The dark theme is then the only
- * readable one.
+ * `forced`: Chromium browsers can darken light pages on their own. They recolor text and surfaces
+ * but not images or canvases, which leaves light text on a light backdrop. A page opts out with
+ * `color-scheme: only light` (tokens.css does), and the probe tells whether the browser honors it:
+ * if not, white comes out dark. The dark theme is then the only readable one.
+ *
+ * Samsung Internet is not covered: its own dark mode ignores `color-scheme` and still reports white,
+ * so a page cannot tell (checked on version 31).
  * @param {string} storageKey
  * @returns {{ theme: 'light' | 'dark', forced: boolean }}
  */
