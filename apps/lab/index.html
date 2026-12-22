@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title data-i18n="meta.title">Misty: sistema de diseño de cristal esmerilado</title>
     <meta
       name="description"
@@ -20,15 +21,11 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <script>
-      // Runs before first paint so the page never flashes the wrong theme or language.
-      // Kept in sync with src/theme.js and src/i18n.js.
+      // Runs before first paint so the page never flashes the wrong language. Kept in sync with
+      // src/i18n.js. The theme has its own script, added by vite.config.js.
       (() => {
         const root = document.documentElement;
         const read = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
-
-        const theme = read('misty-lab-theme');
-        const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        root.dataset.theme = theme === 'dark' || theme === 'light' ? theme : system;
 
         const known = (value) => (value === 'es' || value === 'en' ? value : null);
         root.lang =

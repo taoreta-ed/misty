@@ -23,12 +23,13 @@ StyleDictionary.registerFormat({
   name: 'misty/theme',
   format: async (args) => {
     const css = await StyleDictionary.hooks.formats['css/variables'](args);
-    // `color-scheme` themes native UI: range inputs, color pickers, scrollbars.
+    // `color-scheme` themes native UI: range inputs, color pickers, scrollbars. `only` asks browsers
+    // that darken light pages by themselves not to: they would recolor the glass but not the backdrop.
     return css.replace('{\n', `{\n  color-scheme: ${args.options.colorScheme};\n`);
   },
 });
 
-const themeConfig = ({ name, selector, cssFile, jsonFile, filter, ...sources }) => ({
+const themeConfig = ({ name, colorScheme, selector, cssFile, jsonFile, filter, ...sources }) => ({
   ...sources,
   usesDtcg: true,
   // The dark block intentionally keeps var() references to palette tokens that only the
@@ -44,7 +45,7 @@ const themeConfig = ({ name, selector, cssFile, jsonFile, filter, ...sources }) 
           destination: cssFile,
           format: 'misty/theme',
           filter,
-          options: { outputReferences: true, selector, colorScheme: name },
+          options: { outputReferences: true, selector, colorScheme },
         },
       ],
     },
@@ -61,6 +62,7 @@ const themeConfig = ({ name, selector, cssFile, jsonFile, filter, ...sources }) 
 const light = new StyleDictionary(
   themeConfig({
     name: 'light',
+    colorScheme: 'only light',
     source: BASE,
     selector: ':root, [data-theme="light"]',
     cssFile: 'css/tokens.css',
@@ -71,6 +73,7 @@ const light = new StyleDictionary(
 const dark = new StyleDictionary(
   themeConfig({
     name: 'dark',
+    colorScheme: 'dark',
     include: BASE,
     source: ['src/themes/dark.json'],
     selector: '[data-theme="dark"]',

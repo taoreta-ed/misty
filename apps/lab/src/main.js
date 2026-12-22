@@ -13,7 +13,7 @@ import { keepPlace } from './keep-place.js';
 import { initNav, initSceneMenu } from './nav.js';
 import { initPaintedSky } from './painted-sky.js';
 import { initPanel } from './panel.js';
-import { initTheme } from './theme.js';
+import { initThemeButton } from './theme.js';
 import { initTints } from './tints.js';
 
 const RAMPS = ['iris', 'gray', 'blue', 'green', 'orange', 'red'];
@@ -119,7 +119,7 @@ const calibrator = initCalibrator({
   onAccentChange: () => requestAnimationFrame(renderRamps),
 });
 initGlassWindow();
-initTheme({
+initThemeButton({
   around: keepPlace,
   onChange(next) {
     scenes.setTheme(next);

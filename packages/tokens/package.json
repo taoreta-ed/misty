@@ -29,11 +29,13 @@
     "./json": "./dist/json/tokens.json",
     "./json/dark": "./dist/json/tokens.dark.json",
     "./palette": "./lib/palette.mjs",
+    "./theme": "./theme.js",
     "./fonts": "./fonts.css"
   },
   "files": [
     "dist",
     "lib",
+    "theme.js",
     "fonts.css",
     "README.md"
   ],
