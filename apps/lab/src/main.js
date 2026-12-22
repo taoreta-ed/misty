@@ -3,7 +3,6 @@ import '@misty-ds/tokens/fonts';
 import '@misty-ds/web';
 import '@misty-ds/web/backdrop';
 import { version } from '@misty-ds/web/package.json';
-import './scenes.css';
 import './site.css';
 import './lab.css';
 import { initCalibrator, PALETTE_STEPS } from './calibrator.js';

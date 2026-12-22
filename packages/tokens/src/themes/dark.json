@@ -91,6 +91,16 @@
       "$value": "{color.iris.3}",
       "$type": "color",
       "$description": "Accent-colored text on dark/tinted backgrounds"
+    },
+    "text-on-backdrop": {
+      "$value": "{color.iris.3}",
+      "$type": "color",
+      "$description": "Accent-colored text directly on the page backdrop, without glass behind it"
+    },
+    "icon": {
+      "$value": "{color.iris.4}",
+      "$type": "color",
+      "$description": "Icons and status dots. Lighter than accent-6, which looks dull on dark glass"
     }
   },
   "focus-ring": {
@@ -114,6 +124,10 @@
       "4": {
         "$value": "color-mix(in srgb, {success.6} 44%, transparent)"
       }
+    },
+    "icon": {
+      "$value": "{color.green.4}",
+      "$type": "color"
     }
   },
   "warning": {
@@ -134,6 +148,10 @@
       "4": {
         "$value": "color-mix(in srgb, {warning.6} 44%, transparent)"
       }
+    },
+    "icon": {
+      "$value": "{color.orange.4}",
+      "$type": "color"
     }
   },
   "danger": {
@@ -154,6 +172,10 @@
       "4": {
         "$value": "color-mix(in srgb, {danger.6} 44%, transparent)"
       }
+    },
+    "icon": {
+      "$value": "{color.red.4}",
+      "$type": "color"
     }
   },
   "info": {
@@ -174,6 +196,10 @@
       "4": {
         "$value": "color-mix(in srgb, {info.6} 44%, transparent)"
       }
+    },
+    "icon": {
+      "$value": "{color.blue.4}",
+      "$type": "color"
     }
   }
 }

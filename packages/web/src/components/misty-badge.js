@@ -44,11 +44,11 @@ export class MistyBadge extends LitElement {
         backdrop-filter: var(--misty-glass-effect-filter);
       }
 
-      :host([variant='accent']) { --_fg: var(--misty-accent-text); --_bg: var(--misty-accent-light-2); --_bd: var(--misty-accent-light-4); --_dot: var(--misty-accent-6); }
-      :host([variant='success']) { --_fg: var(--misty-success-text); --_bg: var(--misty-success-light-2); --_bd: var(--misty-success-light-4); --_dot: var(--misty-success-6); }
-      :host([variant='warning']) { --_fg: var(--misty-warning-text); --_bg: var(--misty-warning-light-2); --_bd: var(--misty-warning-light-4); --_dot: var(--misty-warning-6); }
-      :host([variant='danger']) { --_fg: var(--misty-danger-text); --_bg: var(--misty-danger-light-2); --_bd: var(--misty-danger-light-4); --_dot: var(--misty-danger-6); }
-      :host([variant='info']) { --_fg: var(--misty-info-text); --_bg: var(--misty-info-light-2); --_bd: var(--misty-info-light-4); --_dot: var(--misty-info-6); }
+      :host([variant='accent']) { --_fg: var(--misty-accent-text); --_bg: var(--misty-accent-light-2); --_bd: var(--misty-accent-light-4); --_dot: var(--misty-accent-icon); }
+      :host([variant='success']) { --_fg: var(--misty-success-text); --_bg: var(--misty-success-light-2); --_bd: var(--misty-success-light-4); --_dot: var(--misty-success-icon); }
+      :host([variant='warning']) { --_fg: var(--misty-warning-text); --_bg: var(--misty-warning-light-2); --_bd: var(--misty-warning-light-4); --_dot: var(--misty-warning-icon); }
+      :host([variant='danger']) { --_fg: var(--misty-danger-text); --_bg: var(--misty-danger-light-2); --_bd: var(--misty-danger-light-4); --_dot: var(--misty-danger-icon); }
+      :host([variant='info']) { --_fg: var(--misty-info-text); --_bg: var(--misty-info-light-2); --_bd: var(--misty-info-light-4); --_dot: var(--misty-info-icon); }
 
       .dot {
         width: 5px;

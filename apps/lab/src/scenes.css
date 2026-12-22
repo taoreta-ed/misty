@@ -1,3 +1,0 @@
-/* Links and tags directly on the backdrop have no glass to lighten what is behind them, so by day
-   they take a darker step of the accent. */
-[data-theme="light"] .on-sky { --misty-accent-text: var(--misty-accent-9); }

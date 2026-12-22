@@ -33,6 +33,8 @@ function parseGlass(value) {
 /**
  * `bare` lists text levels that also sit directly on the backdrop, without glass
  * (section titles, tags and links in the lab). Night scenes must stay dark enough for them, and day scenes light enough.
+ * `icons` also checks the icon colors. Only the dark theme does: by day, green and orange dots stay near
+ * 2:1 on purpose, because they always sit next to a text that says the same.
  * `wordmark` is the color of the large name in the lab's welcome screen, which glass layers cover. It
  * is tested as if it were solid, the worst case: the page draws the name slightly transparent.
  */
@@ -40,7 +42,7 @@ const THEMES = [
   {
     name: 'light',
     tokens: await loadTokens('tokens.json'),
-    bare: ['Text1', 'Text2', 'Accent9'],
+    bare: ['Text1', 'Text2', 'AccentTextOnBackdrop'],
     wordmark: 'Accent9',
     backdrops: {
       white: '#FFFFFF',
@@ -57,7 +59,8 @@ const THEMES = [
   {
     name: 'dark',
     tokens: await loadTokens('tokens.dark.json'),
-    bare: ['Text1', 'Text2', 'AccentText'],
+    bare: ['Text1', 'Text2', 'AccentTextOnBackdrop'],
+    icons: true,
     wordmark: 'Accent2',
     backdrops: {
       black: '#000000',
@@ -99,6 +102,10 @@ const BADGES = [
 const BADGE_SURFACES = ['Surface1', 'Surface2', 'Surface3'];
 const BADGE_MIN = 4.5;
 
+/** Icon colors, alone on the glass and on their own badge tint. WCAG asks 3:1 for graphics. */
+const ICONS = ['Accent', 'Success', 'Warning', 'Danger', 'Info'];
+const ICON_MIN = 3;
+
 /** e.g. "color-mix(in srgb, #5b5ce6 14%, transparent)" → { rgb, alpha } */
 const parseTint = (name, value) => {
   const m = value.match(/^color-mix\(in srgb, (#[0-9a-f]{6}) ([\d.]+)%, transparent\)$/i);
@@ -108,7 +115,7 @@ const parseTint = (name, value) => {
 
 let totalFailures = 0;
 
-for (const { name: theme, tokens, backdrops, bare, wordmark } of THEMES) {
+for (const { name: theme, tokens, backdrops, bare, icons, wordmark } of THEMES) {
   let checks = 0;
   let failures = 0;
   let worst = { ratio: Infinity };
@@ -140,6 +147,13 @@ for (const { name: theme, tokens, backdrops, bare, wordmark } of THEMES) {
       for (const { text, tint: tintName } of BADGES) {
         const tint = parseTint(tintName, tokens[tintName]);
         check(`${text} (badge)`, hexToRgb(tokens[text]), composite(tint.rgb, tint.alpha, glass), BADGE_MIN, where);
+      }
+      if (!icons) continue;
+      for (const name of ICONS) {
+        const icon = hexToRgb(tokens[`${name}Icon`]);
+        const tint = parseTint(`${name}Light2`, tokens[`${name}Light2`]);
+        check(`${name}Icon`, icon, glass, ICON_MIN, where);
+        check(`${name}Icon (badge)`, icon, composite(tint.rgb, tint.alpha, glass), ICON_MIN, where);
       }
     }
   }

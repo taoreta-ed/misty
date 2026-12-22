@@ -151,6 +151,16 @@
       "$value": "{color.iris.8}",
       "$type": "color",
       "$description": "Accent-colored text on light/tinted backgrounds"
+    },
+    "text-on-backdrop": {
+      "$value": "{color.iris.9}",
+      "$type": "color",
+      "$description": "Accent-colored text directly on the page backdrop, without glass behind it"
+    },
+    "icon": {
+      "$value": "{color.iris.6}",
+      "$type": "color",
+      "$description": "Icons and status dots"
     }
   },
   "focus-ring": {
@@ -178,6 +188,10 @@
       "4": {
         "$value": "color-mix(in srgb, {success.6} 32%, transparent)"
       }
+    },
+    "icon": {
+      "$value": "{color.green.6}",
+      "$type": "color"
     }
   },
   "warning": {
@@ -202,6 +216,10 @@
       "4": {
         "$value": "color-mix(in srgb, {warning.6} 32%, transparent)"
       }
+    },
+    "icon": {
+      "$value": "{color.orange.6}",
+      "$type": "color"
     }
   },
   "danger": {
@@ -226,6 +244,10 @@
       "4": {
         "$value": "color-mix(in srgb, {danger.6} 32%, transparent)"
       }
+    },
+    "icon": {
+      "$value": "{color.red.6}",
+      "$type": "color"
     }
   },
   "info": {
@@ -250,6 +272,10 @@
       "4": {
         "$value": "color-mix(in srgb, {info.6} 32%, transparent)"
       }
+    },
+    "icon": {
+      "$value": "{color.blue.6}",
+      "$type": "color"
     }
   }
 }

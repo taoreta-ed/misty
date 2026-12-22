@@ -49,6 +49,9 @@ code {
   text-underline-offset: 3px;
 }
 
+/* Links and tags directly on the backdrop, without glass behind them */
+.on-sky { --misty-accent-text: var(--misty-accent-text-on-backdrop); }
+
 :is(a, button, input, .lab):focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px var(--misty-focus-ring);
