@@ -21,7 +21,7 @@ import '@misty-ds/tokens/fonts'; // Figtree + JetBrains Mono (opcional)
 
 ## Modo oscuro
 
-Requiere una versión posterior a la `0.2.0`, igual que `@misty-ds/tokens/json/dark`.
+Disponible desde la `0.3.0`, igual que `@misty-ds/tokens/json/dark`.
 
 ```html
 <html data-theme="dark">

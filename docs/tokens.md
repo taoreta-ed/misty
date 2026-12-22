@@ -150,7 +150,7 @@ Notas:
 
 ## 7. Modo oscuro
 
-> Requiere una versión de `@misty-ds/tokens` posterior a la `0.2.0`.
+> Disponible desde `@misty-ds/tokens` `0.3.0`.
 
 El tema claro se emite bajo `:root, [data-theme="light"]` y el oscuro bajo `[data-theme="dark"]`, ambos en el mismo `tokens.css`. `src/themes/dark.json` contiene solo lo que cambia; los componentes son los mismos. Los demás parámetros del cristal (opacidad, anidado, desenfoque, saturación y contorno) son comunes a ambos temas.
 

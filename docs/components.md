@@ -65,7 +65,7 @@ Teclado: `Space`.
 
 Ambos comparten la clase base `MistyCheckable`. La etiqueta puede ir en `label` o como contenido del elemento, y `toggle()` cambia el estado como si el usuario hubiera hecho clic (emite `input` y `change`).
 
-Con `required` y sin marcar, reportan `valueMissing` en su `validity`. El mensaje es el nativo del navegador, en su idioma. Para usar otro texto, indícalo en `missing-message` (propiedad `missingMessage`; requiere una versión posterior a la `0.2.0`):
+Con `required` y sin marcar, reportan `valueMissing` en su `validity`. El mensaje es el nativo del navegador, en su idioma. Para usar otro texto, indícalo en `missing-message` (propiedad `missingMessage`; desde la `0.3.0`):
 
 ```html
 <misty-checkbox label="Acepto los términos" required missing-message="Acepta los términos para continuar."></misty-checkbox>

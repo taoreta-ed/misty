@@ -25,8 +25,8 @@
 
 ---
 
-## Cambios posteriores a la 0.2.0
-Ya están en `main` y en la demo, pero no en la `0.2.0` de npm. Al publicar la siguiente versión, indica aquí su número.
+## v0.3.0 — Modo oscuro y cristal recalibrado
+Cambios respecto a la `0.2.0`:
 
 - **Modo oscuro**: bloque `[data-theme="dark"]` en `@misty-ds/tokens/css` y nuevo export `@misty-ds/tokens/json/dark`.
 - **Cristal recalibrado** (cambia el aspecto de las aplicaciones existentes): `glass.opacity` 0.5 → 0.55, `glass.nested` 0.5 → 0.9, `glass.saturate` 145 % → 160 % y `glass.outline` 1 → 0.

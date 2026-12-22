@@ -131,7 +131,7 @@ import '@misty-ds/web';          // registers <misty-surface>, <misty-button>, â
 
 Light is the default theme. For dark, set `data-theme="dark"` on `<html>` or on any container ([details](docs/tokens.md#7-modo-oscuro)).
 
-> Dark mode and the `missing-message` attribute require a version later than `0.2.0`. Until one is published, link the local monorepo. Full list in the [roadmap](docs/roadmap.md#cambios-posteriores-a-la-020) (in Spanish).
+> Dark mode and the `missing-message` attribute are available since `0.3.0`. Full list of changes in the [roadmap](docs/roadmap.md#v030--modo-oscuro-y-cristal-recalibrado) (in Spanish).
 
 To try changes without publishing, link the local monorepo from the other project (run `pnpm tokens:build` here first):
 
