@@ -11,51 +11,18 @@
 // ve al compartir el enlace (apps/lab/public/og.png): haz otro `pnpm build` si quieres verla en dist.
 
 import { chromium } from 'playwright';
-import { createServer } from 'node:http';
-import { mkdir, readFile } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { serveDist } from './serve-dist.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const DIST = join(ROOT, 'apps/lab/dist');
 const OUT = join(ROOT, 'docs/images');
 const OG_IMAGE = join(ROOT, 'apps/lab/public/og.png');
 const SCENES = ['sky', 'meadow', 'grid', 'neutral', 'milkyway', 'pixel'];
 const THEMES = ['light', 'dark'];
 const SECTION_MARGIN = 24;
 const VIEWPORT = { width: 1440, height: 900 };
-
-const MIME = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript',
-  '.css': 'text/css',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.woff2': 'font/woff2',
-  '.json': 'application/json',
-};
-
-/** Servidor estático mínimo para apps/lab/dist, así no hace falta otra terminal. */
-async function serveDist() {
-  try {
-    await readFile(join(DIST, 'index.html'));
-  } catch {
-    throw new Error('No existe apps/lab/dist: ejecuta `pnpm build` primero.');
-  }
-  const server = createServer(async (req, res) => {
-    const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
-    const file = join(DIST, path.endsWith('/') ? `${path}index.html` : path);
-    try {
-      const body = await readFile(file);
-      res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' });
-      res.end(body);
-    } catch {
-      res.writeHead(404).end('Not found');
-    }
-  });
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  return { url: `http://127.0.0.1:${server.address().port}/`, close: () => server.close() };
-}
 
 const server = process.env.LAB_URL ? null : await serveDist();
 const baseUrl = process.env.LAB_URL ?? server.url;

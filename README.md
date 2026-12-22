@@ -109,11 +109,14 @@ pnpm tokens:check
 # Build completo: tokens + contraste + laboratorio
 pnpm build
 
+# Pruebas automáticas (después de pnpm build)
+pnpm test
+
 # Regenerar las capturas de docs/images/ y la imagen para compartir (después de pnpm build)
 pnpm screenshots
 ```
 
-Las capturas usan Playwright. La primera vez, instala su navegador con `pnpm exec playwright install chromium`.
+Las pruebas y las capturas usan Playwright. La primera vez, instala sus navegadores con `pnpm exec playwright install chromium webkit`.
 
 ---
 
@@ -148,6 +151,7 @@ Los paquetes `@misty-ds/tokens` y `@misty-ds/web` se publican en npm bajo la org
 ```bash
 pnpm version:packages minor   # o patch; sube la versión de ambos paquetes
 # En los dos CHANGELOG.md, cambia «Sin publicar» por la nueva versión
+pnpm build && pnpm test       # pruebas automáticas
 pnpm release:check            # build + contraste + simulación de lo que se publicaría
 git commit -am "release: v0.3.0"   # antes de publicar: pnpm exige un árbol de git limpio
 pnpm release                  # publica en npm (requiere `npm login`)
@@ -169,6 +173,7 @@ misty/
 │   └── web/        # Web Components con Lit, form-associated (@misty-ds/web)
 ├── apps/
 │   └── lab/        # Página de inicio y laboratorio visual interactivo en Vite (@misty-ds/lab)
+├── tests/          # Pruebas automáticas (Playwright)
 ├── scripts/        # Capturas automáticas del laboratorio (Playwright)
 └── docs/           # Documentación viva del sistema de diseño (docs-as-code)
 ```
@@ -181,6 +186,7 @@ misty/
 - [Arquitectura Agnóstica](docs/architecture.md) — Cómo se separan tokens, especificaciones y adaptadores (Web y futuro soporte para Rust).
 - [Design Tokens](docs/tokens.md) — Paletas de 10 pasos, capas semánticas translúcidas, parámetros del cristal y flujo de calibración.
 - [Especificación de Componentes](docs/components.md) — Anatomía, variantes, estados y contratos de accesibilidad de los componentes base.
+- [Pruebas](docs/testing.md) — Pruebas automáticas, comparación visual y lista para teléfonos.
 - [Roadmap](docs/roadmap.md) — Plan por fases (tipografías, generador de fondos y target nativo en Rust).
 
 ---

@@ -1,0 +1,52 @@
+# Pruebas
+
+Qué se comprueba, cómo y cuándo. Las automáticas cubren el comportamiento; las de teléfono, lo que ningún navegador de escritorio reproduce.
+
+| Cuándo | Qué ejecutar |
+| :--- | :--- |
+| Antes de integrar un cambio en `main` | `pnpm build && pnpm test` |
+| Si el cambio se ve | Además, `pnpm screenshots` y revisar `git diff` ([comparación visual](#2-comparación-visual)) |
+| Si toca el fondo, el tema o la barra superior | Además, la [lista de teléfonos](#3-en-teléfonos) |
+
+---
+
+## 1. Automáticas: `pnpm test`
+
+Prueban el laboratorio ya compilado, así que ejecuta antes `pnpm build` (que también verifica el contraste). Usan Playwright con dos motores: Chromium (Chrome, Edge, Samsung Internet) y WebKit (Safari). La primera vez, instálalos con `pnpm exec playwright install chromium webkit`.
+
+| Archivo | Qué asegura |
+| :--- | :--- |
+| `tests/theme.test.mjs` | El tema sigue al sistema, guarda la elección, no parpadea al cargar y pasa a oscuro si el navegador oscurece la página por su cuenta |
+| `tests/backdrop.test.mjs` | El fondo cubre la ventana, da color a la página y a las barras, y `contained` no afecta al resto |
+| `tests/components.test.mjs` | `misty-button` como botón y como enlace (teclado, deshabilitado, formularios) y badges siempre en mayúsculas |
+| `tests/packages.test.mjs` | Lo que se publicaría en npm: contenido de los paquetes y tipos en un proyecto TypeScript estricto |
+
+Para ejecutar solo una parte: `node --test tests/theme.test.mjs`.
+
+**Un fallo encontrado a mano se convierte en prueba.** Si algo se rompe en un navegador y se puede simular, añade el caso aquí junto con el arreglo.
+
+## 2. Comparación visual
+
+`pnpm screenshots` vuelve a generar las imágenes de `docs/images/`. Son deterministas: en la misma máquina, si nada cambió, `git status` no muestra ninguna. Si aparece una que no esperabas, el cambio afectó a algo más. Entre sistemas operativos pueden variar por el suavizado del texto.
+
+## 3. En teléfonos
+
+`pnpm --filter @misty-ds/lab exec vite preview --host` sirve el laboratorio compilado en la red local; abre en el teléfono la dirección *Network* que muestra. Si el teléfono no está en tu red, usa la demo desplegada.
+
+| # | Paso | Qué debe verse |
+| :--- | :--- | :--- |
+| 1 | Abrir la página sin tocarla | Ninguna franja blanca o negra junto a las barras del navegador |
+| 2 | Bajar hasta la mitad y hasta el final | La franja de arriba sigue el color del borde superior del fondo, y la de abajo el del inferior. En iOS puede notarse una unión suave |
+| 3 | Repetir 1 y 2 en **8-bit** y **Geometric Grid** | Lo mismo; son las escenas donde más se nota |
+| 4 | Repetir en el otro tema | Lo mismo, y todo el texto legible |
+| 5 | Con el modo oscuro del teléfono activado, abrir en una pestaña privada | Tema nocturno completo; nunca texto claro sobre fondo claro |
+| 6 | Girar el teléfono | Nada queda tapado por la cámara ni por las barras |
+
+Si algo falla, añade `?diagnostico` a la dirección y haz una captura: muestra lo que informa el navegador (tema, tamaños, zona segura, versión) y qué colores repinta por su cuenta.
+
+### Registro
+
+| Fecha | Dispositivo | Resultado |
+| :--- | :--- | :--- |
+| 2026-12-22 | iPhone (falta anotar navegador y versión de iOS) | Sin franjas blancas. En 8-bit, los colores de las barras no correspondían a su borde; corregido, falta repetir los pasos 2 y 3 |
+| Pendiente | Samsung Internet | Falta probar, sobre todo el paso 5 |

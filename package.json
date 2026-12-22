@@ -12,6 +12,7 @@
     "version:packages": "pnpm --filter \"./packages/*\" exec npm version --no-git-tag-version",
     "release:check": "pnpm build && pnpm --filter \"./packages/*\" publish --dry-run --no-git-checks",
     "release": "pnpm build && pnpm --filter \"./packages/*\" publish",
+    "test": "node --test \"tests/*.test.mjs\"",
     "screenshots": "node scripts/screenshots.mjs"
   },
   "devDependencies": {

@@ -109,11 +109,14 @@ pnpm tokens:check
 # Full build: tokens + contrast + lab
 pnpm build
 
+# Automated tests (after pnpm build)
+pnpm test
+
 # Regenerate the screenshots in docs/images/ and the social image (after pnpm build)
 pnpm screenshots
 ```
 
-Screenshots use Playwright. The first time, install its browser with `pnpm exec playwright install chromium`.
+Tests and screenshots use Playwright. The first time, install its browsers with `pnpm exec playwright install chromium webkit`.
 
 ---
 
@@ -148,6 +151,7 @@ The `@misty-ds/tokens` and `@misty-ds/web` packages are published to npm under t
 ```bash
 pnpm version:packages minor   # or patch; bumps both packages
 # In both CHANGELOG.md files, replace "Sin publicar" with the new version
+pnpm build && pnpm test       # automated tests
 pnpm release:check            # build + contrast + dry run of what would be published
 git commit -am "release: v0.3.0"   # before publishing: pnpm requires a clean git tree
 pnpm release                  # publishes to npm (requires `npm login`)
@@ -169,6 +173,7 @@ misty/
 │   └── web/        # Form-associated Lit Web Components (@misty-ds/web)
 ├── apps/
 │   └── lab/        # Landing page and interactive visual lab built with Vite (@misty-ds/lab)
+├── tests/          # Automated tests (Playwright)
 ├── scripts/        # Automated lab screenshots (Playwright)
 └── docs/           # Living design system documentation (docs-as-code)
 ```
@@ -183,6 +188,7 @@ The detailed docs are in Spanish for now.
 - [Agnostic architecture](docs/architecture.md): how tokens, specs and adapters are separated (Web and future Rust support).
 - [Design tokens](docs/tokens.md): 10-step palettes, translucent semantic layers, glass parameters and the calibration flow.
 - [Component spec](docs/components.md): anatomy, variants, states and accessibility contracts of the base components.
+- [Testing](docs/testing.md): automated tests, visual comparison and a checklist for phones.
 - [Roadmap](docs/roadmap.md): phased plan (typography, background generator and a native Rust target).
 
 ---
