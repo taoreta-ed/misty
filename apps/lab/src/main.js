@@ -1,6 +1,7 @@
 import '@misty-ds/tokens/css';
 import '@misty-ds/tokens/fonts';
 import '@misty-ds/web';
+import '@misty-ds/web/backdrop';
 import { version } from '@misty-ds/web/package.json';
 import './scenes.css';
 import './site.css';
@@ -11,28 +12,25 @@ import { initGlassWindow } from './hero.js';
 import { initI18n, onLanguageChange, t, translate } from './i18n.js';
 import { keepPlace } from './keep-place.js';
 import { initNav, initSceneMenu } from './nav.js';
-import { initPaintedSky } from './painted-sky.js';
 import { initPanel } from './panel.js';
 import { initThemeButton } from './theme.js';
 import { initTints } from './tints.js';
 
 const RAMPS = ['iris', 'gray', 'blue', 'green', 'orange', 'red'];
 
-function initSceneSwitcher({ theme }) {
+function initSceneSwitcher() {
   const buttons = [...document.querySelectorAll('[data-scene-btn]')];
-  const paintedSky = initPaintedSky(document.getElementById('painted-sky'), { theme });
+  const backdrop = document.getElementById('backdrop');
 
   function setScene(scene) {
     document.body.dataset.scene = scene;
-    paintedSky.show(scene);
+    backdrop.scene = scene;
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sceneBtn === scene)));
   }
 
   buttons.forEach((btn) => btn.addEventListener('click', () => setScene(btn.dataset.sceneBtn)));
 
   setScene(document.body.dataset.scene); // the default scene is set in index.html
-
-  return { setTheme: paintedSky.setTheme };
 }
 
 /** Draws each 10-step ramp; hex labels are read back from the live CSS variables. */
@@ -105,8 +103,8 @@ const { theme } = document.documentElement.dataset;
 initI18n({ around: keepPlace });
 document.getElementById('version').textContent = `v${version}`;
 
-const scenes = initSceneSwitcher({ theme });
-const sceneMenu = initSceneMenu({ theme });
+initSceneSwitcher();
+initSceneMenu();
 const panel = initPanel();
 initNav({ onLabChange: panel.setInLab });
 initFormDemo();
@@ -122,8 +120,6 @@ initGlassWindow();
 initThemeButton({
   around: keepPlace,
   onChange(next) {
-    scenes.setTheme(next);
-    sceneMenu.setTheme(next);
     tints.setTheme(next);
     calibrator.setTheme(next);
   },

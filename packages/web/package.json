@@ -21,10 +21,12 @@
   },
   "type": "module",
   "sideEffects": [
-    "./src/index.js"
+    "./src/index.js",
+    "./src/backdrop.js"
   ],
   "exports": {
     ".": "./src/index.js",
+    "./backdrop": "./src/backdrop.js",
     "./components/*": "./src/components/*",
     "./package.json": "./package.json"
   },

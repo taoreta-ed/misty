@@ -1,7 +1,5 @@
 /** Top bar: marks the chapter being read and places the background menu under its button. */
 
-import { paintPreview } from './painted-sky.js';
-
 export function initNav({ onLabChange } = {}) {
   const chapters = [...document.querySelectorAll('.chapter')];
   const links = new Map(chapters.map((c) => [c, document.querySelector(`.nav-chapters a[href="#${c.id}"]`)]));
@@ -37,19 +35,10 @@ export function initNav({ onLabChange } = {}) {
   update();
 }
 
-/** Menu with a thumbnail per background. Painted scenes are drawn the first time it opens. */
-export function initSceneMenu({ theme }) {
+/** Menu with a thumbnail per background. They are painted the first time it opens. */
+export function initSceneMenu() {
   const button = document.getElementById('scene-button');
   const menu = document.getElementById('scene-menu');
-  let paintedTheme = null;
-
-  function paintThumbs() {
-    if (paintedTheme === theme) return;
-    for (const canvas of menu.querySelectorAll('canvas')) {
-      paintPreview(canvas, canvas.closest('[data-scene-btn]').dataset.sceneBtn, theme);
-    }
-    paintedTheme = theme;
-  }
 
   function place() {
     const anchor = button.getBoundingClientRect();
@@ -60,14 +49,6 @@ export function initSceneMenu({ theme }) {
   }
 
   const isOpen = () => menu.matches(':popover-open');
-  menu.addEventListener('beforetoggle', (e) => e.newState === 'open' && paintThumbs());
   menu.addEventListener('toggle', () => isOpen() && place());
   addEventListener('resize', () => isOpen() && place());
-
-  return {
-    setTheme(next) {
-      theme = next;
-      if (isOpen()) paintThumbs();
-    },
-  };
 }

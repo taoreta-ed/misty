@@ -419,8 +419,8 @@
 /* Calibrator */
 .calibrator-launcher {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: calc(24px + env(safe-area-inset-bottom));
   z-index: 15;
 }
 
@@ -474,9 +474,9 @@
 @media (max-width: 1099px) {
   .calibrator {
     top: auto;
-    right: 12px;
-    bottom: 12px;
-    left: 12px;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: max(12px, env(safe-area-inset-left));
     width: auto;
     max-width: 480px;
     height: 60vh;
@@ -484,8 +484,8 @@
     margin-left: auto;
   }
   .calibrator > misty-surface::part(surface) { background: var(--misty-surface-popup); }
-  .calibrator-launcher { right: 16px; bottom: 16px; }
-  body[data-calibrating] { padding-bottom: 60vh; }
+  .calibrator-launcher { right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); }
+  body[data-calibrating] { padding-bottom: calc(60vh + env(safe-area-inset-bottom)); }
 }
 
 .slider-group {

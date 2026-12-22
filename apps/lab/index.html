@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <title data-i18n="meta.title">Misty: sistema de diseño de cristal esmerilado</title>
     <meta
@@ -37,6 +37,10 @@
       })();
     </script>
     <style>
+      /* The color of the default scene until <misty-backdrop> takes over. */
+      html { background-color: #D5D4F4; }
+      html:where([data-theme="dark"]) { background-color: #2D2F54; }
+
       /* The animation is a safety net: the page shows up after 1s even if the script fails. */
       html[data-translating] body { visibility: hidden; animation: reveal 0s 1s forwards; }
       @keyframes reveal { to { visibility: visible; } }
@@ -44,7 +48,7 @@
   </head>
   <body data-scene="milkyway">
     <a class="skip-link" href="#laboratorio" data-i18n="nav.skip">Saltar al laboratorio</a>
-    <div class="lab-backdrop" aria-hidden="true"><canvas id="painted-sky"></canvas></div>
+    <misty-backdrop id="backdrop"></misty-backdrop>
 
     <header class="site-nav">
       <misty-surface elevation="3" padding="none">
@@ -114,12 +118,12 @@
     <div class="scene-menu" id="scene-menu" popover aria-label="Fondos" data-i18n-attr="aria-label:nav.scenes">
       <misty-surface elevation="3" padding="sm">
         <div class="scene-options">
-          <button class="scene-option" type="button" data-scene-btn="milkyway"><span class="scene-thumb"><canvas></canvas></span>Milky Way</button>
-          <button class="scene-option" type="button" data-scene-btn="pixel"><span class="scene-thumb"><canvas></canvas></span><span>8-bit <span data-only="light">Day</span><span data-only="dark">Night</span></span></button>
-          <button class="scene-option" type="button" data-scene-btn="sky"><span class="scene-thumb"><i></i></span>Misty Sky</button>
-          <button class="scene-option" type="button" data-scene-btn="meadow"><span class="scene-thumb"><i></i></span>Frosted Meadow</button>
-          <button class="scene-option" type="button" data-scene-btn="grid"><span class="scene-thumb"><i></i></span>Geometric Grid</button>
-          <button class="scene-option" type="button" data-scene-btn="neutral"><span class="scene-thumb"><i></i></span>Clean Neutral</button>
+          <button class="scene-option" type="button" data-scene-btn="milkyway"><span class="scene-thumb"><misty-backdrop contained scene="milkyway"></misty-backdrop></span>Milky Way</button>
+          <button class="scene-option" type="button" data-scene-btn="pixel"><span class="scene-thumb"><misty-backdrop contained scene="pixel"></misty-backdrop></span><span>8-bit <span data-only="light">Day</span><span data-only="dark">Night</span></span></button>
+          <button class="scene-option" type="button" data-scene-btn="sky"><span class="scene-thumb"><misty-backdrop contained scene="sky"></misty-backdrop></span>Misty Sky</button>
+          <button class="scene-option" type="button" data-scene-btn="meadow"><span class="scene-thumb"><misty-backdrop contained scene="meadow"></misty-backdrop></span>Frosted Meadow</button>
+          <button class="scene-option" type="button" data-scene-btn="grid"><span class="scene-thumb"><misty-backdrop contained scene="grid"></misty-backdrop></span>Geometric Grid</button>
+          <button class="scene-option" type="button" data-scene-btn="neutral"><span class="scene-thumb"><misty-backdrop contained scene="neutral"></misty-backdrop></span>Clean Neutral</button>
         </div>
       </misty-surface>
     </div>

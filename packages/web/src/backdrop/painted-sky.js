@@ -283,45 +283,5 @@ function paintPixelArt(canvas, width, height, theme) {
   range(ranges[1], 0.03, 0.14);
 }
 
-/* ---------- Controller ---------- */
-
-const PAINTERS = { milkyway: paintMilkyWay, pixel: paintPixelArt };
-
-/** Paints a scene at a small size, for thumbnails. CSS decides how large the canvas is shown. */
-export function paintPreview(canvas, scene, theme) {
-  PAINTERS[scene](canvas, 480, 300, theme);
-  canvas.removeAttribute('style');
-}
-
-/** Paints the active scene and repaints it when the theme or the window size changes. */
-export function initPaintedSky(canvas, { theme = 'light' } = {}) {
-  let scene = null;
-  let painted = '';
-
-  const paint = () => {
-    const painter = PAINTERS[scene];
-    if (!painter) return;
-    const { innerWidth: width, innerHeight: height, devicePixelRatio } = window;
-    const key = [scene, theme, width, height, devicePixelRatio].join();
-    if (key === painted) return;
-    painter(canvas, width, height, theme);
-    painted = key;
-  };
-
-  let timer;
-  window.addEventListener('resize', () => {
-    clearTimeout(timer);
-    timer = setTimeout(paint, 120);
-  });
-
-  return {
-    show(next) {
-      scene = next;
-      paint();
-    },
-    setTheme(next) {
-      theme = next;
-      paint();
-    },
-  };
-}
+/** @type {Record<string, (canvas: HTMLCanvasElement, width: number, height: number, theme: 'light' | 'dark') => void>} */
+export const PAINTERS = { milkyway: paintMilkyWay, pixel: paintPixelArt };
