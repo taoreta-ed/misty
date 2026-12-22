@@ -72,5 +72,5 @@ Notas surgidas al usar Misty en otro sitio y comentarios recibidos. Lo marcado s
 - [x] **Chip o etiqueta sin mayúsculas**: descartado. Los badges van siempre en mayúsculas por diseño; la regla está en [components.md](components.md#badge-misty-badge).
 - [x] **Tipos y autocompletado**: `.d.ts`, `custom-elements.json` y datos para VS Code, generados al publicar.
 - [x] **`CHANGELOG.md` en cada paquete**.
-- [ ] **Franjas blancas en el móvil (iOS)**: el fondo cubre también la zona de las barras y da color a la página. Falta comprobarlo en un iPhone.
+- [x] **Franjas blancas en el móvil (iOS)**: Safari recorta el fondo detrás de sus barras, así que la página toma ahí el color del borde más cercano de la escena. Comprobado en un iPhone; ver [testing.md](testing.md#registro).
 - [ ] **Texto ilegible en Samsung Internet**: el navegador oscurecía la página clara por su cuenta; ahora se detecta y se usa el tema oscuro. Falta comprobarlo en un Samsung.

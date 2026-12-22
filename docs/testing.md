@@ -48,5 +48,6 @@ Si algo falla, añade `?diagnostico` a la dirección y haz una captura: muestra 
 
 | Fecha | Dispositivo | Resultado |
 | :--- | :--- | :--- |
-| 2026-12-22 | iPhone (falta anotar navegador y versión de iOS) | Sin franjas blancas. En 8-bit, los colores de las barras no correspondían a su borde; corregido, falta repetir los pasos 2 y 3 |
+| 2026-12-22 | iPhone, Safari 27.3 | Sin franjas blancas. En 8-bit, los colores de las barras no correspondían a su borde; corregido en `6f31296` |
+| 2026-12-22 | iPhone, Safari 27.3, con `6f31296` | Pasos 2 a 4 correctos en Milky Way, 8-bit y Geometric Grid, en ambos temas. En Milky Way se nota la unión con las barras. Sin capturas de los pasos 5 y 6 |
 | Pendiente | Samsung Internet | Falta probar, sobre todo el paso 5 |
