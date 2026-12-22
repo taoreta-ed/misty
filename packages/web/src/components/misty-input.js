@@ -5,12 +5,14 @@ import { reset, motion, focusRing } from '../styles/shared.js';
 
 /**
  * Text field set slightly into the glass; its surface densifies on focus for legibility.
- * @attr label, placeholder, value, helper, error, type, name, required, disabled
- * @fires input, change
+ * @element misty-input
+ * @fires {Event} input - on every keystroke
+ * @fires {Event} change - when the value is committed
  * @csspart field - the glass wrapper
  * @csspart input - the native input
  */
 export class MistyInput extends MistyFormControl {
+  /** @type {import('lit').PropertyDeclarations} */
   static properties = {
     label: {},
     placeholder: {},
@@ -21,6 +23,7 @@ export class MistyInput extends MistyFormControl {
     autocomplete: {},
   };
 
+  /** @type {import('lit').CSSResultGroup} */
   static styles = [
     reset,
     motion,
@@ -121,12 +124,34 @@ export class MistyInput extends MistyFormControl {
 
   constructor() {
     super();
+    /**
+     * Visible label, linked to the field
+     * @type {string}
+     */
     this.label = '';
+    /** @type {string} */
     this.placeholder = '';
+    /** @type {string} */
     this.value = '';
+    /**
+     * Help text under the field
+     * @type {string}
+     */
     this.helper = '';
+    /**
+     * Error message. It replaces the help text and makes the field invalid.
+     * @type {string | null}
+     */
     this.error = null;
+    /**
+     * Type of the native input
+     * @type {'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number' | (string & {})}
+     */
     this.type = 'text';
+    /**
+     * Same as the native attribute
+     * @type {string | null | undefined}
+     */
     this.autocomplete = undefined;
     this._defaultValue = '';
   }

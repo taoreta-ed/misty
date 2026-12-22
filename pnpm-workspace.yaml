@@ -5,4 +5,5 @@ packages:
 allowBuilds:
   '@bundled-es-modules/glob': true
   esbuild: true
+  rs-module-lexer: false
   style-dictionary: true

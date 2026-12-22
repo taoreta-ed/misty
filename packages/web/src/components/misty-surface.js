@@ -3,18 +3,19 @@ import { reset, motion, glass } from '../styles/shared.js';
 
 /**
  * Frosted glass container.
- * @attr {'1'|'2'|'3'} elevation - 1 grouping anchor, 2 card (default), 3 floating panel
- * @attr {'none'|'sm'|'md'|'lg'} padding - inner spacing (default md)
- * @attr {boolean} interactive - hover/press feedback for clickable cards
+ * @element misty-surface
+ * @slot - content
  * @csspart surface - the glass layer
  */
 export class MistySurface extends LitElement {
+  /** @type {import('lit').PropertyDeclarations} */
   static properties = {
     elevation: { reflect: true },
     padding: { reflect: true },
     interactive: { type: Boolean, reflect: true },
   };
 
+  /** @type {import('lit').CSSResultGroup} */
   static styles = [
     reset,
     motion,
@@ -75,8 +76,20 @@ export class MistySurface extends LitElement {
 
   constructor() {
     super();
+    /**
+     * 1 grouping anchor, 2 card, 3 floating panel
+     * @type {'1' | '2' | '3'}
+     */
     this.elevation = '2';
+    /**
+     * Inner spacing
+     * @type {'none' | 'sm' | 'md' | 'lg'}
+     */
     this.padding = 'md';
+    /**
+     * Hover and press feedback for clickable cards
+     * @type {boolean}
+     */
     this.interactive = false;
   }
 

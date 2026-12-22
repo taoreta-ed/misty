@@ -22,6 +22,10 @@ function fromLinear(c) {
   return c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
 }
 
+/**
+ * @param {string} hex
+ * @returns {number[]} red, green and blue, 0..255
+ */
 export function hexToRgb(hex) {
   let h = hex.trim().replace('#', '');
   if (h.length === 3) h = [...h].map((c) => c + c).join('');
@@ -30,6 +34,10 @@ export function hexToRgb(hex) {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
+/**
+ * @param {number[]} rgb - 0..255
+ * @returns {string}
+ */
 export function rgbToHex([r, g, b]) {
   return `#${[r, g, b]
     .map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, '0'))
@@ -130,18 +138,33 @@ export function generatePalette(baseHex) {
 
 /* ---------- Contrast helpers (WCAG 2.x) ---------- */
 
+/**
+ * @param {number[]} rgb - 0..255
+ * @returns {number}
+ */
 export function relativeLuminance([r, g, b]) {
   const [R, G, B] = [r, g, b].map((v) => toLinear(v / 255));
   return 0.2126 * R + 0.7152 * G + 0.0722 * B;
 }
 
+/**
+ * @param {number[]} rgbA
+ * @param {number[]} rgbB
+ * @returns {number} 1..21
+ */
 export function contrastRatio(rgbA, rgbB) {
   const a = relativeLuminance(rgbA);
   const b = relativeLuminance(rgbB);
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-/** Alpha-composites `top` (with alpha 0..1) over an opaque `bottom`. */
+/**
+ * Alpha-composites `top` (with alpha 0..1) over an opaque `bottom`.
+ * @param {number[]} top
+ * @param {number} alpha
+ * @param {number[]} bottom
+ * @returns {number[]}
+ */
 export function composite(top, alpha, bottom) {
   return top.map((v, i) => v * alpha + bottom[i] * (1 - alpha));
 }

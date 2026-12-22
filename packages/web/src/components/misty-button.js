@@ -4,17 +4,12 @@ import { reset, motion, focusRing } from '../styles/shared.js';
 
 /**
  * Action button with a soft ripple. With `href` it renders a link that looks the same.
- * @attr {'primary'|'tinted'|'glass'|'ghost'} variant - default primary
- * @attr {'sm'|'md'|'lg'} size - default md
- * @attr {'button'|'submit'|'reset'} type - submit/reset act on the parent <form>
- * @attr {string} href - renders an `<a>` instead of a `<button>`; `type` and `value` are then ignored
- * @attr {string} target - link target
- * @attr {string} rel - link relationship
- * @attr {string} download - downloads the link, optionally with this file name
- * @attr {boolean} disabled
+ * @element misty-button
+ * @slot - label, with an optional icon
  * @csspart button - the native button or link
  */
 export class MistyButton extends MistyFormControl {
+  /** @type {import('lit').PropertyDeclarations} */
   static properties = {
     variant: { reflect: true },
     size: { reflect: true },
@@ -26,6 +21,7 @@ export class MistyButton extends MistyFormControl {
     download: { reflect: true },
   };
 
+  /** @type {import('lit').CSSResultGroup} */
   static styles = [
     reset,
     motion,
@@ -153,12 +149,49 @@ export class MistyButton extends MistyFormControl {
 
   constructor() {
     super();
+    /**
+     * Visual weight
+     * @type {'primary' | 'tinted' | 'glass' | 'ghost'}
+     */
     this.variant = 'primary';
+    /**
+     * 28, 36 or 44 px tall
+     * @type {'sm' | 'md' | 'lg'}
+     */
     this.size = 'md';
+    /**
+     * `submit` and `reset` act on the parent form. Ignored with `href`.
+     * @type {'button' | 'submit' | 'reset'}
+     */
     this.type = 'button';
+    /**
+     * Sent with `name` when a submit button is pressed
+     * @type {string}
+     */
     this.value = '';
+    /**
+     * Renders an `<a>` instead of a `<button>`
+     * @type {string | null | undefined}
+     */
+    this.href = undefined;
+    /**
+     * Link target, e.g. `_blank`
+     * @type {string | null | undefined}
+     */
+    this.target = undefined;
+    /**
+     * Link relationship
+     * @type {string | null | undefined}
+     */
+    this.rel = undefined;
+    /**
+     * Downloads the link, optionally with this file name
+     * @type {string | null | undefined}
+     */
+    this.download = undefined;
   }
 
+  /** @param {FocusOptions} [options] */
   focus(options) {
     this.renderRoot.querySelector('.button')?.focus(options);
   }

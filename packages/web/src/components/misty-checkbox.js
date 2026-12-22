@@ -4,14 +4,18 @@ import { reset, motion, focusRing } from '../styles/shared.js';
 
 /**
  * Checkbox (`role="checkbox"`) with a tinted fill when checked.
- * @attr checked, indeterminate, label, name, value, required, missing-message, disabled
- * @fires input, change
+ * @element misty-checkbox
+ * @slot - label, instead of the `label` attribute
+ * @fires {Event} input - when the user flips it
+ * @fires {Event} change - when the user flips it
  */
 export class MistyCheckbox extends MistyCheckable {
+  /** @type {import('lit').PropertyDeclarations} */
   static properties = {
     indeterminate: { type: Boolean, reflect: true },
   };
 
+  /** @type {import('lit').CSSResultGroup} */
   static styles = [
     reset,
     motion,
@@ -106,6 +110,10 @@ export class MistyCheckbox extends MistyCheckable {
 
   constructor() {
     super();
+    /**
+     * Neither on nor off, e.g. a partly selected group
+     * @type {boolean}
+     */
     this.indeterminate = false;
   }
 

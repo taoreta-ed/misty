@@ -2,18 +2,20 @@ import { LitElement, html, css } from 'lit';
 import { reset } from '../styles/shared.js';
 
 /**
- * Compact status label.
- * @attr {'neutral'|'accent'|'success'|'warning'|'danger'|'info'} variant
- * @attr {'tinted'|'plain'} appearance - tinted pill (default) or plain colored text, no fill or border
- * @attr {boolean} dot - show a leading status dot
+ * Compact status label. Always uppercase, by design: it reads as metadata and never as an action. For names
+ * whose spelling matters ("Node.js"), use plain text instead.
+ * @element misty-badge
+ * @slot - label text
  */
 export class MistyBadge extends LitElement {
+  /** @type {import('lit').PropertyDeclarations} */
   static properties = {
     variant: { reflect: true },
     appearance: { reflect: true },
     dot: { type: Boolean, reflect: true },
   };
 
+  /** @type {import('lit').CSSResultGroup} */
   static styles = [
     reset,
     css`
@@ -77,8 +79,20 @@ export class MistyBadge extends LitElement {
 
   constructor() {
     super();
+    /**
+     * Status color
+     * @type {'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info'}
+     */
     this.variant = 'neutral';
+    /**
+     * Tinted pill, or plain colored text without fill or border
+     * @type {'tinted' | 'plain'}
+     */
     this.appearance = 'tinted';
+    /**
+     * Shows a leading status dot
+     * @type {boolean}
+     */
     this.dot = false;
   }
 

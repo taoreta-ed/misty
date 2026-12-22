@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "target": "ES2022",
+    "module": "NodeNext",
+    "lib": ["ES2023", "DOM"],
+    "types": [],
+    "rootDir": ".",
+    "outDir": "types"
+  },
+  "files": ["theme.js", "lib/palette.mjs"]
+}

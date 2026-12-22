@@ -60,17 +60,18 @@ const pageColor = {
  * It fills the window behind the page and also colors `<html>` and `<meta name="theme-color">`, so
  * phones do not show white strips around their bars. Static on purpose: animating anything behind
  * the glass would recompute every backdrop blur on each frame.
- * @attr {'milkyway'|'pixel'|'sky'|'meadow'|'grid'|'neutral'} scene - default milkyway
- * @attr {boolean} contained - fills its positioned container instead of the window and leaves the page colors alone
+ * @element misty-backdrop
  * @csspart scene - the painted layer
  */
 export class MistyBackdrop extends LitElement {
+  /** @type {import('lit').PropertyDeclarations} */
   static properties = {
     scene: { reflect: true },
     contained: { type: Boolean, reflect: true },
     _theme: { state: true },
   };
 
+  /** @type {import('lit').CSSResultGroup} */
   static styles = [
     css`
       :host {
@@ -176,7 +177,15 @@ export class MistyBackdrop extends LitElement {
 
   constructor() {
     super();
+    /**
+     * Which background to show
+     * @type {'milkyway' | 'pixel' | 'sky' | 'meadow' | 'grid' | 'neutral'}
+     */
     this.scene = DEFAULT_SCENE;
+    /**
+     * Fills its positioned container instead of the window and leaves the page colors alone
+     * @type {boolean}
+     */
     this.contained = false;
     this._theme = 'light';
     this._painted = { look: '', size: '' };

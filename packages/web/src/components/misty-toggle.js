@@ -4,12 +4,15 @@ import { reset, motion, focusRing } from '../styles/shared.js';
 
 /**
  * Binary switch (`role="switch"`) with a glass track and a flat knob.
- * @attr checked, label, name, value, required, missing-message, disabled
- * @fires input, change
+ * @element misty-toggle
+ * @slot - label, instead of the `label` attribute
+ * @fires {Event} input - when the user flips it
+ * @fires {Event} change - when the user flips it
  */
 export class MistyToggle extends MistyCheckable {
   static toggleKeys = [' ', 'Enter'];
 
+  /** @type {import('lit').CSSResultGroup} */
   static styles = [
     reset,
     motion,

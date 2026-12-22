@@ -2,3 +2,8 @@ node_modules/
 dist/
 .vite/
 .DS_Store
+
+# Generated on `prepack`
+packages/*/types/
+packages/web/custom-elements.json
+packages/web/html-custom-data.json

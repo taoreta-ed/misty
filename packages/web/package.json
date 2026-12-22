@@ -25,20 +25,45 @@
     "./src/backdrop.js"
   ],
   "exports": {
-    ".": "./src/index.js",
-    "./backdrop": "./src/backdrop.js",
-    "./components/*": "./src/components/*",
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./backdrop": {
+      "types": "./types/backdrop.d.ts",
+      "default": "./src/backdrop.js"
+    },
+    "./components/*.js": {
+      "types": "./types/components/*.d.ts",
+      "default": "./src/components/*.js"
+    },
+    "./custom-elements.json": "./custom-elements.json",
+    "./html-custom-data.json": "./html-custom-data.json",
     "./package.json": "./package.json"
   },
+  "types": "./types/index.d.ts",
+  "customElements": "custom-elements.json",
   "files": [
     "src",
+    "types",
+    "custom-elements.json",
+    "html-custom-data.json",
+    "CHANGELOG.md",
     "README.md"
   ],
+  "scripts": {
+    "types": "node scripts/build-types.mjs",
+    "prepack": "pnpm types"
+  },
   "dependencies": {
     "lit": "^3.3.3"
   },
   "peerDependencies": {
     "@misty-ds/tokens": "workspace:^"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "typescript": "^5.9.3"
   },
   "publishConfig": {
     "access": "public"

@@ -9,6 +9,7 @@ import { LitElement } from 'lit';
 export class MistyFormControl extends LitElement {
   static formAssociated = true;
 
+  /** @type {import('lit').PropertyDeclarations} */
   static properties = {
     name: { reflect: true },
     disabled: { type: Boolean, reflect: true },
@@ -18,9 +19,16 @@ export class MistyFormControl extends LitElement {
 
   constructor() {
     super();
+    /** @type {ElementInternals} */
     this.internals = this.attachInternals();
+    /**
+     * Key in the form data
+     * @type {string}
+     */
     this.name = '';
+    /** @type {boolean} */
     this.disabled = false;
+    /** @type {boolean} */
     this.required = false;
     this._formDisabled = false;
   }
@@ -54,7 +62,10 @@ export class MistyFormControl extends LitElement {
     this._formDisabled = disabled;
   }
 
-  /** Dispatches a native-like event that crosses the shadow boundary. */
+  /**
+   * Dispatches a native-like event that crosses the shadow boundary.
+   * @param {string} type
+   */
   emit(type) {
     this.dispatchEvent(new Event(type, { bubbles: true, composed: true }));
   }

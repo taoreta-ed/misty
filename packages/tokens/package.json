@@ -25,32 +25,48 @@
     "**/*.css"
   ],
   "exports": {
-    "./css": "./dist/css/tokens.css",
+    "./css": {
+      "types": "./types/css.d.ts",
+      "default": "./dist/css/tokens.css"
+    },
     "./json": "./dist/json/tokens.json",
     "./json/dark": "./dist/json/tokens.dark.json",
-    "./palette": "./lib/palette.mjs",
-    "./theme": "./theme.js",
-    "./fonts": "./fonts.css"
+    "./palette": {
+      "types": "./types/lib/palette.d.mts",
+      "default": "./lib/palette.mjs"
+    },
+    "./theme": {
+      "types": "./types/theme.d.ts",
+      "default": "./theme.js"
+    },
+    "./fonts": {
+      "types": "./types/css.d.ts",
+      "default": "./fonts.css"
+    }
   },
   "files": [
     "dist",
     "lib",
+    "types",
     "theme.js",
     "fonts.css",
+    "CHANGELOG.md",
     "README.md"
   ],
   "scripts": {
     "palettes": "node scripts/build-palettes.mjs",
     "build": "node scripts/build-palettes.mjs && node style-dictionary.config.mjs",
     "check": "node scripts/check-contrast.mjs",
-    "prepack": "pnpm build && pnpm check"
+    "prepack": "pnpm build && pnpm check && pnpm types",
+    "types": "node scripts/build-types.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1"
   },
   "devDependencies": {
-    "style-dictionary": "^4.3.0"
+    "style-dictionary": "^4.3.0",
+    "typescript": "^5.9.3"
   },
   "publishConfig": {
     "access": "public"

@@ -5,16 +5,6 @@ import { MistyToggle } from './components/misty-toggle.js';
 import { MistyCheckbox } from './components/misty-checkbox.js';
 import { MistyBadge } from './components/misty-badge.js';
 
-/**
- * @typedef {object} MistyElements
- * @property {MistySurface} 'misty-surface'
- * @property {MistyButton} 'misty-button'
- * @property {MistyInput} 'misty-input'
- * @property {MistyToggle} 'misty-toggle'
- * @property {MistyCheckbox} 'misty-checkbox'
- * @property {MistyBadge} 'misty-badge'
- */
-
 const COMPONENTS = {
   'misty-surface': MistySurface,
   'misty-button': MistyButton,
