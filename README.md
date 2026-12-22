@@ -153,9 +153,9 @@ pnpm version:packages minor   # o patch; sube la versión de ambos paquetes
 # En los dos CHANGELOG.md, cambia «Sin publicar» por la nueva versión
 pnpm build && pnpm test       # pruebas automáticas
 pnpm release:check            # build + contraste + simulación de lo que se publicaría
-git commit -am "release: v0.3.0"   # antes de publicar: pnpm exige un árbol de git limpio
+git commit -am "release: v0.4.0"   # antes de publicar: pnpm exige un árbol de git limpio
 pnpm release                  # publica en npm (requiere `npm login`)
-git tag v0.3.0 && git push origin main v0.3.0
+git tag v0.4.0 && git push origin main v0.4.0
 ```
 
 `pnpm publish` sustituye `workspace:^` por la versión real y, antes de empaquetar (`prepack`), compila los tokens y genera los tipos.

@@ -33,7 +33,7 @@ Los mensajes de validación de los campos `required` son los nativos del navegad
 
 ## Enlaces y fondo
 
-> Disponible en la próxima versión.
+> Disponible desde la `0.4.0`.
 
 Con `href`, `misty-button` genera un enlace con aspecto de botón:
 
@@ -53,7 +53,7 @@ import '@misty-ds/web/backdrop';
 
 ## Autocompletado
 
-> Disponible en la próxima versión.
+> Disponible desde la `0.4.0`.
 
 TypeScript reconoce los componentes sin configurar nada: `document.querySelector('misty-button')` ya conoce sus variantes. Para que VS Code sugiera etiquetas y atributos en HTML, añade a `.vscode/settings.json`:
 

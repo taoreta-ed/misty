@@ -35,6 +35,17 @@ Cambios respecto a la `0.2.0`:
 
 ---
 
+## v0.4.0 — Fondos, enlaces y tema
+Cambios respecto a la `0.3.0`. El detalle está en el changelog de [tokens](../packages/tokens/CHANGELOG.md) y de [web](../packages/web/CHANGELOG.md):
+
+- **Fondos**: `<misty-backdrop>`, en `@misty-ds/web/backdrop`.
+- **Enlaces con aspecto de botón**: `href` en `misty-button`.
+- **Tema**: `initTheme()` y `themeScript()`, en `@misty-ds/tokens/theme`.
+- **Tokens nuevos**: acento sobre el fondo e íconos de acento y de estado. El punto de `misty-badge` se ve más claro en oscuro.
+- **Tipos y autocompletado** en ambos paquetes.
+
+---
+
 ## Fase 2 — Presentación, Temas y Fondos (Siguiente)
 - ~~**Capturas en el README**~~ ✔ `pnpm build && pnpm screenshots` (Playwright) genera la bienvenida del laboratorio sobre cada fondo y una imagen por sección en `docs/images/`, además de la imagen para compartir el enlace (`apps/lab/public/og.png`). Los README de la raíz las enlazan con rutas relativas; los de los paquetes, con URL absoluta de GitHub para que también se vean en npm. Hay que regenerarlas tras cada cambio visual.
 - ~~**Rediseño del laboratorio**~~ ✔ Página pública en español e inglés: una bienvenida con una ventana de cristal que se arrastra sobre el nombre y, debajo, el laboratorio en tres capítulos (Fundamentos, Componentes y En contexto). El calibrador pasa a ser un panel flotante. Publicada en [GitHub Pages](https://taoreta-ed.github.io/misty/) con el workflow manual `deploy-lab.yml`.
@@ -62,7 +73,7 @@ Cambios respecto a la `0.2.0`:
 ---
 
 ## Pendientes por revisar
-Notas surgidas al usar Misty en otro sitio y comentarios recibidos. Lo marcado saldrá en la próxima versión.
+Notas surgidas al usar Misty en otro sitio y comentarios recibidos. Lo marcado está en la `0.4.0`.
 
 - [x] **Publicar los fondos**: `<misty-backdrop scene="milkyway">`, en `@misty-ds/web/backdrop`. Ver [components.md](components.md#backdrop-misty-backdrop).
 - [x] **Enlaces con aspecto de botón**: atributo `href` en `misty-button`.

@@ -16,7 +16,7 @@ import '@misty-ds/tokens/fonts'; // Figtree + JetBrains Mono (opcional)
 | `@misty-ds/tokens/css` | Todas las variables CSS: tema claro (`:root, [data-theme="light"]`) y oscuro (`[data-theme="dark"]`) |
 | `@misty-ds/tokens/json` | Los tokens del tema claro en JSON plano |
 | `@misty-ds/tokens/json/dark` | Los tokens del tema oscuro en JSON plano |
-| `@misty-ds/tokens/theme` | `initTheme()` y `themeScript()`: tema del sistema, elección guardada y carga sin parpadeo (próxima versión) |
+| `@misty-ds/tokens/theme` | `initTheme()` y `themeScript()`: tema del sistema, elección guardada y carga sin parpadeo (desde la `0.4.0`) |
 | `@misty-ds/tokens/fonts` | Tipografías alojadas en el paquete (requiere un bundler que resuelva `@import` de paquetes) |
 | `@misty-ds/tokens/palette` | `generatePalette()`: genera una rampa de 10 pasos desde un color base |
 
@@ -28,7 +28,7 @@ Disponible desde la `0.3.0`, igual que `@misty-ds/tokens/json/dark`.
 <html data-theme="dark">
 ```
 
-También funciona en un contenedor concreto. El tema no cambia solo. Para seguir la preferencia del sistema y guardar la elección de quien visita la página (en la próxima versión):
+También funciona en un contenedor concreto. El tema no cambia solo. Para seguir la preferencia del sistema y guardar la elección de quien visita la página (desde la `0.4.0`):
 
 ```js
 import { initTheme } from '@misty-ds/tokens/theme';

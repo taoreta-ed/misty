@@ -2,7 +2,7 @@
 
 Cambios de `@misty-ds/web`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto. Actualiza `@misty-ds/tokens` a la misma versión.
 
-## Sin publicar
+## 0.4.0
 
 ### Añadido
 - `<misty-backdrop>`, en `@misty-ds/web/backdrop`: seis fondos con versión de día y de noche. En el móvil también da color a las barras del navegador.

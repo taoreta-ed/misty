@@ -2,7 +2,7 @@
 
 Cambios de `@misty-ds/tokens`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto.
 
-## Sin publicar
+## 0.4.0
 
 ### Añadido
 - `@misty-ds/tokens/theme`: `initTheme()` y `themeScript()` para seguir al sistema, guardar la elección y evitar el parpadeo al cargar. Si detecta que Chromium oscurece la página por su cuenta, usa el tema oscuro. El modo oscuro de Samsung Internet no se puede detectar.

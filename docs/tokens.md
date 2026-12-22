@@ -179,7 +179,7 @@ Notas:
 
 ### Utilidad para el tema
 
-> Disponible en la próxima versión.
+> Disponible desde `@misty-ds/tokens` `0.4.0`.
 
 `@misty-ds/tokens/theme` resuelve lo que cada sitio tendría que reescribir: seguir al sistema, guardar la elección y no mostrar un instante el tema equivocado.
 

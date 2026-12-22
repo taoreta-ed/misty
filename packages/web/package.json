@@ -1,7 +1,7 @@
 {
   "name": "@misty-ds/web",
-  "version": "0.3.0",
-  "description": "Misty Web Components (Lit): glass surface, button, input, toggle, checkbox and badge. Form-associated and framework-agnostic.",
+  "version": "0.4.0",
+  "description": "Misty Web Components (Lit): glass surface, button, input, toggle, checkbox and badge, plus ready-made page backdrops. Form-associated and framework-agnostic.",
   "license": "MIT",
   "keywords": [
     "design-system",
