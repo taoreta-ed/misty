@@ -123,3 +123,7 @@ initThemeButton({
     calibrator.setTheme(next);
   },
 });
+
+if (new URLSearchParams(location.search).has('diagnostico')) {
+  import('./diagnostics.js').then(({ initDiagnostics }) => initDiagnostics());
+}
