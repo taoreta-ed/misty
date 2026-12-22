@@ -39,7 +39,7 @@ Cambios respecto a la `0.2.0`:
 - ~~**Capturas en el README**~~ ✔ `pnpm build && pnpm screenshots` (Playwright) genera la bienvenida del laboratorio sobre cada fondo y una imagen por sección en `docs/images/`, además de la imagen para compartir el enlace (`apps/lab/public/og.png`). Los README de la raíz las enlazan con rutas relativas; los de los paquetes, con URL absoluta de GitHub para que también se vean en npm. Hay que regenerarlas tras cada cambio visual.
 - ~~**Rediseño del laboratorio**~~ ✔ Página pública en español e inglés: una bienvenida con una ventana de cristal que se arrastra sobre el nombre y, debajo, el laboratorio en tres capítulos (Fundamentos, Componentes y En contexto). El calibrador pasa a ser un panel flotante. Publicada en [GitHub Pages](https://taoreta-ed.github.io/misty/) con el workflow manual `deploy-lab.yml`.
 - ~~**Modo oscuro**~~ ✔ `src/themes/dark.json` bajo `[data-theme="dark"]`: cristal ahumado, rellenos y bordes en blanco con alfa, texto invertido y contraste verificado en ambos temas. El laboratorio incluye el selector de tema y una versión de día y otra de noche de sus seis fondos, incluidos dos cielos pintados (*Milky Way* y *8-bit Day / Night*). Ver [tokens.md](tokens.md#7-modo-oscuro).
-- **Fondos y editor de gradientes**: herramienta en el laboratorio para crear, personalizar y exportar fondos (gradientes, mallas suaves, auroras) en armonía con el acento activo, inspirados en *Misty Sky* y *Frosted Meadow*. Los fondos prediseñados se publicarán con los tokens (p. ej. `@misty-ds/tokens/backgrounds`).
+- **Fondos y editor de gradientes**: herramienta en el laboratorio para crear, personalizar y exportar fondos (gradientes, mallas suaves, auroras) en armonía con el acento activo, inspirados en *Misty Sky* y *Frosted Meadow*. Los fondos prediseñados ya se pueden usar con `<misty-backdrop>`; falta el editor.
 - **Reglas de construcción y uso**: ficha por componente con cuándo usarlo y cuándo no, combinaciones recomendadas y ejemplos correctos e incorrectos, acompañada de sus capturas; en `docs/` y en el laboratorio. Incluye la guía para crear componentes nuevos a partir de `MistyFormControl` y `MistyCheckable`.
 
 ---
@@ -58,3 +58,19 @@ Cambios respecto a la `0.2.0`:
 - Extensión en [style-dictionary.config.mjs](../packages/tokens/style-dictionary.config.mjs) para generar `dist/rust/tokens.rs` automáticamente desde los mismos JSON.
 - Incluir los archivos TTF de Figtree y JetBrains Mono (Fontsource solo distribuye `woff2`), descargados de sus repositorios oficiales, para incrustarlos en la app nativa.
 - Guía y adaptador de ejemplo para frameworks de UI en Rust (`iced`, `GPUI` o `Slint`).
+
+---
+
+## Pendientes por revisar
+Notas surgidas al usar Misty en otro sitio y comentarios recibidos. Lo marcado saldrá en la próxima versión.
+
+- [x] **Publicar los fondos**: `<misty-backdrop scene="milkyway">`, en `@misty-ds/web/backdrop`. Ver [components.md](components.md#backdrop-misty-backdrop).
+- [x] **Enlaces con aspecto de botón**: atributo `href` en `misty-button`.
+- [x] **Utilidad para el tema**: `initTheme()` y `themeScript()` en `@misty-ds/tokens/theme`. Ver [tokens.md](tokens.md#utilidad-para-el-tema).
+- [x] **Token para acento sobre el fondo**: `--misty-accent-text-on-backdrop`.
+- [x] **Token para íconos de acento**: `--misty-accent-icon` y sus equivalentes de estado, que también usa el punto de `misty-badge`.
+- [x] **Chip o etiqueta sin mayúsculas**: descartado. Los badges van siempre en mayúsculas por diseño; la regla está en [components.md](components.md#badge-misty-badge).
+- [x] **Tipos y autocompletado**: `.d.ts`, `custom-elements.json` y datos para VS Code, generados al publicar.
+- [x] **`CHANGELOG.md` en cada paquete**.
+- [ ] **Franjas blancas en el móvil (iOS)**: el fondo cubre también la zona de las barras y da color a la página. Falta comprobarlo en un iPhone.
+- [ ] **Texto ilegible en Samsung Internet**: el navegador oscurecía la página clara por su cuenta; ahora se detecta y se usa el tema oscuro. Falta comprobarlo en un Samsung.

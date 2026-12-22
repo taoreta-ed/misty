@@ -8,6 +8,7 @@ Reglas comunes:
 - El foco visible usa `--misty-focus-ring`. Se respeta `prefers-reduced-motion`.
 - Todos exponen `form`, `validity`, `validationMessage`, `checkValidity()`, `reportValidity()` y `focus()`, como los controles nativos.
 - Los eventos `input` y `change` atraviesan el Shadow DOM (`composed: true`).
+- El paquete incluye tipos de TypeScript y datos para el autocompletado en HTML ([cómo activarlo](../packages/web/README.md#autocompletado)).
 
 ---
 
@@ -36,7 +37,15 @@ Radio de esquinas: `--misty-radius-md`. CSS part: `surface`.
 | `size` | `sm` (28 px) · `md` (36 px) · `lg` (44 px) | `md` |
 | `type` | `button` · `submit` · `reset`. Actúa sobre el `<form>` padre. | `button` |
 | `name`, `value` | Con `type="submit"`, se añaden a `FormData` | — |
+| `href` | Genera un enlace (`<a>`) en lugar de un `<button>` | — |
+| `target`, `rel`, `download` | Iguales que en un `<a>`. Solo con `href`. | — |
 | `disabled` | booleano | — |
+
+Usa `href` cuando la acción lleva a otra página o sección, para que el navegador la trate como un enlace (abrir en otra pestaña, copiar la dirección). `type`, `name` y `value` se ignoran. Con `disabled`, el enlace pierde su destino y se anuncia como deshabilitado.
+
+```html
+<misty-button href="/docs" variant="glass">Documentación</misty-button>
+```
 
 Jerarquía recomendada: **una** acción `primary` por vista, `tinted` para acciones secundarias destacadas, `glass` o `ghost` para el resto. Onda *ripple* suave al pulsar. Radio de esquinas: `--misty-radius-lg` en todos los tamaños. CSS part: `button`.
 
@@ -78,13 +87,15 @@ Radio de esquinas: pista del toggle `--misty-radius-pill` con perilla circular (
 ## Badge: `<misty-badge>`
 Etiqueta compacta tipo píldora en cristal tintado: 20 px de alto, texto en mayúsculas de 11 px (`--misty-font-size-2xs`) en peso 700 (`--misty-font-weight-bold`) con espaciado de 0.06em. Su forma y tipografía la distinguen de un botón. Radio de esquinas: `--misty-radius-pill`.
 
+**Los badges siempre van en mayúsculas.** Es una decisión de diseño, no una opción: así se leen como metadatos y nunca como una acción. Úsalos para estados y categorías cortas («LISTO», «EN VIVO»). Si la grafía importa, como en «Node.js» o en el nombre de una persona, no uses un badge: escríbelo como texto normal.
+
 | Atributo | Valores |
 | :--- | :--- |
 | `variant` | `neutral` (por defecto) · `accent` · `info` · `success` · `warning` · `danger` |
 | `appearance` | `tinted` (por defecto): píldora con fondo y borde tintados · `plain`: solo el texto en color, sin fondo, borde ni relleno lateral |
 | `dot` | booleano: muestra un punto de estado |
 
-Receta de color: fondo `*-light-2`, borde `*-light-4` (en `neutral`, `fill-2` y `border-3`) de `--misty-badge-border-width` (2 px, más grueso y marcado que el de los botones, para que un badge no se confunda con una acción) y texto `*-text`. El borde se controla con `--misty-badge-outline` (`1`/`0`). Al desactivarlo, el borde se vuelve transparente pero conserva su grosor, así que el badge no cambia de tamaño.
+Receta de color: fondo `*-light-2`, borde `*-light-4` (en `neutral`, `fill-2` y `border-3`) de `--misty-badge-border-width` (2 px, más grueso y marcado que el de los botones, para que un badge no se confunda con una acción) y texto `*-text`. El punto usa `*-icon` (en `neutral`, `text-3`). El borde se controla con `--misty-badge-outline` (`1`/`0`). Al desactivarlo, el borde se vuelve transparente pero conserva su grosor, así que el badge no cambia de tamaño.
 
 ```html
 <misty-badge variant="success" dot>Listo</misty-badge>
@@ -95,6 +106,34 @@ Receta de color: fondo `*-light-2`, borde `*-light-4` (en `neutral`, `fill-2` y 
 ```
 
 Usa `plain` dentro de tablas, listas o texto corrido, donde una píldora tintada recargaría la vista. El contraste del texto en color sobre cristal ya lo verifica `pnpm tokens:check`.
+
+---
+
+## Backdrop: `<misty-backdrop>`
+Fondo de página listo para usar, con versión de día y de noche. Va en un import aparte, para que quien tenga su propio fondo no cargue el código de los cielos pintados:
+
+```js
+import '@misty-ds/web/backdrop';
+```
+
+```html
+<body>
+  <misty-backdrop scene="milkyway"></misty-backdrop>
+  …
+</body>
+```
+
+| Atributo | Valores | Por defecto |
+| :--- | :--- | :--- |
+| `scene` | `milkyway` · `pixel` (8-bit) · `sky` · `meadow` · `grid` · `neutral` | `milkyway` |
+| `contained` | booleano: llena su contenedor (que debe tener `position`) en lugar de la ventana | — |
+
+- Sigue el `data-theme` más cercano, como el resto de los componentes.
+- Se coloca detrás de la página (`position: fixed`, `z-index: -1`): `<body>` no debe tener un fondo propio.
+- **Barras del móvil.** El fondo es tan alto como la ventana con las barras del navegador ocultas. Además, da color a `<html>` y a `<meta name="theme-color">`, que es lo que se ve detrás de esas barras. Para usar otro color, define `background-color` en `:root`. Con `contained` no toca la página.
+- Si la página usa `viewport-fit=cover`, aparta lo que flota con `env(safe-area-inset-*)`.
+- Es estático a propósito: animar algo detrás del cristal obligaría a recalcular todos los desenfoques en cada fotograma.
+- CSS part: `scene`.
 
 ---
 

@@ -16,6 +16,7 @@ import '@misty-ds/tokens/fonts'; // Figtree + JetBrains Mono (opcional)
 | `@misty-ds/tokens/css` | Todas las variables CSS: tema claro (`:root, [data-theme="light"]`) y oscuro (`[data-theme="dark"]`) |
 | `@misty-ds/tokens/json` | Los tokens del tema claro en JSON plano |
 | `@misty-ds/tokens/json/dark` | Los tokens del tema oscuro en JSON plano |
+| `@misty-ds/tokens/theme` | `initTheme()` y `themeScript()`: tema del sistema, elección guardada y carga sin parpadeo (próxima versión) |
 | `@misty-ds/tokens/fonts` | Tipografías alojadas en el paquete (requiere un bundler que resuelva `@import` de paquetes) |
 | `@misty-ds/tokens/palette` | `generatePalette()`: genera una rampa de 10 pasos desde un color base |
 
@@ -27,15 +28,18 @@ Disponible desde la `0.3.0`, igual que `@misty-ds/tokens/json/dark`.
 <html data-theme="dark">
 ```
 
-También funciona en un contenedor concreto. El tema no cambia solo; para seguir la preferencia del sistema:
+También funciona en un contenedor concreto. El tema no cambia solo. Para seguir la preferencia del sistema y guardar la elección de quien visita la página (en la próxima versión):
 
 ```js
-const dark = matchMedia('(prefers-color-scheme: dark)');
-const apply = () => (document.documentElement.dataset.theme = dark.matches ? 'dark' : 'light');
-dark.addEventListener('change', apply);
-apply();
+import { initTheme } from '@misty-ds/tokens/theme';
+
+const theme = initTheme();
+button.hidden = theme.forced; // el navegador ya oscurece la página: el botón no haría nada
+button.addEventListener('click', theme.toggle);
 ```
+
+Para que no se vea un instante el tema equivocado al cargar, inserta también `themeScript()` en el `<head>` ([detalles](https://github.com/taoreta-ed/misty/blob/main/docs/tokens.md#utilidad-para-el-tema)).
 
 Los tokens no pintan el fondo de la página: usa uno oscuro detrás del cristal para conservar el contraste.
 
-Documentación completa: [github.com/taoreta-ed/misty](https://github.com/taoreta-ed/misty/blob/main/docs/tokens.md).
+Cambios de cada versión: [CHANGELOG.md](https://github.com/taoreta-ed/misty/blob/main/packages/tokens/CHANGELOG.md). Documentación completa: [github.com/taoreta-ed/misty](https://github.com/taoreta-ed/misty/blob/main/docs/tokens.md).

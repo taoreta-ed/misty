@@ -38,5 +38,5 @@ Traduce los JSON a artefactos consumibles por cada plataforma:
 
 ### 3. Especificación + Adaptadores por Plataforma
 - **Especificación agnóstica** ([components.md](components.md)): define anatomía, variantes, estados y accesibilidad sin amarrarse a un framework.
-- **Adaptador Web (`@misty-ds/web`)**: **Web Components** con [Lit](https://lit.dev) (única dependencia, ~5 KB). Siguen siendo elementos estándar, utilizables en HTML plano, React, Vue, Svelte o Tauri. Los controles son *form-associated* (`ElementInternals`) y comparten las clases base `MistyFormControl` y `MistyCheckable`.
+- **Adaptador Web (`@misty-ds/web`)**: **Web Components** con [Lit](https://lit.dev) (única dependencia, ~5 KB). Siguen siendo elementos estándar, utilizables en HTML plano, React, Vue, Svelte o Tauri. Los controles son *form-associated* (`ElementInternals`) y comparten las clases base `MistyFormControl` y `MistyCheckable`. Los tipos y los datos de autocompletado se generan desde el JSDoc del código al publicar (`prepack`), así que no hay una segunda definición que mantener.
 - **Laboratorio Visual (`apps/lab`)**: entorno interactivo para calibrar materiales en vivo antes de congelar valores en los tokens. Lee sus valores por defecto de `@misty-ds/tokens/json` y `@misty-ds/tokens/json/dark`, así que nunca se desincroniza de la fuente de verdad.

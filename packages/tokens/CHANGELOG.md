@@ -1,0 +1,26 @@
+# Changelog
+
+Cambios de `@misty-ds/tokens`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto.
+
+## Sin publicar
+
+### Añadido
+- `@misty-ds/tokens/theme`: `initTheme()` y `themeScript()` para seguir al sistema, guardar la elección y evitar el parpadeo al cargar. Detecta los navegadores que oscurecen la página por su cuenta, como Samsung Internet, y usa entonces el tema oscuro.
+- `--misty-accent-text-on-backdrop`: texto de acento directamente sobre el fondo, sin cristal detrás.
+- `--misty-accent-icon`, `--misty-success-icon`, `--misty-warning-icon`, `--misty-danger-icon` y `--misty-info-icon`: íconos y puntos de estado. En oscuro son más claros que el paso 6.
+- Tipos de TypeScript.
+
+### Cambiado
+- El tema claro declara `color-scheme: only light` en lugar de `light`, para pedir a los navegadores que no lo oscurezcan.
+
+## 0.3.0
+
+### Añadido
+- Modo oscuro: bloque `[data-theme="dark"]` en `@misty-ds/tokens/css` y export `@misty-ds/tokens/json/dark`.
+
+### Cambiado
+- Cristal recalibrado; **cambia el aspecto de las aplicaciones existentes**: `glass.opacity` 0.5 → 0.55, `glass.nested` 0.5 → 0.9, `glass.saturate` 145 % → 160 % y `glass.outline` 1 → 0.
+
+## 0.2.0
+
+- Primera versión publicada en npm.

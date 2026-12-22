@@ -131,7 +131,7 @@ import '@misty-ds/web';          // registers <misty-surface>, <misty-button>, â
 
 Light is the default theme. For dark, set `data-theme="dark"` on `<html>` or on any container ([details](docs/tokens.md#7-modo-oscuro)).
 
-> Dark mode and the `missing-message` attribute are available since `0.3.0`. Full list of changes in the [roadmap](docs/roadmap.md#v030--modo-oscuro-y-cristal-recalibrado) (in Spanish).
+> Dark mode and the `missing-message` attribute are available since `0.3.0`. Changes in each version: [tokens](packages/tokens/CHANGELOG.md) and [web](packages/web/CHANGELOG.md) (in Spanish).
 
 To try changes without publishing, link the local monorepo from the other project (run `pnpm tokens:build` here first):
 
@@ -147,13 +147,14 @@ The `@misty-ds/tokens` and `@misty-ds/web` packages are published to npm under t
 
 ```bash
 pnpm version:packages minor   # or patch; bumps both packages
+# In both CHANGELOG.md files, replace "Sin publicar" with the new version
 pnpm release:check            # build + contrast + dry run of what would be published
 git commit -am "release: v0.3.0"   # before publishing: pnpm requires a clean git tree
 pnpm release                  # publishes to npm (requires `npm login`)
 git tag v0.3.0 && git push origin main v0.3.0
 ```
 
-`pnpm publish` replaces `workspace:^` with the real version and builds the tokens before packing (`prepack`).
+`pnpm publish` replaces `workspace:^` with the real version and, before packing (`prepack`), builds the tokens and generates the types.
 
 The demo is deployed separately: run the *Deploy lab to GitHub Pages* workflow ([deploy-lab.yml](.github/workflows/deploy-lab.yml)) by hand from the *Actions* tab on GitHub.
 

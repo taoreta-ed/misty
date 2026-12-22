@@ -50,7 +50,9 @@ Los componentes **solo** consumen tokens semánticos. A diferencia de Arco, dond
 | Campos | `--misty-surface-field`, `--misty-surface-field-focus` | `opacity + 8 %` en reposo, `+36 %` con foco |
 | Acento | `--misty-accent-1…10` | referencia a `iris-1…10` |
 | Tintes de acento | `--misty-accent-light-1…4` | accent-6 al 8 / 14 / 22 / 32 % |
-| Texto de acento | `--misty-accent-text` | iris-8 |
+| Texto de acento | `--misty-accent-text` | iris-8, para ir sobre cristal |
+| Texto de acento sobre el fondo | `--misty-accent-text-on-backdrop` | iris-9, para enlaces y etiquetas sin cristal detrás |
+| Íconos y puntos | `--misty-{accent,success,warning,danger,info}-icon` | paso 6 de cada familia |
 | Estados | `--misty-{success,warning,danger,info}-6`, `-light-1…4`, `-text` | misma receta que el acento |
 | Foco | `--misty-focus-ring` | accent-6 al 32 % |
 | Material de cristal | `--misty-glass-effect-filter`, `-edge`, `-highlight`, `-outline` | `backdrop-filter`, canto blanco de 1 px, highlight superior y contorno oscuro |
@@ -114,7 +116,7 @@ Si no se cargan, los tokens caen a la fuente del sistema. Escala de tamaños: `2
 
 ## 4. Contraste garantizado
 
-`pnpm tokens:check` compone cada superficie translúcida sobre fondos representativos (en claro, blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. También comprueba el texto de cada badge sobre su propio tinte (`*-light-2`, o `fill-2` en el neutro) encima del cristal. Cada tema se mide contra sus propios fondos; nueve en el claro y once en el oscuro, y además se comprueban `text-1`, `text-2` y el acento de los enlaces (`accent-9` en claro, `accent-text` en oscuro) directamente sobre el fondo, sin cristal. El nombre grande de la bienvenida cuenta como un fondo más: se verifica el texto de la ventana y de la barra superior encima de sus letras. Se ejecuta automáticamente dentro de `pnpm build`.
+`pnpm tokens:check` compone cada superficie translúcida sobre fondos representativos (en claro, blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. También comprueba el texto de cada badge sobre su propio tinte (`*-light-2`, o `fill-2` en el neutro) encima del cristal. Cada tema se mide contra sus propios fondos; nueve en el claro y once en el oscuro, y además se comprueban `text-1`, `text-2` y `accent-text-on-backdrop` directamente sobre el fondo, sin cristal. En oscuro, los tokens `*-icon` deben alcanzar 3:1. En claro no se exige: el verde y el naranja rondan 2:1, así que ahí un ícono de color debe ir siempre junto a un texto que diga lo mismo. El nombre grande de la bienvenida cuenta como un fondo más: se verifica el texto de la ventana y de la barra superior encima de sus letras. Se ejecuta automáticamente dentro de `pnpm build`.
 
 ---
 
@@ -161,6 +163,8 @@ El tema claro se emite bajo `:root, [data-theme="light"]` y el oscuro bajo `[dat
 | `fill-1…4` | gray-10 al 4 / 7 / 11 / 16 % | blanco al 5 / 9 / 13 / 17 % |
 | `border-1…4` | gray-10 al 6 / 10 / 16 / 26 % | blanco al 8 / 12 / 18 / 28 % |
 | `accent-text` y textos de estado | pasos 8–9 | paso 3 |
+| `accent-text-on-backdrop` | iris-9 | iris-3 |
+| `*-icon` | paso 6 | paso 4 |
 | `*-light-1…4` | paso 6 al 8 / 14 / 22 / 32 % | paso 6 al 14 / 22 / 32 / 44 % |
 | `focus-ring` | accent-6 al 32 % | accent-5 al 55 % |
 | `glass-effect-outline` | gray-10 al 6 % (si `glass.outline` es `1`) | blanco al 10 % (si `glass.outline` es `1`) |
@@ -173,5 +177,36 @@ Notas:
 - Cada bloque declara su `color-scheme`, así que los controles nativos y las barras de desplazamiento también cambian.
 - **El fondo lo pone la aplicación.** El tinte ahumado es más claro que un fondo nocturno, de modo que una capa más densa se ve más elevada. Sobre fondos claros el tema oscuro no garantiza el contraste.
 
-### Fondos del laboratorio
-Los fondos del laboratorio están en `apps/lab/src/scenes.css`; los seis tienen versión clara y oscura. *Milky Way* y *8-bit Day / Night* los dibuja `apps/lab/src/painted-sky.js` en un `<canvas>`, con semilla fija. Son estáticos: animar algo detrás del cristal obligaría a recalcular el desenfoque de todos los paneles en cada fotograma. Si cambias sus colores, actualiza en `check-contrast.mjs` el punto más brillante del fondo nocturno o el más oscuro del diurno.
+### Utilidad para el tema
+
+> Disponible en la próxima versión.
+
+`@misty-ds/tokens/theme` resuelve lo que cada sitio tendría que reescribir: seguir al sistema, guardar la elección y no mostrar un instante el tema equivocado.
+
+```js
+import { initTheme } from '@misty-ds/tokens/theme';
+
+const theme = initTheme({ onChange: (name) => console.log(name) });
+button.hidden = theme.forced;
+button.addEventListener('click', theme.toggle);
+```
+
+| Miembro | Qué hace |
+| :--- | :--- |
+| `theme.theme` | Tema en uso: `light` o `dark` |
+| `theme.set(name)`, `theme.toggle()` | Cambian el tema y guardan la elección |
+| `theme.followSystem()` | Olvida la elección y vuelve al tema del sistema |
+| `theme.forced` | El navegador oscurece la página por su cuenta (ver abajo) |
+
+Opciones: `storageKey` (por defecto `misty-theme`), `onChange(theme)` y `around(change)`, que envuelve cada cambio, por ejemplo para conservar la posición de lectura.
+
+Para evitar el parpadeo, el tema se fija antes del primer pintado con un script en el `<head>`. `themeScript({ storageKey })` devuelve su código; insértalo al compilar o en el servidor, con la misma `storageKey`. El laboratorio lo hace con un plugin de Vite de pocas líneas (`apps/lab/vite.config.js`).
+
+#### Navegadores que oscurecen la página
+Algunos navegadores, como Samsung Internet, pueden oscurecer por su cuenta una página clara. Cambian el color del texto y del cristal, pero no el de las imágenes ni el de un `<canvas>`, y el texto claro acaba sobre un fondo claro. Hay dos defensas:
+
+1. El tema claro declara `color-scheme: only light`, con lo que pide al navegador que no lo toque.
+2. Si el navegador no lo respeta, `initTheme()` y `themeScript()` lo detectan y usan el tema oscuro, que sigue siendo legible. La elección guardada no se borra, pero `forced` vale `true` y conviene ocultar el botón de tema.
+
+### Fondos
+Los seis fondos del laboratorio se publican como [`<misty-backdrop>`](components.md#backdrop-misty-backdrop) y tienen versión clara y oscura. Los degradados están en `packages/web/src/components/misty-backdrop.js`. *Milky Way* y *8-bit Day / Night* los dibuja `packages/web/src/backdrop/painted-sky.js` en un `<canvas>`, con semilla fija. Son estáticos: animar algo detrás del cristal obligaría a recalcular el desenfoque de todos los paneles en cada fotograma. Si cambias sus colores, actualiza en `check-contrast.mjs` el punto más brillante del fondo nocturno o el más oscuro del diurno, y en el componente los colores de sus bordes (`EDGES`).

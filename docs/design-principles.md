@@ -40,5 +40,6 @@ Misty busca una interfaz luminosa, serena y legible: superficies translúcidas c
 | Una sola acción `primary` por vista; `tinted`, `glass` o `ghost` para el resto. | Varias acciones sólidas compitiendo entre sí. |
 | `elevation="1"` para agrupar y `3` para lo que flota (cabeceras fijas, paneles). | Apilar más de dos niveles de cristal sin cambiar de elevación. |
 | Cambiar el color base en `build-palettes.mjs` y regenerar. | Editar pasos sueltos de una paleta a mano. |
+| Usar badges para estados y categorías cortas; siempre van en mayúsculas. | Poner en un badge nombres cuya grafía importa («Node.js»). |
 | Usar un fondo oscuro detrás del cristal con `data-theme="dark"`. | Poner el tema oscuro sobre fondos claros o con grandes zonas brillantes. |
 | Ejecutar `pnpm tokens:check` tras tocar opacidades o colores de texto. | Bajar `glass.opacity` sin verificar el contraste. |
