@@ -2,6 +2,14 @@
 
 Cambios de `@misty-ds/tokens`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto.
 
+## Sin publicar
+
+### Añadido
+- `--misty-border-control`: borde de los controles de formulario, con contraste de 3:1 sobre cristal.
+
+### Cambiado
+- `--misty-focus-ring` es más intenso para alcanzar 3:1 (accent-8 al 80 % en claro y accent-4 al 90 % en oscuro). Si lo usas como sombra pegada al control, sepáralo un poco: `outline: 3px solid var(--misty-focus-ring); outline-offset: 2px`.
+
 ## 0.4.0
 
 ### Añadido

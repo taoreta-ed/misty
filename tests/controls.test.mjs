@@ -1,0 +1,314 @@
+/** Los controles de formulario se comportan como los nativos: envío, clic, reinicio, nombre accesible y foco. */
+import assert from 'node:assert/strict';
+import { describe, test } from 'node:test';
+import { ENGINES, PARALLEL, mount, useLab } from './helpers.mjs';
+
+/** Keeps every submit of `#f` in `window.sent`, as the page sees it. */
+const recordSubmits = (page) =>
+  page.evaluate(() => {
+    window.sent = [];
+    const form = document.getElementById('f');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      window.sent.push({
+        submitter: e.submitter && [e.submitter.name, e.submitter.value],
+        data: [...new FormData(form)],
+        withSubmitter: [...new FormData(form, e.submitter)],
+      });
+    });
+  });
+const sent = (page) => page.evaluate(() => window.sent);
+const count = async (page) => (await sent(page)).length;
+const pressEnterIn = async (page, id) => {
+  await page.locator(`#${id}`).click();
+  await page.keyboard.press('Enter');
+};
+const prop = (page, id, name) => page.evaluate(([i, n]) => document.getElementById(i)[n], [id, name]);
+const formData = (page) => page.evaluate(() => [...new FormData(document.getElementById('f'))]);
+
+for (const engine of Object.keys(ENGINES)) {
+  describe(`controles · ${engine}`, PARALLEL, () => {
+    const openLab = useLab(engine);
+
+    test('Enter en un campo pulsa el botón de envío una sola vez', async () => {
+      const page = await mount(
+        openLab,
+        `<form id="f"><misty-input id="i" name="i" value="x"></misty-input><misty-input></misty-input>
+          <misty-button href="#no" type="submit">Enlace</misty-button><misty-button>Otro</misty-button>
+          <misty-button id="b" type="submit" name="accion" value="guardar">Enviar</misty-button></form>`,
+      );
+      await recordSubmits(page);
+      await pressEnterIn(page, 'i');
+      const [first, ...rest] = await sent(page);
+      assert.deepEqual(rest, []);
+      assert.deepEqual(first.submitter, ['accion', 'guardar']);
+      assert.deepEqual((await page.evaluate(() => window.clicks)).filter((id) => id === 'b'), ['b']);
+      assert.equal(await page.evaluate(() => location.hash), '');
+    });
+
+    test('Enter también funciona con un botón nativo', async () => {
+      const page = await mount(
+        openLab,
+        '<form id="f"><misty-input id="i"></misty-input><button name="n" value="1">Enviar</button></form>',
+      );
+      await recordSubmits(page);
+      await pressEnterIn(page, 'i');
+      assert.deepEqual((await sent(page)).map((s) => s.submitter), [['n', '1']]);
+    });
+
+    test('Enter no envía si el botón está deshabilitado o la página lo cancela', async () => {
+      const page = await mount(
+        openLab,
+        '<form id="f"><misty-input id="i"></misty-input><misty-button id="b" type="submit" disabled>Enviar</misty-button></form>',
+      );
+      await recordSubmits(page);
+      await pressEnterIn(page, 'i');
+      assert.equal(await count(page), 0);
+      await page.evaluate(async () => {
+        const b = document.getElementById('b');
+        b.disabled = false;
+        await b.updateComplete;
+        document.getElementById('i').addEventListener('keydown', (e) => e.preventDefault(), { once: true });
+      });
+      await pressEnterIn(page, 'i');
+      assert.equal(await count(page), 0);
+      await pressEnterIn(page, 'i');
+      assert.equal(await count(page), 1);
+    });
+
+    test('sin botón, Enter solo envía si hay un único campo de texto', async () => {
+      const page = await mount(openLab, '<form id="f"><misty-input id="i"></misty-input><misty-toggle></misty-toggle></form>');
+      await recordSubmits(page);
+      await pressEnterIn(page, 'i');
+      assert.equal(await count(page), 1);
+      await page.evaluate(() => document.getElementById('f').append(document.createElement('misty-input')));
+      await pressEnterIn(page, 'i');
+      assert.equal(await count(page), 1);
+    });
+
+    test('el botón que envía llega en `event.submitter` y su valor no se duplica', async () => {
+      const page = await mount(
+        openLab,
+        `<form id="f"><misty-input name="i" value="x"></misty-input>
+          <misty-button id="b" type="submit" name="accion" value="guardar">Enviar</misty-button></form>`,
+      );
+      await recordSubmits(page);
+      const expected = [['i', 'x'], ['accion', 'guardar']];
+      await page.click('#b');
+      assert.deepEqual(await sent(page), [{ submitter: ['accion', 'guardar'], data: expected, withSubmitter: expected }]);
+      // Nothing is left behind: the button only counts while it submits.
+      assert.deepEqual(await formData(page), [['i', 'x']]);
+      assert.equal(await page.evaluate(() => document.querySelectorAll('#f > button').length), 0);
+    });
+
+    test('un formulario inválido no se envía ni deja restos', async () => {
+      const page = await mount(
+        openLab,
+        `<form id="f"><misty-input id="i" name="i" required></misty-input>
+          <misty-button id="b" type="submit" name="accion" value="guardar">Enviar</misty-button></form>`,
+      );
+      await recordSubmits(page);
+      await page.click('#b');
+      assert.equal(await count(page), 0);
+      assert.equal(await page.evaluate(() => document.querySelectorAll('#f > button').length), 0);
+      assert.deepEqual(await formData(page), [['i', '']]);
+    });
+
+    test('click() actúa como en un control nativo', async () => {
+      const page = await mount(
+        openLab,
+        `<form id="f"><misty-toggle id="t"></misty-toggle><misty-checkbox id="c" indeterminate></misty-checkbox>
+          <misty-checkbox id="d" disabled></misty-checkbox><misty-button id="b" type="submit">Enviar</misty-button>
+          <misty-button id="a" href="#x">Enlace</misty-button></form>`,
+      );
+      await recordSubmits(page);
+      await page.evaluate(() => {
+        window.changes = [];
+        document.getElementById('f').addEventListener('change', (e) => window.changes.push([e.target.id, e.target.checked]));
+        for (const id of ['t', 'c', 'd', 'b', 'a']) document.getElementById(id).click();
+      });
+      await page.waitForFunction(() => location.hash === '#x');
+      assert.deepEqual(await page.evaluate(() => window.changes), [['t', true], ['c', true]]);
+      assert.equal(await prop(page, 'c', 'indeterminate'), false);
+      assert.equal(await count(page), 1);
+      const clicks = await page.evaluate(() => window.clicks);
+      assert.deepEqual(clicks.filter((id) => 'ab'.includes(id)), ['b', 'a']);
+    });
+
+    test('un <label> externo cambia el control una sola vez', async () => {
+      const page = await mount(
+        openLab,
+        `<label for="t" id="l">Fuera</label><misty-toggle id="t"></misty-toggle>
+          <label><span id="m">Dentro</span><misty-checkbox id="c"></misty-checkbox></label>`,
+      );
+      await page.click('#l');
+      assert.equal(await prop(page, 't', 'checked'), true);
+      await page.click('#t');
+      assert.equal(await prop(page, 't', 'checked'), false);
+      await page.click('#m');
+      assert.equal(await prop(page, 'c', 'checked'), true);
+      await page.click('#c');
+      assert.equal(await prop(page, 'c', 'checked'), false);
+    });
+
+    test('teclado: Espacio en ambos y Enter solo en el toggle', async () => {
+      const page = await mount(openLab, '<misty-toggle id="t"></misty-toggle><misty-checkbox id="c"></misty-checkbox>');
+      const press = async (id, key) => {
+        await page.evaluate((i) => document.getElementById(i).focus(), id);
+        await page.keyboard.press(key);
+        return prop(page, id, 'checked');
+      };
+      assert.deepEqual([await press('t', 'Space'), await press('t', 'Enter')], [true, false]);
+      assert.deepEqual([await press('c', 'Space'), await press('c', 'Enter')], [true, true]);
+    });
+
+    test('reset vuelve al estado inicial aunque el control se haya movido', async () => {
+      const page = await mount(
+        openLab,
+        `<form id="f"><misty-checkbox id="c" name="c"></misty-checkbox><misty-toggle id="t" name="t" checked></misty-toggle>
+          <misty-input id="i" name="i" value="inicial"></misty-input></form>`,
+      );
+      const initial = [['t', 'on'], ['i', 'inicial']];
+      assert.deepEqual(await formData(page), initial);
+      await page.click('#c');
+      await page.click('#t');
+      await page.locator('#i').pressSequentially('!');
+      const moved = await page.evaluate(async () => {
+        const form = document.getElementById('f');
+        const controls = [...form.children];
+        await Promise.all(controls.map((el) => el.updateComplete));
+        for (const el of controls) form.append(el);
+        await Promise.all(controls.map((el) => el.updateComplete));
+        const before = Object.fromEntries(new FormData(form));
+        form.reset();
+        await Promise.all(controls.map((el) => el.updateComplete));
+        return { before, after: [...new FormData(form)] };
+      });
+      assert.equal(moved.before.c, 'on');
+      assert.equal(moved.before.t, undefined);
+      assert.deepEqual(moved.after, initial);
+    });
+
+    test('`aria-label` da nombre al control que se enfoca', async () => {
+      const page = await mount(
+        openLab,
+        `<misty-input id="i" aria-label="Buscar"></misty-input><misty-toggle id="t" aria-label="Sonido"></misty-toggle>
+          <misty-checkbox id="c" aria-label="Elegir"></misty-checkbox><misty-button id="b" aria-label="Cerrar">×</misty-button>
+          <misty-button id="a" href="#x" aria-label="Inicio">⌂</misty-button>`,
+      );
+      const named = (id, role, name) => page.locator(`#${id}`).getByRole(role, { name, exact: true }).count();
+      assert.deepEqual(
+        await Promise.all([
+          named('i', 'textbox', 'Buscar'),
+          named('t', 'switch', 'Sonido'),
+          named('c', 'checkbox', 'Elegir'),
+          named('b', 'button', 'Cerrar'),
+          named('a', 'link', 'Inicio'),
+        ]),
+        [1, 1, 1, 1, 1],
+      );
+      await page.evaluate(() => (document.getElementById('i').ariaLabel = 'Filtrar'));
+      assert.equal(await named('i', 'textbox', 'Filtrar'), 1);
+    });
+
+    test('dentro de un <fieldset disabled> se ve igual que con `disabled`', async () => {
+      const page = await mount(
+        openLab,
+        `<form id="f"><fieldset id="s" disabled><misty-input id="i" name="i" value="x"></misty-input></fieldset></form>
+          <misty-input id="d" disabled></misty-input><misty-input id="n"></misty-input>`,
+      );
+      const background = (id) =>
+        page.evaluate((i) => getComputedStyle(document.getElementById(i).shadowRoot.querySelector('.wrap')).backgroundColor, id);
+      assert.equal(await background('i'), await background('d'));
+      assert.deepEqual(await formData(page), []);
+      await page.evaluate(() => (document.getElementById('s').disabled = false));
+      assert.equal(await background('i'), await background('n'));
+    });
+
+    test('se puede volver a habilitar, también dentro de un <fieldset>', async () => {
+      const ids = ['i', 't', 'c', 'b', 'a'];
+      const page = await mount(
+        openLab,
+        `<form><fieldset id="s"><misty-input id="i" disabled></misty-input><misty-toggle id="t" disabled></misty-toggle>
+          <misty-checkbox id="c" disabled></misty-checkbox><misty-button id="b" disabled>B</misty-button>
+          <misty-button id="a" href="#x" disabled>A</misty-button></fieldset></form>`,
+      );
+      /** Changes `disabled` on the controls and on the fieldset, and tells which controls ended up disabled. */
+      const set = (own, fieldset) =>
+        page.evaluate(
+          async ([list, value, parent]) => {
+            const controls = list.map((id) => document.getElementById(id));
+            document.getElementById('s').disabled = parent;
+            for (const el of controls) el.disabled = value;
+            await Promise.all(controls.map((el) => el.updateComplete));
+            return controls
+              .filter((el) => el.shadowRoot.querySelector(':disabled, [aria-disabled="true"]'))
+              .map((el) => el.id);
+          },
+          [ids, own, fieldset],
+        );
+      assert.deepEqual(await set(false, false), []);
+      assert.deepEqual(await set(true, true), ids);
+      assert.deepEqual(await set(false, true), ids);
+      assert.deepEqual(await set(false, false), []);
+    });
+
+    test('`required` y `error` bloquean el envío hasta resolverse', async () => {
+      const page = await mount(
+        openLab,
+        `<form id="f"><misty-checkbox id="c" required missing-message="Acéptalo"></misty-checkbox>
+          <misty-input id="i" required></misty-input><misty-button id="b" type="submit">Enviar</misty-button></form>`,
+      );
+      await recordSubmits(page);
+      assert.equal(await prop(page, 'c', 'validationMessage'), 'Acéptalo');
+      assert.equal(await page.evaluate(() => document.getElementById('i').validity.valueMissing), true);
+      await page.click('#c');
+      await page.locator('#i').pressSequentially('x');
+      await page.evaluate(() => (document.getElementById('i').error = 'Ya existe'));
+      await page.click('#b');
+      assert.equal(await prop(page, 'i', 'validationMessage'), 'Ya existe');
+      assert.equal(await count(page), 0);
+      await page.evaluate(() => (document.getElementById('i').error = null));
+      await page.click('#b');
+      assert.equal(await count(page), 1);
+    });
+  });
+}
+
+describe('controles · alto contraste', PARALLEL, () => {
+  const openLab = useLab('chromium');
+  const MARKUP = `<misty-input id="i"></misty-input><misty-button id="b">B</misty-button>
+    <misty-button id="a" href="#x" variant="ghost">A</misty-button><misty-surface id="s" interactive tabindex="0">S</misty-surface>
+    <misty-toggle id="t"></misty-toggle><misty-toggle id="t1" checked></misty-toggle>
+    <misty-checkbox id="c"></misty-checkbox><misty-checkbox id="c1" checked></misty-checkbox>`;
+
+  for (const forcedColors of ['active', 'none']) {
+    test(`todos los controles muestran el foco (colores forzados: ${forcedColors})`, async () => {
+      const page = await mount(openLab, MARKUP, { forcedColors });
+      for (const id of ['i', 'b', 'a', 's', 't', 'c']) {
+        await page.evaluate((name) => document.getElementById(name).focus(), id);
+        await page.keyboard.press('Shift'); // the last input is the keyboard, so `:focus-visible` applies
+        const outline = await page.evaluate((name) => {
+          const { outlineStyle, outlineWidth } = getComputedStyle(
+            document.getElementById(name).shadowRoot.querySelector('.wrap, .track, .box, .glass, button, a'),
+          );
+          return `${outlineStyle} ${outlineWidth}`;
+        }, id);
+        assert.equal(outline, 'solid 3px', id);
+      }
+    });
+  }
+
+  test('se distingue si un control está marcado', async () => {
+    const page = await mount(openLab, MARKUP, { forcedColors: 'active' });
+    const background = (id, part) =>
+      page.evaluate(
+        ([name, selector]) => getComputedStyle(document.getElementById(name).shadowRoot.querySelector(selector)).backgroundColor,
+        [id, part],
+      );
+    assert.notEqual(await background('t', '.track'), await background('t1', '.track'));
+    assert.notEqual(await background('t1', '.thumb'), await background('t1', '.track'));
+    assert.notEqual(await background('t', '.thumb'), await background('t', '.track'));
+    assert.notEqual(await background('c', '.box'), await background('c1', '.box'));
+  });
+});

@@ -1,6 +1,7 @@
 import { html, css, nothing } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { MistyFormControl } from '../base/form-control.js';
+import { submitImplicitly } from '../base/submit.js';
 import { reset, motion, focusRing } from '../styles/shared.js';
 
 /**
@@ -56,19 +57,20 @@ export class MistyInput extends MistyFormControl {
         background: var(--misty-surface-field);
         -webkit-backdrop-filter: var(--misty-glass-effect-filter);
         backdrop-filter: var(--misty-glass-effect-filter);
-        border: 1px solid var(--misty-border-3);
+        border: 1px solid var(--misty-border-control, var(--misty-border-4));
         box-shadow: inset 0 1px 2px var(--misty-fill-2);
         transition: var(--_transition);
       }
 
       .wrap:hover {
-        border-color: var(--misty-border-4);
+        border-color: var(--misty-text-3);
       }
 
       .wrap:focus-within {
         background: var(--misty-surface-field-focus);
         border-color: var(--misty-accent-6);
-        box-shadow: var(--_focus-ring);
+        outline: var(--_focus-ring);
+        outline-offset: var(--_focus-gap);
       }
 
       :host([error]) .wrap {
@@ -76,10 +78,10 @@ export class MistyInput extends MistyFormControl {
       }
 
       :host([error]) .wrap:focus-within {
-        box-shadow: 0 0 0 3px var(--misty-danger-light-3);
+        outline-color: color-mix(in srgb, var(--misty-danger-text) 80%, transparent);
       }
 
-      :host([disabled]) .wrap {
+      :host(:disabled) .wrap {
         background: var(--misty-fill-1);
         border-color: var(--misty-border-2);
         box-shadow: none;
@@ -116,6 +118,10 @@ export class MistyInput extends MistyFormControl {
       :host([error]) .message {
         color: var(--misty-danger-text);
         font-weight: var(--misty-font-weight-medium);
+      }
+
+      @media (forced-colors: active) {
+        :host(:disabled) .wrap { border-color: GrayText; }
       }
     `,
   ];
@@ -213,10 +219,12 @@ export class MistyInput extends MistyFormControl {
             autocomplete=${this.autocomplete ?? nothing}
             ?disabled=${this.isDisabled}
             ?required=${this.required}
+            aria-label=${this.ariaLabel ?? nothing}
             aria-invalid=${invalid ? 'true' : 'false'}
             aria-describedby=${message ? 'message' : nothing}
             @input=${this._onInput}
             @change=${this._onChange}
+            @keypress=${this._onKeyPress}
           />
         </div>
         <div class="message" id="message" ?hidden=${!message}>${message}</div>
@@ -233,5 +241,13 @@ export class MistyInput extends MistyFormControl {
   _onChange(e) {
     e.stopPropagation();
     this.emit('change');
+  }
+
+  /**
+   * The native input is not part of the form, so Enter does not submit it. `keypress` is the event browsers use
+   * for this: it does not fire while composing text (IME) or if the page cancels `keydown`.
+   */
+  _onKeyPress(e) {
+    if (e.key === 'Enter') submitImplicitly(this.form);
   }
 }

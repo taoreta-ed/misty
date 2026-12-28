@@ -1,21 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { ENGINES, useLab } from './helpers.mjs';
-
-/** Opens the lab with only this markup on top. Clicks on elements with an id are kept in `window.clicks`. */
-async function mount(openLab, markup) {
-  const page = await openLab();
-  await page.evaluate(async (html) => {
-    const host = document.createElement('div');
-    host.style.cssText = 'position: fixed; inset: 0; z-index: 99; padding: 20px; background: #fff';
-    host.innerHTML = html;
-    document.body.append(host);
-    window.clicks = [];
-    host.querySelectorAll('[id]').forEach((el) => el.addEventListener('click', () => window.clicks.push(el.id)));
-    await Promise.all([...host.querySelectorAll('misty-button, misty-badge')].map((el) => el.updateComplete));
-  }, markup);
-  return page;
-}
+import { ENGINES, PARALLEL, mount, useLab } from './helpers.mjs';
 
 const inner = (page, id) =>
   page.evaluate((name) => {
@@ -27,7 +12,7 @@ const inner = (page, id) =>
 const state = (page) => page.evaluate(() => [window.clicks.join(), location.hash]);
 
 for (const engine of Object.keys(ENGINES)) {
-  describe(`componentes · ${engine}`, { concurrency: true }, () => {
+  describe(`componentes · ${engine}`, PARALLEL, () => {
     const openLab = useLab(engine);
 
     test('misty-button con `href` es un enlace del mismo tamaño', async () => {

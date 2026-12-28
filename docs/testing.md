@@ -5,6 +5,7 @@ Qué se comprueba, cómo y cuándo. Las automáticas cubren el comportamiento; l
 | Cuándo | Qué ejecutar |
 | :--- | :--- |
 | Antes de integrar un cambio en `main` | `pnpm build && pnpm test` |
+| En cada *pull request* y en `main` | Nada: [ci.yml](../.github/workflows/ci.yml) ejecuta el build y las pruebas |
 | Si el cambio se ve | Además, `pnpm screenshots` y revisar `git diff` ([comparación visual](#2-comparación-visual)) |
 | Si toca el fondo, el tema o la barra superior | Además, la [lista de teléfonos](#3-en-teléfonos) |
 
@@ -19,6 +20,7 @@ Prueban el laboratorio ya compilado, así que ejecuta antes `pnpm build` (que ta
 | `tests/theme.test.mjs` | El tema sigue al sistema, guarda la elección, no parpadea al cargar y pasa a oscuro si Chromium oscurece la página por su cuenta |
 | `tests/backdrop.test.mjs` | El fondo cubre la ventana, da color a la página y a las barras, y `contained` no afecta al resto |
 | `tests/components.test.mjs` | `misty-button` como botón y como enlace (teclado, deshabilitado, formularios), que se pueda personalizar desde fuera como antes, y badges siempre en mayúsculas |
+| `tests/controls.test.mjs` | Los controles de formulario se comportan como los nativos: envío con `Enter` y con el botón, `click()`, `<label>`, teclado, `reset`, validación, deshabilitar y volver a habilitar, `aria-label`, y foco visible también en alto contraste |
 | `tests/packages.test.mjs` | Lo que se publicaría en npm: contenido de los paquetes y tipos en un proyecto TypeScript estricto |
 
 Para ejecutar solo una parte: `node --test tests/theme.test.mjs`.

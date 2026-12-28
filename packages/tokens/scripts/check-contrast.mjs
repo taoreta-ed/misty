@@ -106,6 +106,10 @@ const BADGE_MIN = 4.5;
 const ICONS = ['Accent', 'Success', 'Warning', 'Danger', 'Info'];
 const ICON_MIN = 3;
 
+/** Outlines a control needs to be found (WCAG 1.4.11). The focus ring also shows up directly on the backdrop. */
+const OUTLINES = ['FocusRing', 'BorderControl'];
+const OUTLINE_MIN = 3;
+
 /** e.g. "color-mix(in srgb, #5b5ce6 14%, transparent)" → { rgb, alpha } */
 const parseTint = (name, value) => {
   const m = value.match(/^color-mix\(in srgb, (#[0-9a-f]{6}) ([\d.]+)%, transparent\)$/i);
@@ -130,10 +134,16 @@ for (const { name: theme, tokens, backdrops, bare, icons, wordmark } of THEMES) 
     }
   };
 
+  const checkOutline = (name, bg, where) => {
+    const { rgb, alpha } = parseTint(name, tokens[name]);
+    check(name, composite(rgb, alpha, bg), bg, OUTLINE_MIN, where);
+  };
+
   for (const [bdName, bdHex] of Object.entries(backdrops)) {
     const backdrop = hexToRgb(bdHex);
 
     for (const token of bare) check(token, hexToRgb(tokens[token]), backdrop, 4.5, `directly over ${bdName}`);
+    checkOutline('FocusRing', backdrop, `directly over ${bdName}`);
 
     for (const surfaceName of SURFACES) {
       const surface = parseGlass(tokens[surfaceName]);
@@ -141,6 +151,7 @@ for (const { name: theme, tokens, backdrops, bare, icons, wordmark } of THEMES) 
       const where = `on ${surfaceName} over ${bdName}`;
 
       for (const { token, min } of RULES) check(token, hexToRgb(tokens[token]), glass, min, where);
+      for (const name of OUTLINES) checkOutline(name, glass, where);
 
       // Badges: status text sits on its own translucent tint (light-2) over the glass.
       if (!BADGE_SURFACES.includes(surfaceName)) continue;

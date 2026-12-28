@@ -46,6 +46,7 @@ Los componentes **solo** consumen tokens semánticos. A diferencia de Arco, dond
 | Texto sobre acento | `--misty-text-on-accent` | blanco |
 | Rellenos | `--misty-fill-1…4` | gray-10 al 4 / 7 / 11 / 16 % |
 | Bordes | `--misty-border-1…4` | gray-10 al 6 / 10 / 16 / 26 % |
+| Borde de controles | `--misty-border-control` | gray-10 al 55 %; delimita campos, casillas y toggles (los `border-1…4` solo decoran) |
 | Superficies | `--misty-surface-1/2/3/popup` | tinte del cristal a `opacity − 10 %`, `opacity`, `+14 %`, `+30 %` |
 | Campos | `--misty-surface-field`, `--misty-surface-field-focus` | `opacity + 8 %` en reposo, `+36 %` con foco |
 | Acento | `--misty-accent-1…10` | referencia a `iris-1…10` |
@@ -54,7 +55,7 @@ Los componentes **solo** consumen tokens semánticos. A diferencia de Arco, dond
 | Texto de acento sobre el fondo | `--misty-accent-text-on-backdrop` | iris-9, para enlaces y etiquetas sin cristal detrás |
 | Íconos y puntos | `--misty-{accent,success,warning,danger,info}-icon` | paso 6 de cada familia |
 | Estados | `--misty-{success,warning,danger,info}-6`, `-light-1…4`, `-text` | misma receta que el acento |
-| Foco | `--misty-focus-ring` | accent-6 al 32 % |
+| Foco | `--misty-focus-ring` | accent-8 al 80 % |
 | Material de cristal | `--misty-glass-effect-filter`, `-edge`, `-highlight`, `-outline` | `backdrop-filter`, canto blanco de 1 px, highlight superior y contorno oscuro |
 | Elevación | `--misty-elevation-1…3` | sombra de 2 capas; su alfa se escala con `--misty-glass-shadow-strength` |
 
@@ -116,7 +117,7 @@ Si no se cargan, los tokens caen a la fuente del sistema. Escala de tamaños: `2
 
 ## 4. Contraste garantizado
 
-`pnpm tokens:check` compone cada superficie translúcida sobre fondos representativos (en claro, blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. También comprueba el texto de cada badge sobre su propio tinte (`*-light-2`, o `fill-2` en el neutro) encima del cristal. Cada tema se mide contra sus propios fondos; nueve en el claro y once en el oscuro, y además se comprueban `text-1`, `text-2` y `accent-text-on-backdrop` directamente sobre el fondo, sin cristal. En oscuro, los tokens `*-icon` deben alcanzar 3:1. En claro no se exige: el verde y el naranja rondan 2:1 y el punto del badge es decorativo, porque su texto ya comunica el estado. El nombre grande de la bienvenida cuenta como un fondo más: se verifica el texto de la ventana y de la barra superior encima de sus letras. Se ejecuta automáticamente dentro de `pnpm build`.
+`pnpm tokens:check` compone cada superficie translúcida sobre fondos representativos (en claro, blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. También comprueba el texto de cada badge sobre su propio tinte (`*-light-2`, o `fill-2` en el neutro) encima del cristal. Cada tema se mide contra sus propios fondos; nueve en el claro y once en el oscuro, y además se comprueban `text-1`, `text-2` y `accent-text-on-backdrop` directamente sobre el fondo, sin cristal. En oscuro, los tokens `*-icon` deben alcanzar 3:1. En claro no se exige: el verde y el naranja rondan 2:1 y el punto del badge es decorativo, porque su texto ya comunica el estado. `focus-ring` y `border-control` deben alcanzar 3:1 sobre cristal en ambos temas, y `focus-ring` también directamente sobre el fondo. El nombre grande de la bienvenida cuenta como un fondo más: se verifica el texto de la ventana y de la barra superior encima de sus letras. Se ejecuta automáticamente dentro de `pnpm build`.
 
 ---
 
@@ -166,7 +167,8 @@ El tema claro se emite bajo `:root, [data-theme="light"]` y el oscuro bajo `[dat
 | `accent-text-on-backdrop` | iris-9 | iris-3 |
 | `*-icon` | paso 6 | paso 4 |
 | `*-light-1…4` | paso 6 al 8 / 14 / 22 / 32 % | paso 6 al 14 / 22 / 32 / 44 % |
-| `focus-ring` | accent-6 al 32 % | accent-5 al 55 % |
+| `border-control` | gray-10 al 55 % | blanco al 40 % |
+| `focus-ring` | accent-8 al 80 % | accent-4 al 90 % |
 | `glass-effect-outline` | gray-10 al 6 % (si `glass.outline` es `1`) | blanco al 10 % (si `glass.outline` es `1`) |
 | `elevation-1…3` | sombras gray-10 | sombras negras con más alfa |
 

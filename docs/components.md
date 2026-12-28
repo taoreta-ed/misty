@@ -5,7 +5,11 @@ Contrato **agnóstico a la tecnología** de cada componente, junto con su implem
 Reglas comunes:
 - Solo consumen tokens semánticos (`--misty-text-*`, `--misty-fill-*`, `--misty-surface-*`, …). Nada de colores fijos.
 - Los controles de formulario son **form-associated** (`ElementInternals`): participan en `<form>`, `FormData`, `reset`, validación nativa y en el `disabled` de un `<fieldset>`.
-- El foco visible usa `--misty-focus-ring`. Se respeta `prefers-reduced-motion`.
+- El foco visible es un contorno translúcido de 3 px en `--misty-focus-ring`, separado 2 px del control. Se respeta `prefers-reduced-motion`.
+- El borde de los controles usa `--misty-border-control`. Tanto el foco como ese borde alcanzan 3:1 ([contraste](tokens.md#4-contraste-garantizado)).
+- En los modos de alto contraste (`forced-colors`) usan los colores del sistema: se distinguen el foco, lo marcado y lo deshabilitado.
+- Sin etiqueta visible, `aria-label` da nombre al control: `<misty-button aria-label="Cerrar">×</misty-button>`.
+- `click()` actúa como en un control nativo. Un `<label for>` externo también los activa, pero todavía no les da nombre accesible: usa `label` o `aria-label`.
 - Todos exponen `form`, `validity`, `validationMessage`, `checkValidity()`, `reportValidity()` y `focus()`, como los controles nativos.
 - Los eventos `input` y `change` atraviesan el Shadow DOM (`composed: true`).
 - El paquete incluye tipos de TypeScript y datos para el autocompletado en HTML ([cómo activarlo](../packages/web/README.md#autocompletado)).
@@ -41,6 +45,8 @@ Radio de esquinas: `--misty-radius-md`. CSS part: `surface`.
 | `target`, `rel`, `download` | Iguales que en un `<a>`. Solo con `href`. | — |
 | `disabled` | booleano | — |
 
+Al enviar, `event.submitter` es un botón nativo temporal con el mismo `name` y `value`, porque el navegador no admite un elemento propio en ese papel. Funciona con `new FormData(form, event.submitter)`, pero no es el `misty-button`: identifícalo por `name` o `value`.
+
 Usa `href` cuando la acción lleva a otra página o sección, para que el navegador la trate como un enlace (abrir en otra pestaña, copiar la dirección). `type`, `name` y `value` se ignoran. Con `disabled`, el enlace pierde su destino y se anuncia como deshabilitado.
 
 ```html
@@ -57,6 +63,7 @@ Atributos: `label`, `placeholder`, `value`, `helper`, `error`, `type`, `name`, `
 
 - El `<label>` está vinculado al `<input>` interno. El `helper` o el `error` se exponen mediante `aria-describedby`.
 - Con `error`, el campo queda en `aria-invalid="true"` y reporta `customError` en su `validity`. Sin `error`, hereda la validación del `<input>` interno (`required`, `type="email"`…).
+- `Enter` envía el formulario como en un campo nativo: pulsa el primer botón `submit` y, si no hay ninguno, envía solo si es el único campo de texto. Para evitarlo, cancela `keydown`.
 - `select()` selecciona el texto.
 - Al recibir foco, el cristal pasa de `surface-field` a `surface-field-focus` (más opaco) para priorizar la lectura.
 - Radio de esquinas: `--misty-radius-sm`.
