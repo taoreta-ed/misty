@@ -2,6 +2,23 @@
 
 Cambios de `@misty-ds/web`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto. Actualiza `@misty-ds/tokens` a la misma versión.
 
+## Sin publicar
+
+### Añadido
+- `aria-label` en `misty-input`, `misty-toggle`, `misty-checkbox` y `misty-button`: da nombre al control cuando no hay etiqueta visible.
+- Compatibilidad con los modos de alto contraste (`forced-colors`).
+
+### Cambiado
+- **Cambia el aspecto del foco y de los bordes.** El foco pasa a ser un contorno separado del control, y el campo, la casilla y el toggle usan el nuevo `--misty-border-control`, más marcado. Con tokens anteriores a esta versión usan `--misty-border-4`.
+- `Enter` en un `misty-input` envía el formulario, como en un campo nativo. Para evitarlo, cancela `keydown`.
+
+### Corregido
+- Un control deshabilitado no volvía a funcionar al asignar `disabled = false`.
+- Al enviar con `misty-button`, `event.submitter` llegaba como `null`. Ahora es un botón nativo temporal con el mismo `name` y `value`.
+- `click()` no hacía nada en `misty-button`, `misty-toggle` y `misty-checkbox`, ni un `<label>` externo en los dos últimos.
+- `reset` devolvía `misty-toggle` y `misty-checkbox` a un estado equivocado si el elemento se había movido en la página.
+- `misty-input` no se veía deshabilitado dentro de un `<fieldset disabled>`.
+
 ## 0.4.0
 
 ### Añadido

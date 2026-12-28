@@ -46,6 +46,22 @@ Cambios respecto a la `0.3.0`. El detalle está en el changelog de [tokens](../p
 
 ---
 
+## v0.5.0 — Formularios y accesibilidad (sin publicar)
+Cambios respecto a la `0.4.0`. El detalle está en el changelog de [tokens](../packages/tokens/CHANGELOG.md) y de [web](../packages/web/CHANGELOG.md):
+
+- **Formularios**: los controles se comportan como los nativos (`Enter`, `event.submitter`, `click()`, `<label>`, `reset` y `disabled`).
+- **Accesibilidad**: `aria-label`, alto contraste, y foco y bordes con contraste de 3:1, verificado en `tokens:check`.
+- **CI**: build y pruebas en cada *pull request*.
+
+---
+
+## Camino a la v1
+- **`0.6.0`**: completar `misty-input` (`readonly`, `maxlength`, `pattern`, `min` / `max` / `step`, `inputmode`), que un `<label for>` externo dé nombre accesible al control, y añadir select y diálogo.
+- **`1.0.0-rc`**: definir la API pública, terminar la guía de uso por componente y la escala tipográfica, probarla en un proyecto real y completar la lista de teléfonos.
+- Para la 1.x: editor de gradientes, navbar, pestañas, toasts y Rust.
+
+---
+
 ## Fase 2 — Presentación, Temas y Fondos (Siguiente)
 - ~~**Capturas en el README**~~ ✔ `pnpm build && pnpm screenshots` (Playwright) genera la bienvenida del laboratorio sobre cada fondo y una imagen por sección en `docs/images/`, además de la imagen para compartir el enlace (`apps/lab/public/og.png`). Los README de la raíz las enlazan con rutas relativas; los de los paquetes, con URL absoluta de GitHub para que también se vean en npm. Hay que regenerarlas tras cada cambio visual.
 - ~~**Rediseño del laboratorio**~~ ✔ Página pública en español e inglés: una bienvenida con una ventana de cristal que se arrastra sobre el nombre y, debajo, el laboratorio en tres capítulos (Fundamentos, Componentes y En contexto). El calibrador pasa a ser un panel flotante. Publicada en [GitHub Pages](https://taoreta-ed.github.io/misty/) con el workflow manual `deploy-lab.yml`.
