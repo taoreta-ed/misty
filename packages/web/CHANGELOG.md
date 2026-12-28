@@ -18,6 +18,7 @@ Cambios de `@misty-ds/web`. Mientras la versión sea `0.x`, un cambio *minor* pu
 - `click()` no hacía nada en `misty-button`, `misty-toggle` y `misty-checkbox`, ni un `<label>` externo en los dos últimos.
 - `reset` devolvía `misty-toggle` y `misty-checkbox` a un estado equivocado si el elemento se había movido en la página.
 - `misty-input` no se veía deshabilitado dentro de un `<fieldset disabled>`.
+- Safari en iOS ampliaba la página al enfocar un `misty-input`. En iOS, su texto mide ahora al menos 16 px; en el resto sigue igual, y la altura no cambia.
 
 ## 0.4.0
 

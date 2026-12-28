@@ -66,6 +66,7 @@ Atributos: `label`, `placeholder`, `value`, `helper`, `error`, `type`, `name`, `
 - `Enter` envía el formulario como en un campo nativo: pulsa el primer botón `submit` y, si no hay ninguno, envía solo si es el único campo de texto. Para evitarlo, cancela `keydown`.
 - `select()` selecciona el texto.
 - Al recibir foco, el cristal pasa de `surface-field` a `surface-field-focus` (más opaco) para priorizar la lectura.
+- El texto mide `--misty-font-size-md` (14 px). En iOS mide al menos 16 px, porque Safari amplía la página al enfocar un campo con texto más pequeño; la altura no cambia. Si cambias el tamaño con `::part(input)`, no bajes de 16 px en iOS.
 - Radio de esquinas: `--misty-radius-sm`.
 - CSS parts: `field`, `input`.
 

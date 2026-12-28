@@ -253,6 +253,34 @@ for (const engine of Object.keys(ENGINES)) {
       assert.deepEqual(await set(false, false), []);
     });
 
+    test('el texto del campo mide 14 px en escritorio y al menos 16 px en iOS, con la misma altura', async () => {
+      const page = await mount(
+        openLab,
+        '<misty-input id="i"></misty-input><misty-input id="g" style="--misty-font-size-md: 20px"></misty-input>',
+      );
+      const measure = () =>
+        page.evaluate(() =>
+          ['i', 'g'].map((id) => {
+            const input = document.getElementById(id).shadowRoot.querySelector('input');
+            return [getComputedStyle(input).fontSize, input.getBoundingClientRect().height];
+          }),
+        );
+      assert.deepEqual(await measure(), [['14px', 36], ['20px', 36]]);
+      // No desktop engine matches the iOS condition, so its rules are applied by hand. The zoom itself needs a phone.
+      const conditions = await page.evaluate(() => {
+        const rules = customElements
+          .get('misty-input')
+          .elementStyles.flatMap(({ styleSheet }) => [...styleSheet.cssRules])
+          .filter((rule) => rule instanceof CSSSupportsRule);
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(rules.flatMap((rule) => [...rule.cssRules].map((r) => r.cssText)).join(''));
+        for (const id of ['i', 'g']) document.getElementById(id).shadowRoot.adoptedStyleSheets.push(sheet);
+        return rules.map((rule) => rule.conditionText);
+      });
+      assert.deepEqual(conditions, ['(-webkit-touch-callout: none)']);
+      assert.deepEqual(await measure(), [['16px', 36], ['20px', 36]]);
+    });
+
     test('`required` y `error` bloquean el envío hasta resolverse', async () => {
       const page = await mount(
         openLab,
