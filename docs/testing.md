@@ -56,3 +56,4 @@ Si algo falla, añade `?diagnostico` a la dirección y haz una captura: muestra 
 | 2026-12-22 | Samsung Internet 31, modo oscuro | Falla el paso 5: el navegador repinta la página y no se puede detectar. [Limitación conocida](tokens.md#navegadores-que-oscurecen-la-página) |
 | 2026-12-22 | Samsung Internet, en claro | Se ve bien, según quien lo probó; sin capturas |
 | 2026-12-22 | Android, Chrome en oscuro | Tema nocturno correcto y legible en la bienvenida. Sin capturas del resto |
+| 2026-12-28 | iPhone, Safari, con la 0.5.0 | Falla el paso 7: la página se ampliaba al tocar un campo. Corregido en `cdc262e` y comprobado en el mismo teléfono. Sin notas del resto |

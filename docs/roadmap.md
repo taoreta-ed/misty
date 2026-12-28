@@ -51,6 +51,7 @@ Cambios respecto a la `0.4.0`. El detalle está en el changelog de [tokens](../p
 
 - **Formularios**: los controles se comportan como los nativos (`Enter`, `event.submitter`, `click()`, `<label>`, `reset` y `disabled`).
 - **Accesibilidad**: `aria-label`, alto contraste, y foco y bordes con contraste de 3:1, verificado en `tokens:check`.
+- **iPhone**: Safari ya no amplía la página al tocar un `misty-input`.
 - **CI**: build y pruebas en cada *pull request*.
 
 ---
