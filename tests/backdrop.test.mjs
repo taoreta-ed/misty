@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { ENGINES, assertColor, pixels, rgb, useLab } from './helpers.mjs';
+import { ENGINES, PARALLEL, assertColor, eventually, pixels, rgb, useLab } from './helpers.mjs';
 
 const themeColor = (page) =>
   page.evaluate(() => [...document.querySelectorAll('meta[name="theme-color"]')].map((el) => el.content).join());
@@ -9,7 +9,7 @@ const setScene = (page, scene) =>
   page.evaluate((name) => document.querySelector(`[data-scene-btn="${name}"]`).click(), scene);
 
 for (const engine of Object.keys(ENGINES)) {
-  describe(`fondo · ${engine}`, { concurrency: true }, () => {
+  describe(`fondo · ${engine}`, PARALLEL, () => {
     const openLab = useLab(engine);
 
     test('cubre la ventana sin crear scroll lateral', async () => {
@@ -125,10 +125,11 @@ for (const engine of Object.keys(ENGINES)) {
       const height = await page.evaluate(() => document.documentElement.scrollHeight);
       for (const y of [0, 100, 600, Math.round(height / 2), height - 1500, height]) {
         await page.evaluate((top) => scrollTo(0, top), y);
-        await page.waitForTimeout(80);
-        const [top, bottom] = await pixels(page, [[5, 2], [5, 697]]);
-        assertColor(top, '#8FC4F2', `arriba, scroll ${y}`);
-        assertColor(bottom, '#97A6DC', `abajo, scroll ${y}`);
+        await eventually(async () => {
+          const [top, bottom] = await pixels(page, [[5, 2], [5, 697]]);
+          assertColor(top, '#8FC4F2', `arriba, scroll ${y}`);
+          assertColor(bottom, '#97A6DC', `abajo, scroll ${y}`);
+        });
       }
       // Más allá del final de la página solo se ve el color liso.
       assert.equal(await pageColor(page), rgb('#97A6DC'));

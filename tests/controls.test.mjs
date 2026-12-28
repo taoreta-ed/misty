@@ -1,7 +1,7 @@
 /** Los controles de formulario se comportan como los nativos: envío, clic, reinicio, nombre accesible y foco. */
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { ENGINES, mount, useLab } from './helpers.mjs';
+import { ENGINES, PARALLEL, mount, useLab } from './helpers.mjs';
 
 /** Keeps every submit of `#f` in `window.sent`, as the page sees it. */
 const recordSubmits = (page) =>
@@ -27,7 +27,7 @@ const prop = (page, id, name) => page.evaluate(([i, n]) => document.getElementBy
 const formData = (page) => page.evaluate(() => [...new FormData(document.getElementById('f'))]);
 
 for (const engine of Object.keys(ENGINES)) {
-  describe(`controles · ${engine}`, { concurrency: true }, () => {
+  describe(`controles · ${engine}`, PARALLEL, () => {
     const openLab = useLab(engine);
 
     test('Enter en un campo pulsa el botón de envío una sola vez', async () => {
@@ -275,7 +275,7 @@ for (const engine of Object.keys(ENGINES)) {
   });
 }
 
-describe('controles · alto contraste', { concurrency: true }, () => {
+describe('controles · alto contraste', PARALLEL, () => {
   const openLab = useLab('chromium');
   const MARKUP = `<misty-input id="i"></misty-input><misty-button id="b">B</misty-button>
     <misty-button id="a" href="#x" variant="ghost">A</misty-button><misty-surface id="s" interactive tabindex="0">S</misty-surface>

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { ENGINES, mount, useLab } from './helpers.mjs';
+import { ENGINES, PARALLEL, mount, useLab } from './helpers.mjs';
 
 const inner = (page, id) =>
   page.evaluate((name) => {
@@ -12,7 +12,7 @@ const inner = (page, id) =>
 const state = (page) => page.evaluate(() => [window.clicks.join(), location.hash]);
 
 for (const engine of Object.keys(ENGINES)) {
-  describe(`componentes · ${engine}`, { concurrency: true }, () => {
+  describe(`componentes · ${engine}`, PARALLEL, () => {
     const openLab = useLab(engine);
 
     test('misty-button con `href` es un enlace del mismo tamaño', async () => {

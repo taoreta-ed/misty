@@ -1,10 +1,17 @@
 import assert from 'node:assert/strict';
 import { after, before } from 'node:test';
+import { availableParallelism } from 'node:os';
 import { chromium, webkit } from 'playwright';
 import { serveDist } from '../scripts/serve-dist.mjs';
 
 /** Chromium stands for Chrome and Edge; WebKit, for Safari. Neither reproduces Samsung Internet's dark mode. */
 export const ENGINES = { chromium, webkit };
+
+/**
+ * Pages a `describe` opens at once. Node already runs several files in parallel, and without a GPU (as in CI)
+ * every WebKit page paints the glass on the CPU: with too many, they all time out.
+ */
+export const PARALLEL = { concurrency: Math.max(2, Math.floor(availableParallelism() / 2)) };
 
 export const rgb = (hex) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
 
@@ -12,6 +19,19 @@ export const rgb = (hex) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i 
 export function assertColor(actual, hex, message) {
   const [a, b] = [actual, rgb(hex)].map((color) => color.match(/\d+/g).map(Number));
   assert.ok(a.every((v, i) => Math.abs(v - b[i]) <= 2), `${message}: ${actual}, se esperaba ${rgb(hex)}`);
+}
+
+/** Repeats a check until it passes. After `timeout` ms, the last failure counts. */
+export async function eventually(check, timeout = 3000) {
+  const end = Date.now() + timeout;
+  for (;;) {
+    try {
+      return await check();
+    } catch (error) {
+      if (Date.now() > end) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+  }
 }
 
 /**
@@ -48,6 +68,8 @@ export function useLab(engine) {
       await session.send('Emulation.setAutoDarkModeOverride', { enabled: true });
     }
     await page.goto(server.url + path, { waitUntil: 'networkidle' });
+    // On a slow machine the network can be idle before the lab's script has run.
+    await page.waitForFunction(() => !document.querySelector(':not(:defined)'));
     return page;
   };
 }

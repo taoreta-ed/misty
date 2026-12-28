@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { ENGINES, useLab } from './helpers.mjs';
+import { ENGINES, PARALLEL, useLab } from './helpers.mjs';
 
 const KEY = 'misty-lab-theme';
 const save = (theme) => ({ script: ([key, value]) => localStorage.setItem(key, value), arg: [KEY, theme] });
@@ -8,7 +8,7 @@ const theme = (page) => page.evaluate(() => document.documentElement.dataset.the
 const saved = (page) => page.evaluate((key) => localStorage.getItem(key), KEY);
 
 for (const engine of Object.keys(ENGINES)) {
-  describe(`tema · ${engine}`, { concurrency: true }, () => {
+  describe(`tema · ${engine}`, PARALLEL, () => {
     const openLab = useLab(engine);
 
     test('sigue al sistema mientras no se elija uno', async () => {
@@ -50,7 +50,7 @@ for (const engine of Object.keys(ENGINES)) {
 
 // Chromium puede oscurecer una página clara por su cuenta. El modo oscuro de Samsung Internet es otro: no se
 // puede simular ni detectar (ver docs/tokens.md).
-describe('tema · modo oscuro forzado', { concurrency: true }, () => {
+describe('tema · modo oscuro forzado', PARALLEL, () => {
   const openLab = useLab('chromium');
   const buttonHidden = (page) => page.evaluate(() => document.getElementById('theme-toggle').hidden);
 
