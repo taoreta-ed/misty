@@ -46,7 +46,7 @@ Cambios respecto a la `0.3.0`. El detalle está en el changelog de [tokens](../p
 
 ---
 
-## v0.5.0 — Formularios y accesibilidad (sin publicar)
+## v0.5.0 — Formularios y accesibilidad
 Cambios respecto a la `0.4.0`. El detalle está en el changelog de [tokens](../packages/tokens/CHANGELOG.md) y de [web](../packages/web/CHANGELOG.md):
 
 - **Formularios**: los controles se comportan como los nativos (`Enter`, `event.submitter`, `click()`, `<label>`, `reset` y `disabled`).
