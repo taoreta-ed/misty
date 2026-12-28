@@ -2,7 +2,7 @@
 
 Cambios de `@misty-ds/tokens`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto.
 
-## Sin publicar
+## 0.5.0
 
 ### Añadido
 - `--misty-border-control`: borde de los controles de formulario, con contraste de 3:1 sobre cristal.

@@ -99,6 +99,13 @@ export class MistyInput extends MistyFormControl {
         color: var(--misty-text-1);
       }
 
+      /* Safari on iOS zooms the page into any focused field with text under 16px. Only iOS supports this property. */
+      @supports (-webkit-touch-callout: none) {
+        input {
+          font-size: max(16px, var(--misty-font-size-md));
+        }
+      }
+
       input::placeholder {
         color: var(--misty-text-3);
         opacity: 1;
