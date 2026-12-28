@@ -53,8 +53,8 @@ code {
 .on-sky { --misty-accent-text: var(--misty-accent-text-on-backdrop); }
 
 :is(a, button, input, .lab):focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--misty-focus-ring);
+  outline: 3px solid var(--misty-focus-ring);
+  outline-offset: 2px;
   border-radius: var(--misty-radius-sm);
 }
 

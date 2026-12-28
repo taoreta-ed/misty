@@ -274,3 +274,41 @@ for (const engine of Object.keys(ENGINES)) {
     });
   });
 }
+
+describe('controles · alto contraste', { concurrency: true }, () => {
+  const openLab = useLab('chromium');
+  const MARKUP = `<misty-input id="i"></misty-input><misty-button id="b">B</misty-button>
+    <misty-button id="a" href="#x" variant="ghost">A</misty-button><misty-surface id="s" interactive tabindex="0">S</misty-surface>
+    <misty-toggle id="t"></misty-toggle><misty-toggle id="t1" checked></misty-toggle>
+    <misty-checkbox id="c"></misty-checkbox><misty-checkbox id="c1" checked></misty-checkbox>`;
+
+  for (const forcedColors of ['active', 'none']) {
+    test(`todos los controles muestran el foco (colores forzados: ${forcedColors})`, async () => {
+      const page = await mount(openLab, MARKUP, { forcedColors });
+      for (const id of ['i', 'b', 'a', 's', 't', 'c']) {
+        await page.evaluate((name) => document.getElementById(name).focus(), id);
+        await page.keyboard.press('Shift'); // the last input is the keyboard, so `:focus-visible` applies
+        const outline = await page.evaluate((name) => {
+          const { outlineStyle, outlineWidth } = getComputedStyle(
+            document.getElementById(name).shadowRoot.querySelector('.wrap, .track, .box, .glass, button, a'),
+          );
+          return `${outlineStyle} ${outlineWidth}`;
+        }, id);
+        assert.equal(outline, 'solid 3px', id);
+      }
+    });
+  }
+
+  test('se distingue si un control está marcado', async () => {
+    const page = await mount(openLab, MARKUP, { forcedColors: 'active' });
+    const background = (id, part) =>
+      page.evaluate(
+        ([name, selector]) => getComputedStyle(document.getElementById(name).shadowRoot.querySelector(selector)).backgroundColor,
+        [id, part],
+      );
+    assert.notEqual(await background('t', '.track'), await background('t1', '.track'));
+    assert.notEqual(await background('t1', '.thumb'), await background('t1', '.track'));
+    assert.notEqual(await background('t', '.thumb'), await background('t', '.track'));
+    assert.notEqual(await background('c', '.box'), await background('c1', '.box'));
+  });
+});

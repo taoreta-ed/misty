@@ -52,6 +52,9 @@
     "4": {
       "$value": "color-mix(in srgb, {color.white} 28%, transparent)"
     },
+    "control": {
+      "$value": "color-mix(in srgb, {color.white} 40%, transparent)"
+    },
     "$description": "Translucent white strokes"
   },
   "glass-effect": {
@@ -104,7 +107,7 @@
     }
   },
   "focus-ring": {
-    "$value": "color-mix(in srgb, {accent.5} 55%, transparent)"
+    "$value": "color-mix(in srgb, {accent.4} 90%, transparent)"
   },
   "success": {
     "text": {

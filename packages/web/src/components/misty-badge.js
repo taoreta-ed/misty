@@ -74,6 +74,10 @@ export class MistyBadge extends LitElement {
         width: 6px;
         height: 6px;
       }
+
+      @media (forced-colors: active) {
+        .dot { background: CanvasText; }
+      }
     `,
   ];
 

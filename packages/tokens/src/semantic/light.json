@@ -50,6 +50,10 @@
     },
     "4": {
       "$value": "color-mix(in srgb, {color.gray.10} 26%, transparent)"
+    },
+    "control": {
+      "$value": "color-mix(in srgb, {color.gray.10} 55%, transparent)",
+      "$description": "Outline of form controls. Reaches 3:1 on glass (WCAG 1.4.11), unlike 1-4, which only decorate"
     }
   },
   "surface": {
@@ -164,7 +168,8 @@
     }
   },
   "focus-ring": {
-    "$value": "color-mix(in srgb, {accent.6} 32%, transparent)"
+    "$value": "color-mix(in srgb, {accent.8} 80%, transparent)",
+    "$description": "Outline of the focused element. Reaches 3:1 on glass and directly on the backdrop"
   },
   "success": {
     "6": {

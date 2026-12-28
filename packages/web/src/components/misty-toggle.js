@@ -44,7 +44,7 @@ export class MistyToggle extends MistyCheckable {
         height: 22px;
         border-radius: var(--misty-radius-pill);
         background: var(--misty-fill-3);
-        border: 1px solid var(--misty-border-2);
+        border: 1px solid var(--misty-border-control, var(--misty-border-4));
         -webkit-backdrop-filter: var(--misty-glass-effect-filter);
         backdrop-filter: var(--misty-glass-effect-filter);
         transition: var(--_transition);
@@ -81,12 +81,26 @@ export class MistyToggle extends MistyCheckable {
       }
 
       .control:focus-visible .track {
-        box-shadow: var(--_focus-ring);
+        outline: var(--_focus-ring);
+        outline-offset: var(--_focus-gap);
       }
 
       .label {
         font-size: var(--misty-font-size-md);
         color: var(--misty-text-1);
+      }
+
+      @media (forced-colors: active) {
+        .thumb { background: ButtonText; }
+        :host([checked]) .control .track { background: Highlight; border-color: Highlight; }
+        :host([checked]) .thumb { background: HighlightText; }
+        :host([disabled]) .control,
+        .control[aria-disabled='true'] { opacity: 1; }
+        .control[aria-disabled='true'] .label { color: GrayText; }
+        .control[aria-disabled='true'] .track { border-color: GrayText; }
+        .control[aria-disabled='true'] .thumb { background: GrayText; }
+        :host([checked]) .control[aria-disabled='true'] .track { background: GrayText; border-color: GrayText; }
+        :host([checked]) .control[aria-disabled='true'] .thumb { background: Canvas; }
       }
     `,
   ];

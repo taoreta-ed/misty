@@ -1,5 +1,5 @@
 import { LitElement, html, css } from 'lit';
-import { reset, motion, glass } from '../styles/shared.js';
+import { reset, motion, glass, focusRing } from '../styles/shared.js';
 
 /**
  * Frosted glass container.
@@ -20,6 +20,7 @@ export class MistySurface extends LitElement {
     reset,
     motion,
     glass,
+    focusRing,
     css`
       :host {
         display: block;
@@ -64,7 +65,8 @@ export class MistySurface extends LitElement {
       }
 
       :host([interactive]:focus-visible) .glass {
-        box-shadow: var(--_shadow), 0 0 0 3px var(--misty-focus-ring);
+        outline: var(--_focus-ring);
+        outline-offset: var(--_focus-gap);
       }
 
       :host([interactive]:active) {

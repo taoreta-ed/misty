@@ -567,8 +567,8 @@ input[type='range'] {
 }
 
 .swatch:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--misty-focus-ring);
+  outline: 3px solid var(--misty-focus-ring);
+  outline-offset: 2px;
 }
 
 .color-picker {

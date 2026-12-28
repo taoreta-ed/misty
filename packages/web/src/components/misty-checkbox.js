@@ -47,7 +47,7 @@ export class MistyCheckbox extends MistyCheckable {
         display: inline-grid;
         place-items: center;
         background: var(--misty-surface-field);
-        border: 1px solid var(--misty-border-4);
+        border: 1px solid var(--misty-border-control, var(--misty-border-4));
         -webkit-backdrop-filter: var(--misty-glass-effect-filter);
         backdrop-filter: var(--misty-glass-effect-filter);
         transition: var(--_transition);
@@ -98,12 +98,22 @@ export class MistyCheckbox extends MistyCheckable {
       }
 
       .control:focus-visible .box {
-        box-shadow: var(--_focus-ring);
+        outline: var(--_focus-ring);
+        outline-offset: var(--_focus-gap);
       }
 
       .label {
         font-size: var(--misty-font-size-md);
         color: var(--misty-text-1);
+      }
+
+      @media (forced-colors: active) {
+        svg { stroke: HighlightText; }
+        :host(:is([checked], [indeterminate])) .control .box { background: Highlight; border-color: Highlight; }
+        .control[aria-disabled='true'] { opacity: 1; }
+        .control[aria-disabled='true'] .label { color: GrayText; }
+        .control[aria-disabled='true'] .box { border-color: GrayText; }
+        :host(:is([checked], [indeterminate])) .control[aria-disabled='true'] .box { background: GrayText; border-color: GrayText; }
       }
     `,
   ];

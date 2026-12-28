@@ -57,19 +57,20 @@ export class MistyInput extends MistyFormControl {
         background: var(--misty-surface-field);
         -webkit-backdrop-filter: var(--misty-glass-effect-filter);
         backdrop-filter: var(--misty-glass-effect-filter);
-        border: 1px solid var(--misty-border-3);
+        border: 1px solid var(--misty-border-control, var(--misty-border-4));
         box-shadow: inset 0 1px 2px var(--misty-fill-2);
         transition: var(--_transition);
       }
 
       .wrap:hover {
-        border-color: var(--misty-border-4);
+        border-color: var(--misty-text-3);
       }
 
       .wrap:focus-within {
         background: var(--misty-surface-field-focus);
         border-color: var(--misty-accent-6);
-        box-shadow: var(--_focus-ring);
+        outline: var(--_focus-ring);
+        outline-offset: var(--_focus-gap);
       }
 
       :host([error]) .wrap {
@@ -77,7 +78,7 @@ export class MistyInput extends MistyFormControl {
       }
 
       :host([error]) .wrap:focus-within {
-        box-shadow: 0 0 0 3px var(--misty-danger-light-3);
+        outline-color: color-mix(in srgb, var(--misty-danger-text) 80%, transparent);
       }
 
       :host(:disabled) .wrap {
@@ -117,6 +118,10 @@ export class MistyInput extends MistyFormControl {
       :host([error]) .message {
         color: var(--misty-danger-text);
         font-weight: var(--misty-font-weight-medium);
+      }
+
+      @media (forced-colors: active) {
+        :host(:disabled) .wrap { border-color: GrayText; }
       }
     `,
   ];

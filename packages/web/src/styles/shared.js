@@ -73,9 +73,14 @@ export const glass = css`
   }
 `;
 
-/** Focus ring used by every interactive control. */
+/**
+ * Focus ring used by every interactive element: `outline: var(--_focus-ring)` with
+ * `outline-offset: var(--_focus-gap)`. The gap separates it from solid accent controls. It is an outline and
+ * not a shadow because high contrast modes remove shadows.
+ */
 export const focusRing = css`
   :host {
-    --_focus-ring: 0 0 0 3px var(--misty-focus-ring);
+    --_focus-ring: 3px solid var(--misty-focus-ring);
+    --_focus-gap: 2px;
   }
 `;

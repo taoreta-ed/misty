@@ -116,8 +116,8 @@ export class MistyButton extends MistyFormControl {
       :host([variant='ghost']) :is(button, a):active:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-fill-3); }
 
       :is(button, a):focus-visible {
-        outline: none;
-        box-shadow: var(--_focus-ring);
+        outline: var(--_focus-ring);
+        outline-offset: var(--_focus-gap);
       }
 
       :is(button, a):is(:disabled, [aria-disabled='true']) {
@@ -144,6 +144,13 @@ export class MistyButton extends MistyFormControl {
       }
 
       @media (prefers-reduced-motion: reduce) {
+        .ripple { display: none; }
+      }
+
+      @media (forced-colors: active) {
+        :is(button, a) { background: ButtonFace; border-color: ButtonText; color: ButtonText; }
+        a { border-color: LinkText; color: LinkText; }
+        :is(button, a):is(:disabled, [aria-disabled='true']) { border-color: GrayText; color: GrayText; opacity: 1; }
         .ripple { display: none; }
       }
     `,
