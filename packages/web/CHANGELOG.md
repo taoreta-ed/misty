@@ -2,7 +2,7 @@
 
 Cambios de `@misty-ds/web`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto. Actualiza `@misty-ds/tokens` a la misma versión.
 
-## Sin publicar
+## 0.5.0
 
 ### Añadido
 - `aria-label` en `misty-input`, `misty-toggle`, `misty-checkbox` y `misty-button`: da nombre al control cuando no hay etiqueta visible.
