@@ -1,4 +1,4 @@
-import { html, css } from 'lit';
+import { html, css, nothing } from 'lit';
 import { MistyCheckable } from '../base/checkable.js';
 import { reset, motion, focusRing } from '../styles/shared.js';
 
@@ -128,10 +128,10 @@ export class MistyCheckbox extends MistyCheckable {
         class="control"
         role="checkbox"
         tabindex=${this.isDisabled ? -1 : 0}
+        aria-label=${this.ariaLabel ?? nothing}
         aria-checked=${this.indeterminate ? 'mixed' : String(this.checked)}
         aria-disabled=${String(this.isDisabled)}
         aria-required=${String(this.required)}
-        @click=${this.toggle}
         @keydown=${this.handleKeyDown}
       >
         <span class="box">

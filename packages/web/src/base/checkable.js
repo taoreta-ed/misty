@@ -16,7 +16,7 @@ function nativeMissingMessage() {
 /**
  * Shared behaviour for binary controls (toggle, checkbox):
  * checked state, keyboard handling, ARIA, form value and required validation.
- * Subclasses render an element with `class="control"` and `role` set.
+ * Subclasses render an element with `class="control"` and `role` set. Clicks are handled on the host.
  * @attr {string} missing-message - replaces the browser's message for a required control
  */
 export class MistyCheckable extends MistyFormControl {
@@ -51,12 +51,16 @@ export class MistyCheckable extends MistyFormControl {
      * @type {string | null | undefined}
      */
     this.missingMessage; // only declares the type (see `properties`)
-    this._defaultChecked = false;
+    /** @type {boolean | undefined} */
+    this._defaultChecked = undefined;
+    // On the host, so `click()` and an external <label> also work.
+    this.addEventListener('click', () => this.toggle());
   }
 
   connectedCallback() {
     super.connectedCallback();
-    this._defaultChecked = this.hasAttribute('checked');
+    // Only the first time: `checked` is reflected, so when the element moves the attribute is the current state.
+    this._defaultChecked ??= this.hasAttribute('checked');
   }
 
   updated(changed) {
@@ -74,7 +78,7 @@ export class MistyCheckable extends MistyFormControl {
   }
 
   formResetCallback() {
-    this.checked = this._defaultChecked;
+    this.checked = Boolean(this._defaultChecked);
   }
 
   formStateRestoreCallback(state) {

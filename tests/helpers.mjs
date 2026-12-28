@@ -52,6 +52,21 @@ export function useLab(engine) {
   };
 }
 
+/** Opens the lab with only this markup on top. Clicks on elements with an id are kept in `window.clicks`. */
+export async function mount(openLab, markup, options) {
+  const page = await openLab(options);
+  await page.evaluate(async (html) => {
+    const host = document.createElement('div');
+    host.style.cssText = 'position: fixed; inset: 0; z-index: 99; padding: 20px; background: #fff';
+    host.innerHTML = html;
+    document.body.append(host);
+    window.clicks = [];
+    host.querySelectorAll('[id]').forEach((el) => el.addEventListener('click', () => window.clicks.push(el.id)));
+    await Promise.all([...host.querySelectorAll('*')].map((el) => el.updateComplete));
+  }, markup);
+  return page;
+}
+
 /** Color of some pixels of the window, as `rgb(r, g, b)`. */
 export async function pixels(page, points) {
   const shot = (await page.screenshot({ scale: 'css' })).toString('base64');

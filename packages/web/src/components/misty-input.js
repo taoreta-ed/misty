@@ -1,6 +1,7 @@
 import { html, css, nothing } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { MistyFormControl } from '../base/form-control.js';
+import { submitImplicitly } from '../base/submit.js';
 import { reset, motion, focusRing } from '../styles/shared.js';
 
 /**
@@ -79,7 +80,7 @@ export class MistyInput extends MistyFormControl {
         box-shadow: 0 0 0 3px var(--misty-danger-light-3);
       }
 
-      :host([disabled]) .wrap {
+      :host(:disabled) .wrap {
         background: var(--misty-fill-1);
         border-color: var(--misty-border-2);
         box-shadow: none;
@@ -213,10 +214,12 @@ export class MistyInput extends MistyFormControl {
             autocomplete=${this.autocomplete ?? nothing}
             ?disabled=${this.isDisabled}
             ?required=${this.required}
+            aria-label=${this.ariaLabel ?? nothing}
             aria-invalid=${invalid ? 'true' : 'false'}
             aria-describedby=${message ? 'message' : nothing}
             @input=${this._onInput}
             @change=${this._onChange}
+            @keypress=${this._onKeyPress}
           />
         </div>
         <div class="message" id="message" ?hidden=${!message}>${message}</div>
@@ -233,5 +236,13 @@ export class MistyInput extends MistyFormControl {
   _onChange(e) {
     e.stopPropagation();
     this.emit('change');
+  }
+
+  /**
+   * The native input is not part of the form, so Enter does not submit it. `keypress` is the event browsers use
+   * for this: it does not fire while composing text (IME) or if the page cancels `keydown`.
+   */
+  _onKeyPress(e) {
+    if (e.key === 'Enter') submitImplicitly(this.form);
   }
 }

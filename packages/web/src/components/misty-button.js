@@ -1,5 +1,6 @@
 import { html, css, nothing } from 'lit';
 import { MistyFormControl } from '../base/form-control.js';
+import { submitWith } from '../base/submit.js';
 import { reset, motion, focusRing } from '../styles/shared.js';
 
 /**
@@ -197,6 +198,13 @@ export class MistyButton extends MistyFormControl {
     this.renderRoot.querySelector('button, a')?.focus(options);
   }
 
+  /** Presses the button, or follows the link. */
+  click() {
+    const button = /** @type {HTMLElement | null} */ (this.renderRoot?.querySelector('button, a'));
+    if (button) button.click();
+    else super.click();
+  }
+
   render() {
     return this.href == null ? this._renderButton() : this._renderLink();
   }
@@ -206,6 +214,7 @@ export class MistyButton extends MistyFormControl {
       <button
         part="button"
         type="button"
+        aria-label=${this.ariaLabel ?? nothing}
         ?disabled=${this.isDisabled}
         @pointerdown=${this._ripple}
         @click=${this._onClick}
@@ -226,6 +235,7 @@ export class MistyButton extends MistyFormControl {
         rel=${this.rel ?? nothing}
         download=${this.download ?? nothing}
         role=${off ? 'link' : nothing}
+        aria-label=${this.ariaLabel ?? nothing}
         aria-disabled=${off ? 'true' : nothing}
         @pointerdown=${this._ripple}
         @click=${this._onLinkClick}
@@ -244,10 +254,7 @@ export class MistyButton extends MistyFormControl {
     const form = this.form;
     if (!form || this.isDisabled) return;
     if (this.type === 'submit') {
-      // Mirror the native submitter so FormData includes this button's name/value.
-      if (this.name) this.internals.setFormValue(this.value);
-      form.requestSubmit();
-      this.internals.setFormValue(null);
+      submitWith(form, { name: this.name, value: this.value });
     } else if (this.type === 'reset') {
       form.reset();
     }
