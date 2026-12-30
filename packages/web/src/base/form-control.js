@@ -1,5 +1,17 @@
 import { LitElement, isServer } from 'lit';
 
+/** Text of a <label>, without the content of the control it may wrap. */
+function labelText(label, control) {
+  const filter = (node) => {
+    if (node === control) return NodeFilter.FILTER_REJECT;
+    return node.nodeType === Node.TEXT_NODE ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+  };
+  const walker = document.createTreeWalker(label, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, filter);
+  let text = '';
+  while (walker.nextNode()) text += walker.currentNode.nodeValue;
+  return text.replace(/\s+/g, ' ').trim();
+}
+
 /**
  * Base class for form-associated Misty controls.
  * Uses ElementInternals so controls take part in <form> submission, reset,
@@ -34,6 +46,44 @@ export class MistyFormControl extends LitElement {
     /** @type {boolean} */
     this.required = false;
     this._formDisabled = false;
+    /**
+     * External <label> elements that name the control
+     * @type {HTMLLabelElement[]}
+     */
+    this._labels = [];
+    // Nothing tells when a <label> is added or edited later.
+    this.addEventListener('focusin', () => {
+      if (!this._namesItself) this.requestUpdate();
+    });
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    // The <label> may come after the control in a page that is still loading.
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => this.requestUpdate(), { once: true });
+    }
+  }
+
+  /** Whether the control has a name of its own. An external <label> then only activates it. */
+  get _namesItself() {
+    return Boolean(this.ariaLabel || /** @type {any} */ (this).label);
+  }
+
+  /** `aria-label` for the inner control: the one on the host or, without it, the text of the external labels. */
+  get _accessibleName() {
+    return this.ariaLabel || this._labels.map((label) => labelText(label, this)).join(' ') || undefined;
+  }
+
+  /**
+   * Points the inner control to the external labels, so its name follows their text. Browsers that cannot
+   * reference elements across the shadow boundary use the copy in `_accessibleName`.
+   * @param {Element | null} control
+   */
+  _linkLabels(control) {
+    if (control && 'ariaLabelledByElements' in control) {
+      control.ariaLabelledByElements = this._labels.length ? this._labels : null;
+    }
   }
 
   /** True when disabled directly or through a disabled <fieldset>. */
@@ -67,7 +117,9 @@ export class MistyFormControl extends LitElement {
    */
   willUpdate(changed) {
     super.willUpdate(changed);
-    if (!isServer && changed.has('disabled')) this.toggleAttribute('disabled', Boolean(this.disabled));
+    if (isServer) return;
+    if (changed.has('disabled')) this.toggleAttribute('disabled', Boolean(this.disabled));
+    this._labels = this._namesItself ? [] : /** @type {HTMLLabelElement[]} */ ([...(this.internals.labels ?? [])]);
   }
 
   formDisabledCallback(disabled) {

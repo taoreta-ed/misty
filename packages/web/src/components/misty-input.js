@@ -180,6 +180,7 @@ export class MistyInput extends MistyFormControl {
 
   updated(changed) {
     super.updated(changed);
+    this._linkLabels(this._input);
     this.internals.setFormValue(this.value);
     this._syncValidity();
   }
@@ -226,7 +227,7 @@ export class MistyInput extends MistyFormControl {
             autocomplete=${this.autocomplete ?? nothing}
             ?disabled=${this.isDisabled}
             ?required=${this.required}
-            aria-label=${this.ariaLabel ?? nothing}
+            aria-label=${this._accessibleName ?? nothing}
             aria-invalid=${invalid ? 'true' : 'false'}
             aria-describedby=${message ? 'message' : nothing}
             @input=${this._onInput}

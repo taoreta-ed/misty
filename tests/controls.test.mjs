@@ -1,7 +1,7 @@
 /** Los controles de formulario se comportan como los nativos: envío, clic, reinicio, nombre accesible y foco. */
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { ENGINES, PARALLEL, mount, useLab } from './helpers.mjs';
+import { ENGINES, PARALLEL, eventually, mount, useLab } from './helpers.mjs';
 
 /** Keeps every submit of `#f` in `window.sent`, as the page sees it. */
 const recordSubmits = (page) =>
@@ -209,6 +209,53 @@ for (const engine of Object.keys(ENGINES)) {
       );
       await page.evaluate(() => (document.getElementById('i').ariaLabel = 'Filtrar'));
       assert.equal(await named('i', 'textbox', 'Filtrar'), 1);
+    });
+
+    test('un <label> externo da nombre al control que se enfoca', async () => {
+      const page = await mount(
+        openLab,
+        `<label for="i" id="l">Correo</label><misty-input id="i" helper="Ayuda"></misty-input>
+          <label>Sonido <misty-toggle id="t"></misty-toggle></label>
+          <misty-checkbox id="c"></misty-checkbox><label for="c">Elegir</label><label for="c">fila</label>
+          <label for="own">Fuera</label><misty-input id="own" label="Dentro"></misty-input>
+          <label for="aria">Fuera</label><misty-input id="aria" aria-label="Propio"></misty-input>
+          <label for="slot">Fuera</label><misty-checkbox id="slot">Contenido</misty-checkbox>`,
+      );
+      const named = (id, role, name) => page.locator(`#${id}`).getByRole(role, { name, exact: true }).count();
+      assert.deepEqual(
+        await Promise.all([
+          named('i', 'textbox', 'Correo'),
+          named('t', 'switch', 'Sonido'),
+          named('c', 'checkbox', 'Elegir fila'),
+          named('own', 'textbox', 'Dentro'),
+          named('aria', 'textbox', 'Propio'),
+          named('slot', 'checkbox', 'Contenido'),
+        ]),
+        [1, 1, 1, 1, 1, 1],
+      );
+      const linked = (id) =>
+        page.evaluate((i) => {
+          const control = document.getElementById(i).shadowRoot.querySelector('input, .control');
+          return (control.ariaLabelledByElements ?? []).map((el) => el.textContent.trim());
+        }, id);
+      assert.deepEqual(await Promise.all(['i', 'c', 'own', 'aria', 'slot'].map(linked)), [['Correo'], ['Elegir', 'fila'], [], [], []]);
+
+      // The name follows the text, and a label added later counts when the control gets the focus.
+      await page.evaluate(() => {
+        document.getElementById('l').textContent = 'Email';
+        document.getElementById('t').parentElement.replaceWith(document.getElementById('t'));
+        document.getElementById('t').insertAdjacentHTML('beforebegin', '<label for="t">Volumen</label>');
+      });
+      assert.deepEqual(await linked('i'), ['Email']);
+      for (const id of ['i', 't']) await page.evaluate((i) => document.getElementById(i).focus(), id);
+      await eventually(async () => assert.deepEqual([await named('i', 'textbox', 'Email'), await named('t', 'switch', 'Volumen')], [1, 1]));
+      if (engine === 'chromium') {
+        // Playwright works out the names itself; this is what the browser tells a screen reader.
+        const session = await page.context().newCDPSession(page);
+        const { nodes } = await session.send('Accessibility.getFullAXTree');
+        const names = nodes.filter((n) => ['textbox', 'switch', 'checkbox'].includes(n.role?.value)).map((n) => n.name?.value.trim());
+        for (const name of ['Email', 'Volumen', 'Elegir fila', 'Dentro', 'Propio', 'Contenido']) assert.ok(names.includes(name), `${name}: ${names}`);
+      }
     });
 
     test('dentro de un <fieldset disabled> se ve igual que con `disabled`', async () => {

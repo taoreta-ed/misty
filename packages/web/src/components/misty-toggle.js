@@ -111,7 +111,7 @@ export class MistyToggle extends MistyCheckable {
         class="control"
         role="switch"
         tabindex=${this.isDisabled ? -1 : 0}
-        aria-label=${this.ariaLabel ?? nothing}
+        aria-label=${this._accessibleName ?? nothing}
         aria-checked=${String(this.checked)}
         aria-disabled=${String(this.isDisabled)}
         aria-required=${String(this.required)}
