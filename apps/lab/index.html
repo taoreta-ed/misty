@@ -417,6 +417,131 @@
               </div>
             </section>
 
+            <!-- Select -->
+            <section class="showcase-section spec" id="seleccion">
+              <div class="spec-info on-sky">
+                <h3 data-i18n="select.title">Selección</h3>
+                <code class="tag">&lt;misty-select&gt;</code>
+                <p data-i18n="select.intro">Una lista de cristal, igual en todos los navegadores y en el móvil. Se abre donde cabe, y al escribir busca.</p>
+                <a href="https://github.com/taoreta-ed/misty/blob/main/docs/components.md#select-misty-select" data-i18n="spec.link">Ver especificación</a>
+              </div>
+
+              <misty-surface elevation="2">
+                <div class="select-grid">
+                  <misty-select
+                    label="Región del servidor"
+                    placeholder="Elige una región"
+                    data-i18n-attr="label:select.region;placeholder:select.regionPlaceholder"
+                  >
+                    <option value="na" data-i18n="select.northAmerica">Norteamérica</option>
+                    <option value="sa" data-i18n="select.southAmerica">Sudamérica</option>
+                    <option value="eu" data-i18n="select.europe">Europa</option>
+                    <option value="af" data-i18n="select.africa">África</option>
+                    <option value="as" data-i18n="select.asia">Asia</option>
+                    <option value="oc" disabled data-i18n="select.oceania">Oceanía (próximamente)</option>
+                  </misty-select>
+                  <misty-select
+                    label="Copia de seguridad"
+                    helper="Se guarda una copia completa del proyecto."
+                    data-i18n-attr="label:select.backup;helper:select.backupHelper"
+                  >
+                    <option value="hour" data-i18n="select.hourly">Cada hora</option>
+                    <option value="day" selected data-i18n="select.daily">Cada día</option>
+                    <option value="week" data-i18n="select.weekly">Cada semana</option>
+                    <option value="month" data-i18n="select.monthly">Cada mes</option>
+                    <option value="live" disabled data-i18n="select.live">En tiempo real</option>
+                  </misty-select>
+                  <misty-select
+                    label="Plan"
+                    error="Este plan no admite más miembros."
+                    data-i18n-attr="label:select.plan;error:select.planError"
+                  >
+                    <option value="free" data-i18n="select.free">Gratuito</option>
+                    <option value="personal" selected data-i18n="select.personal">Personal</option>
+                    <option value="team" data-i18n="select.team">Equipo</option>
+                    <option value="company" data-i18n="select.company">Empresa</option>
+                    <option value="school" disabled data-i18n="select.school">Educación</option>
+                  </misty-select>
+                  <misty-select label="Zona horaria" disabled data-i18n-attr="label:select.zone">
+                    <option value="auto" selected data-i18n="select.zoneAuto">Automática</option>
+                    <option value="utc" data-i18n="select.zoneUtc">Universal (UTC)</option>
+                    <option value="mx" data-i18n="select.zoneMexico">Ciudad de México</option>
+                    <option value="es" data-i18n="select.zoneMadrid">Madrid</option>
+                    <option value="jp" disabled data-i18n="select.zoneTokyo">Tokio</option>
+                  </misty-select>
+                </div>
+              </misty-surface>
+            </section>
+
+            <!-- Dialog -->
+            <section class="showcase-section spec" id="dialogo">
+              <div class="spec-info on-sky">
+                <h3 data-i18n="dialog.title">Diálogo</h3>
+                <code class="tag">&lt;misty-dialog&gt;</code>
+                <p data-i18n="dialog.intro">Un panel flotante sobre la página, que queda detrás de la niebla. En el móvil baja hasta el pulgar.</p>
+                <a href="https://github.com/taoreta-ed/misty/blob/main/docs/components.md#dialog-misty-dialog" data-i18n="spec.link">Ver especificación</a>
+              </div>
+
+              <misty-surface elevation="2">
+                <div class="dialog-demo">
+                  <misty-button variant="tinted" data-opens="dialog-confirm" data-i18n="dialog.openConfirm">Eliminar proyecto…</misty-button>
+                  <misty-button variant="glass" data-opens="dialog-form" data-i18n="dialog.openForm">Nuevo proyecto…</misty-button>
+                  <code class="muted" id="dialog-output" role="status"></code>
+                </div>
+
+                <misty-dialog
+                  id="dialog-confirm"
+                  size="sm"
+                  heading="¿Eliminar el proyecto?"
+                  close-label="Cerrar"
+                  data-i18n-attr="heading:dialog.confirmTitle;close-label:dialog.close"
+                >
+                  <p data-i18n="dialog.confirmText">Se borrarán sus 12 archivos y todas las copias de seguridad. No se puede deshacer.</p>
+                  <form method="dialog" slot="footer">
+                    <misty-button type="submit" variant="ghost" value="cancel" data-i18n="dialog.cancel">Cancelar</misty-button>
+                    <misty-button type="submit" value="delete" data-i18n="dialog.delete">Eliminar</misty-button>
+                  </form>
+                </misty-dialog>
+
+                <misty-dialog
+                  id="dialog-form"
+                  heading="Nuevo proyecto"
+                  close-label="Cerrar"
+                  data-i18n-attr="heading:dialog.formTitle;close-label:dialog.close"
+                >
+                  <form method="dialog" id="new-project" class="form-fields">
+                    <misty-input
+                      autofocus
+                      name="name"
+                      label="Nombre"
+                      placeholder="ej. Misty Desktop Shell"
+                      required
+                      data-i18n-attr="label:dialog.name;placeholder:control.namePlaceholder"
+                    ></misty-input>
+                    <misty-select
+                      name="region"
+                      label="Región del servidor"
+                      placeholder="Elige una región"
+                      required
+                      data-i18n-attr="label:select.region;placeholder:select.regionPlaceholder"
+                    >
+                      <option value="na" data-i18n="select.northAmerica">Norteamérica</option>
+                      <option value="sa" data-i18n="select.southAmerica">Sudamérica</option>
+                      <option value="eu" data-i18n="select.europe">Europa</option>
+                      <option value="af" data-i18n="select.africa">África</option>
+                      <option value="as" data-i18n="select.asia">Asia</option>
+                      <option value="oc" disabled data-i18n="select.oceania">Oceanía (próximamente)</option>
+                    </misty-select>
+                    <misty-toggle name="private" checked label="Proyecto privado" data-i18n-attr="label:dialog.private"></misty-toggle>
+                  </form>
+                  <form method="dialog" slot="footer">
+                    <misty-button type="submit" variant="ghost" value="cancel" data-i18n="dialog.cancel">Cancelar</misty-button>
+                    <misty-button type="submit" form="new-project" value="create" data-i18n="dialog.create">Crear proyecto</misty-button>
+                  </form>
+                </misty-dialog>
+              </misty-surface>
+            </section>
+
             <!-- Badges -->
             <section class="showcase-section spec" id="badges" data-shot="05-badges">
               <div class="spec-info on-sky">
