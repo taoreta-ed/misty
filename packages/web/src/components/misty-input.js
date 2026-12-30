@@ -22,6 +22,15 @@ export class MistyInput extends MistyFormControl {
     error: { reflect: true },
     type: {},
     autocomplete: {},
+    readOnly: { type: Boolean, attribute: 'readonly', reflect: true },
+    minLength: { type: Number, attribute: 'minlength' },
+    maxLength: { type: Number, attribute: 'maxlength' },
+    pattern: {},
+    min: {},
+    max: {},
+    step: {},
+    // Takes over the native property, like `ariaLabel`: the keyboard depends on the element that gets the focus.
+    inputMode: { attribute: 'inputmode', reflect: true },
   };
 
   /** @type {import('lit').CSSResultGroup} */
@@ -79,6 +88,16 @@ export class MistyInput extends MistyFormControl {
 
       :host([error]) .wrap:focus-within {
         outline-color: color-mix(in srgb, var(--misty-danger-text) 80%, transparent);
+      }
+
+      /* Flat, because it cannot be edited, but with the text as legible as in an editable field. */
+      :host([readonly]) .wrap {
+        background: var(--misty-fill-1);
+        box-shadow: none;
+      }
+
+      :host([readonly]:not([error])) .wrap:not(:focus-within) {
+        border-color: var(--misty-border-2);
       }
 
       :host(:disabled) .wrap {
@@ -166,6 +185,46 @@ export class MistyInput extends MistyFormControl {
      * @type {string | null | undefined}
      */
     this.autocomplete = undefined;
+    /**
+     * The value can be focused, copied and sent, but not edited. It is not validated.
+     * @type {boolean}
+     */
+    this.readOnly = false;
+    /**
+     * Same as the native attribute
+     * @type {number | null | undefined}
+     */
+    this.minLength = undefined;
+    /**
+     * Same as the native attribute
+     * @type {number | null | undefined}
+     */
+    this.maxLength = undefined;
+    /**
+     * Regular expression that the whole value must match
+     * @type {string | null | undefined}
+     */
+    this.pattern = undefined;
+    /**
+     * Lowest value, in numbers and dates
+     * @type {string | number | null | undefined}
+     */
+    this.min = undefined;
+    /**
+     * Highest value, in numbers and dates
+     * @type {string | number | null | undefined}
+     */
+    this.max = undefined;
+    /**
+     * Interval between valid values, or `any`
+     * @type {string | number | null | undefined}
+     */
+    this.step = undefined;
+    /**
+     * Keyboard that phones show
+     * @type {'none' | 'text' | 'decimal' | 'numeric' | 'tel' | 'search' | 'email' | 'url' | null | undefined}
+     */
+    this.inputMode = undefined;
     this._defaultValue = '';
   }
 
@@ -181,6 +240,10 @@ export class MistyInput extends MistyFormControl {
   updated(changed) {
     super.updated(changed);
     this._linkLabels(this._input);
+    this._syncForm();
+  }
+
+  _syncForm() {
     this.internals.setFormValue(this.value);
     this._syncValidity();
   }
@@ -190,7 +253,7 @@ export class MistyInput extends MistyFormControl {
     if (!input) return;
     if (this.error) {
       this.internals.setValidity({ customError: true }, this.error, input);
-    } else if (!input.validity.valid) {
+    } else if (input.willValidate && !input.validity.valid) {
       this.internals.setValidity(input.validity, input.validationMessage, input);
     } else {
       this.internals.setValidity({});
@@ -227,6 +290,14 @@ export class MistyInput extends MistyFormControl {
             autocomplete=${this.autocomplete ?? nothing}
             ?disabled=${this.isDisabled}
             ?required=${this.required}
+            ?readonly=${this.readOnly}
+            minlength=${this.minLength ?? nothing}
+            maxlength=${this.maxLength ?? nothing}
+            pattern=${this.pattern ?? nothing}
+            min=${this.min ?? nothing}
+            max=${this.max ?? nothing}
+            step=${this.step ?? nothing}
+            inputmode=${this.inputMode || nothing}
             aria-label=${this._accessibleName ?? nothing}
             aria-invalid=${invalid ? 'true' : 'false'}
             aria-describedby=${message ? 'message' : nothing}
@@ -243,6 +314,8 @@ export class MistyInput extends MistyFormControl {
   _onInput(e) {
     e.stopPropagation();
     this.value = e.target.value;
+    // Before the event, so its listeners read the new data. Also, an unreadable number leaves `value` as it was: ''.
+    this._syncForm();
     this.emit('input');
   }
 

@@ -2,6 +2,16 @@
 
 Cambios de `@misty-ds/web`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto. Actualiza `@misty-ds/tokens` a la misma versión.
 
+## Sin publicar
+
+### Añadido
+- `misty-input` acepta `readonly`, `minlength`, `maxlength`, `pattern`, `min`, `max`, `step` e `inputmode`, como un `<input>` nativo.
+- Un `<label>` externo da nombre accesible a `misty-input`, `misty-toggle` y `misty-checkbox`; antes solo los activaba.
+
+### Corregido
+- En el evento `input` de `misty-input`, `FormData` y `validity` todavía tenían el valor anterior.
+- Con `type="number"`, un texto que no es un número no invalidaba el campo.
+
 ## 0.5.0
 
 ### Añadido

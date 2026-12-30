@@ -9,7 +9,8 @@ Reglas comunes:
 - El borde de los controles usa `--misty-border-control`. Tanto el foco como ese borde alcanzan 3:1 ([contraste](tokens.md#4-contraste-garantizado)).
 - En los modos de alto contraste (`forced-colors`) usan los colores del sistema: se distinguen el foco, lo marcado y lo deshabilitado.
 - Sin etiqueta visible, `aria-label` da nombre al control: `<misty-button aria-label="Cerrar">×</misty-button>`.
-- `click()` actúa como en un control nativo. Un `<label for>` externo también los activa, pero todavía no les da nombre accesible: usa `label` o `aria-label`.
+- `click()` actúa como en un control nativo.
+- Un `<label>` externo (con `for` o alrededor del control) activa `misty-input`, `misty-toggle` y `misty-checkbox` y les da nombre accesible. Si el control ya tiene `aria-label`, `label` o contenido propio, ese nombre manda.
 - Todos exponen `form`, `validity`, `validationMessage`, `checkValidity()`, `reportValidity()` y `focus()`, como los controles nativos.
 - Los eventos `input` y `change` atraviesan el Shadow DOM (`composed: true`).
 - El paquete incluye tipos de TypeScript y datos para el autocompletado en HTML ([cómo activarlo](../packages/web/README.md#autocompletado)).
@@ -61,8 +62,20 @@ Jerarquía recomendada: **una** acción `primary` por vista, `tinted` para accio
 
 Atributos: `label`, `placeholder`, `value`, `helper`, `error`, `type`, `name`, `required`, `disabled`, `autocomplete`.
 
+Además, con el mismo significado que en un `<input>` nativo:
+
+| Atributo | Para qué |
+| :--- | :--- |
+| `readonly` | Se enfoca, se copia y se envía, pero no se edita ni se valida. Se ve plano, con el texto igual de legible |
+| `minlength`, `maxlength` | Longitud del texto. Como en el nativo, solo cuenta lo que escribe el usuario |
+| `pattern` | Expresión regular que debe cumplir el valor completo |
+| `min`, `max`, `step` | Límites e intervalo en números y fechas |
+| `inputmode` | Teclado que muestra el teléfono |
+
+En JavaScript, las propiedades llevan el nombre nativo: `readOnly`, `minLength`, `maxLength`, `inputMode`.
+
 - El `<label>` está vinculado al `<input>` interno. El `helper` o el `error` se exponen mediante `aria-describedby`.
-- Con `error`, el campo queda en `aria-invalid="true"` y reporta `customError` en su `validity`. Sin `error`, hereda la validación del `<input>` interno (`required`, `type="email"`…).
+- Con `error`, el campo queda en `aria-invalid="true"` y reporta `customError` en su `validity`. Sin `error`, hereda la validación del `<input>` interno (`required`, `type="email"`, `pattern`…).
 - `Enter` envía el formulario como en un campo nativo: pulsa el primer botón `submit` y, si no hay ninguno, envía solo si es el único campo de texto. Para evitarlo, cancela `keydown`.
 - `select()` selecciona el texto.
 - Al recibir foco, el cristal pasa de `surface-field` a `surface-field-focus` (más opaco) para priorizar la lectura.

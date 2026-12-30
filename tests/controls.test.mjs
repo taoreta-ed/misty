@@ -328,6 +328,82 @@ for (const engine of Object.keys(ENGINES)) {
       assert.deepEqual(await measure(), [['16px', 36], ['20px', 36]]);
     });
 
+    test('los límites del campo validan como en un <input> nativo', async () => {
+      const attributes = {
+        min3: 'minlength="3"',
+        max3: 'maxlength="3"',
+        pattern: 'pattern="[a-z]+"',
+        low: 'type="number" min="5"',
+        high: 'type="number" max="5"',
+        step: 'type="number" step="5"',
+        number: 'type="number"',
+      };
+      const markup = Object.entries(attributes)
+        .map(([id, list]) => `<misty-input id="${id}" ${list}></misty-input><input id="n-${id}" ${list}>`)
+        .join('');
+      const page = await mount(openLab, `<form id="f">${markup}</form>`);
+      const flags = (id) =>
+        page.evaluate((i) => {
+          const { validity } = document.getElementById(i);
+          return Object.keys(ValidityState.prototype).filter((key) => validity[key]);
+        }, id);
+      const typed = { min3: 'ab', max3: 'abcdef', pattern: 'A1', low: '3', high: '7', step: '7', number: '1e' };
+      const expected = {
+        min3: ['tooShort'], max3: ['valid'], pattern: ['patternMismatch'], low: ['rangeUnderflow'],
+        high: ['rangeOverflow'], step: ['stepMismatch'], number: ['badInput'],
+      };
+      for (const [id, text] of Object.entries(typed)) {
+        for (const target of [id, `n-${id}`]) await page.locator(`#${target}`).pressSequentially(text);
+        assert.deepEqual([await flags(id), await flags(`n-${id}`)], [expected[id], expected[id]], id);
+        assert.equal(await prop(page, id, 'validationMessage'), await prop(page, `n-${id}`, 'validationMessage'), id);
+      }
+      assert.equal(await prop(page, 'max3', 'value'), 'abc');
+      // As in a native field, the length only counts once the user edits.
+      await page.evaluate(() => Object.assign(document.getElementById('max3'), { value: 'abcdef' }).updateComplete);
+      assert.deepEqual(await flags('max3'), ['valid']);
+    });
+
+    test('los datos y la validez ya están al día en el evento `input`', async () => {
+      const page = await mount(openLab, '<form id="f"><misty-input id="i" name="i" required></misty-input></form>');
+      await page.evaluate(() => {
+        window.seen = [];
+        document.getElementById('i').addEventListener('input', (e) => {
+          window.seen.push([new FormData(document.getElementById('f')).get('i'), e.target.validity.valid]);
+        });
+      });
+      await page.locator('#i').pressSequentially('ab');
+      assert.deepEqual(await page.evaluate(() => window.seen), [['a', true], ['ab', true]]);
+    });
+
+    test('un campo `readonly` se enfoca y se envía, pero ni se edita ni se valida', async () => {
+      const page = await mount(
+        openLab,
+        `<form id="f"><misty-input id="i" name="i" value="fijo" pattern="[0-9]+" readonly></misty-input>
+          <misty-input id="r" name="r" required readonly></misty-input>
+          <misty-button id="b" type="submit">Enviar</misty-button></form>
+          <misty-input id="d" value="fijo" disabled></misty-input>`,
+      );
+      await recordSubmits(page);
+      await page.locator('#i').click();
+      await page.keyboard.type('x');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'i');
+      assert.equal(await prop(page, 'i', 'value'), 'fijo');
+      await page.click('#b');
+      assert.deepEqual((await sent(page)).map(({ data }) => data), [[['i', 'fijo'], ['r', '']]]);
+      const color = (id) =>
+        page.evaluate((i) => getComputedStyle(document.getElementById(i).shadowRoot.querySelector('input')).color, id);
+      assert.notEqual(await color('i'), await color('d'));
+      await page.evaluate(() => Object.assign(document.getElementById('i'), { readOnly: false }).updateComplete);
+      assert.equal(await page.evaluate(() => document.getElementById('f').checkValidity()), false);
+    });
+
+    test('`inputmode` llega al elemento que abre el teclado', async () => {
+      const page = await mount(openLab, '<misty-input id="i" inputmode="numeric"></misty-input><misty-input id="n"></misty-input>');
+      const inner = (id) =>
+        page.evaluate((i) => document.getElementById(i).shadowRoot.querySelector('input').getAttribute('inputmode'), id);
+      assert.deepEqual([await inner('i'), await inner('n')], ['numeric', null]);
+    });
+
     test('`required` y `error` bloquean el envío hasta resolverse', async () => {
       const page = await mount(
         openLab,
