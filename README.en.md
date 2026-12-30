@@ -38,6 +38,14 @@ The lab's welcome screen on its six backgrounds, and each group of components. R
 
 ![Input controls](docs/images/04-controles-de-entrada-light.png)
 
+**Select**
+
+![Select](docs/images/07-seleccion-light.png)
+
+**Dialog**
+
+![Dialog](docs/images/08-dialogo-light.png)
+
 **Badges**
 
 ![Badges](docs/images/05-badges-light.png)
@@ -76,6 +84,14 @@ Night versions of the same backgrounds. *8-bit Day* becomes **8-bit Night**.
 **Input controls**
 
 ![Input controls (dark mode)](docs/images/04-controles-de-entrada-dark.png)
+
+**Select**
+
+![Select (dark mode)](docs/images/07-seleccion-dark.png)
+
+**Dialog**
+
+![Dialog (dark mode)](docs/images/08-dialogo-dark.png)
 
 **Badges**
 

@@ -10,7 +10,7 @@ Reglas comunes:
 - En los modos de alto contraste (`forced-colors`) usan los colores del sistema: se distinguen el foco, lo marcado y lo deshabilitado.
 - Sin etiqueta visible, `aria-label` da nombre al control: `<misty-button aria-label="Cerrar">×</misty-button>`.
 - `click()` actúa como en un control nativo.
-- Un `<label>` externo (con `for` o alrededor del control) activa `misty-input`, `misty-toggle` y `misty-checkbox` y les da nombre accesible. Si el control ya tiene `aria-label`, `label` o contenido propio, ese nombre manda.
+- Un `<label>` externo (con `for` o alrededor del control) activa `misty-input`, `misty-select`, `misty-toggle` y `misty-checkbox` y les da nombre accesible. Si el control ya tiene `aria-label`, `label` o contenido propio, ese nombre manda.
 - Todos exponen `form`, `validity`, `validationMessage`, `checkValidity()`, `reportValidity()` y `focus()`, como los controles nativos.
 - Los eventos `input` y `change` atraviesan el Shadow DOM (`composed: true`).
 - El paquete incluye tipos de TypeScript y datos para el autocompletado en HTML ([cómo activarlo](../packages/web/README.md#autocompletado)).
@@ -85,6 +85,31 @@ En JavaScript, las propiedades llevan el nombre nativo: `readOnly`, `minLength`,
 
 ---
 
+## Select: `<misty-select>`
+Campo para elegir una opción de una lista. Mide y se ve igual que `misty-input`, así que quedan alineados uno junto al otro.
+
+```html
+<misty-select label="Región" name="region" placeholder="Elige una región" required>
+  <option value="eu">Europa</option>
+  <option value="as">Asia</option>
+  <option value="oc" disabled>Oceanía</option>
+</misty-select>
+```
+
+Atributos: `label`, `placeholder`, `value`, `helper`, `error`, `name`, `required`, `disabled`.
+
+- Las opciones son `<option>` hijos directos, con `value`, `selected` y `disabled` como en HTML. Si se añaden, cambian o se quitan después, el campo se actualiza.
+- Sin `placeholder` ni `selected`, empieza en la primera opción habilitada. Con `placeholder` empieza vacío, y `required` obliga a elegir.
+- `input` y `change` avisan solo cuando elige el usuario, no al asignar `value` por código.
+- La lista es de cristal (`surface-popup`) e igual en todos los navegadores, también en el teléfono, donde cada opción mide 44 px. Se abre debajo o, si no cabe, encima, y nunca se recorta ni queda bajo el teclado.
+- **Navegadores sin `popover`** (como Safari 16): el campo usa un `<select>` nativo, con el mismo aspecto y la lista del sistema.
+- Teclado: `Espacio`, `Enter` o las flechas abren la lista; flechas, `Inicio`, `Fin`, `RePág` y `AvPág` se mueven; escribir busca, sin distinguir acentos; `Enter`, `Espacio` o `Tab` eligen; `Escape` cierra sin elegir.
+- Para elegir por código, asigna `value`: cambiar `option.selected` como propiedad no se detecta. No admite `<optgroup>` ni selección múltiple.
+- Radio de esquinas: campo `--misty-radius-sm`, lista `--misty-radius-md`.
+- CSS parts: `field`, `list`, `option`.
+
+---
+
 ## Toggle: `<misty-toggle>`
 Interruptor (`role="switch"`). Atributos: `checked`, `label`, `name`, `value` (por defecto `on`), `required`, `missing-message`, `disabled`.
 Teclado: `Space` y `Enter`. Pista translúcida (`fill-3`) que se vuelve sólida (`accent-6`) al activarse.
@@ -127,6 +152,44 @@ Receta de color: fondo `*-light-2`, borde `*-light-4` (en `neutral`, `fill-2` y 
 ```
 
 Usa `plain` dentro de tablas, listas o texto corrido, donde una píldora tintada recargaría la vista. El contraste del texto en color sobre cristal ya lo verifica `pnpm tokens:check`.
+
+---
+
+## Dialog: `<misty-dialog>`
+Ventana modal de cristal sobre la página, con título, botón de cierre, cuerpo que se desplaza y pie de acciones. Por dentro es un `<dialog>` nativo: el navegador retiene el foco y deja inerte lo de detrás.
+
+```html
+<misty-dialog id="borrar" size="sm" heading="¿Eliminar el proyecto?" close-label="Cerrar">
+  <p>No se puede deshacer.</p>
+  <form method="dialog" slot="footer">
+    <misty-button type="submit" variant="ghost" value="cancel">Cancelar</misty-button>
+    <misty-button type="submit" value="delete">Eliminar</misty-button>
+  </form>
+</misty-dialog>
+```
+
+```js
+const dialog = document.querySelector('#borrar');
+dialog.addEventListener('close', () => dialog.returnValue === 'delete' && borrar());
+dialog.showModal();
+```
+
+| Atributo | Valores | Por defecto |
+| :--- | :--- | :--- |
+| `open` | booleano. Asignarlo abre o cierra | — |
+| `heading` | Título visible, que también da nombre al diálogo. Sin él, usa `aria-label` | — |
+| `size` | `sm` (400 px) · `md` (560 px) · `lg` (760 px), o menos si la ventana es más estrecha | `md` |
+| `close-label` | Nombre accesible del botón de cierre. **Tradúcelo al idioma de la página** | `Close` |
+
+- **Abrir y cerrar.** `showModal()` y `close(valor)`. También lo cierra un `<form method="dialog">` en su contenido, que deja el `value` del botón en `returnValue`. A diferencia del nativo, `returnValue` se vacía en cada apertura, para que salir con `Escape` no repita la respuesta anterior.
+- **Eventos.** `cancel`, cuando el usuario lo descarta (`Escape`, el botón de cierre o el gesto atrás), y `close`, al cerrarse por cualquier motivo. `preventDefault()` en `cancel` lo mantiene abierto, pero los navegadores lo cierran igual si se insiste con `Escape`: no sirve para un diálogo imposible de cerrar.
+- **Pulsar fuera no lo cierra**, para no perder lo escrito en un formulario.
+- **Foco.** Al abrir va al elemento con `autofocus` o, si no hay, al cuerpo. Al cerrar o quitar el diálogo, vuelve a quien lo abrió.
+- **Formularios.** Pon los campos en el cuerpo y las acciones en el pie. El botón que envía lleva `form="id-del-formulario"`.
+- **En el teléfono** se coloca abajo, cerca del pulgar, y las acciones se reparten el ancho. Con el teclado abierto sube para quedar encima y mantiene a la vista el campo en uso.
+- Mientras está abierto, la página de detrás no se desplaza.
+- Slots: por defecto (cuerpo) y `footer`. Radio de esquinas: `--misty-radius-md`.
+- CSS parts: `dialog`, `heading`, `close`, `body`, `footer`.
 
 ---
 

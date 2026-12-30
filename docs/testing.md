@@ -7,7 +7,7 @@ Qué se comprueba, cómo y cuándo. Las automáticas cubren el comportamiento; l
 | Antes de integrar un cambio en `main` | `pnpm build && pnpm test` |
 | En cada *pull request* y en `main` | Nada: [ci.yml](../.github/workflows/ci.yml) ejecuta el build y las pruebas |
 | Si el cambio se ve | Además, `pnpm screenshots` y revisar `git diff` ([comparación visual](#2-comparación-visual)) |
-| Si toca el fondo, el tema, la barra superior o un campo de texto | Además, la [lista de teléfonos](#3-en-teléfonos) |
+| Si toca el fondo, el tema, la barra superior, un campo de texto, la lista del select o el diálogo | Además, la [lista de teléfonos](#3-en-teléfonos) |
 
 ---
 
@@ -21,6 +21,8 @@ Prueban el laboratorio ya compilado, así que ejecuta antes `pnpm build` (que ta
 | `tests/backdrop.test.mjs` | El fondo cubre la ventana, da color a la página y a las barras, y `contained` no afecta al resto |
 | `tests/components.test.mjs` | `misty-button` como botón y como enlace (teclado, deshabilitado, formularios), que se pueda personalizar desde fuera como antes, y badges siempre en mayúsculas |
 | `tests/controls.test.mjs` | Los controles de formulario se comportan como los nativos: envío con `Enter` y con el botón, `click()`, `<label>`, teclado, `reset`, validación, deshabilitar y volver a habilitar, `aria-label`, tamaño del texto del campo, y foco visible también en alto contraste |
+| `tests/select.test.mjs` | `misty-select` se comporta como un `<select>` nativo: opciones, formulario, teclado, nombre y estados, colocación de la lista, y el `<select>` del sistema en navegadores sin `popover` |
+| `tests/dialog.test.mjs` | `misty-dialog`: abrir y cerrar, `cancel` y `returnValue`, foco, `<form method="dialog">`, página de detrás inerte y quieta, contenido largo y teclado del teléfono (simulado) |
 | `tests/packages.test.mjs` | Lo que se publicaría en npm: contenido de los paquetes y tipos en un proyecto TypeScript estricto |
 
 Para ejecutar solo una parte: `node --test tests/theme.test.mjs`.
@@ -44,6 +46,8 @@ Para ejecutar solo una parte: `node --test tests/theme.test.mjs`.
 | 5 | Con el modo oscuro del teléfono activado, abrir en una pestaña privada | Tema nocturno completo; nunca texto claro sobre fondo claro. Excepción: [Samsung Internet](tokens.md#navegadores-que-oscurecen-la-página) |
 | 6 | Girar el teléfono | Nada queda tapado por la cámara ni por las barras |
 | 7 | En iOS, tocar un campo de texto y escribir | La página no se amplía: puede desplazarse para dejar sitio al teclado, pero todo conserva su tamaño |
+| 8 | En **Diálogo**, abrir «Nuevo proyecto…» | El diálogo queda entero encima del teclado desde el primer momento, con el campo a la vista. Al ocultar el teclado, vuelve abajo |
+| 9 | En ese diálogo, abrir la lista de regiones y elegir una | La lista se ve entera, y elegir no cierra el diálogo |
 
 Si algo falla, añade `?diagnostico` a la dirección y haz una captura: muestra lo que informa el navegador (tema, tamaños, zona segura, versión) y qué colores repinta por su cuenta.
 
@@ -57,3 +61,4 @@ Si algo falla, añade `?diagnostico` a la dirección y haz una captura: muestra 
 | 2026-12-22 | Samsung Internet, en claro | Se ve bien, según quien lo probó; sin capturas |
 | 2026-12-22 | Android, Chrome en oscuro | Tema nocturno correcto y legible en la bienvenida. Sin capturas del resto |
 | 2026-12-28 | iPhone, Safari, con la 0.5.0 | Falla el paso 7: la página se ampliaba al tocar un campo. Corregido en `cdc262e` y comprobado en el mismo teléfono. Sin notas del resto |
+| 2026-12-30 | iPhone, Safari, con la 0.6.0 en desarrollo | Falla el paso 8: al abrir el diálogo, el teclado lo tapaba. Corregido en `32e06b0` y comprobado en el mismo teléfono |

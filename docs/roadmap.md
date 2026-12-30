@@ -56,14 +56,22 @@ Cambios respecto a la `0.4.0`. El detalle está en el changelog de [tokens](../p
 
 ---
 
+## v0.6.0 — Select y diálogo (Sin publicar)
+Cambios respecto a la `0.5.0`. El detalle está en el [changelog de web](../packages/web/CHANGELOG.md):
+
+- **Select y diálogo**: `<misty-select>`, con lista de cristal propia (o la del sistema si el navegador no admite `popover`), y `<misty-dialog>`, que en el teléfono queda abajo y por encima del teclado.
+- **`misty-input` completo**: `readonly`, `minlength`, `maxlength`, `pattern`, `min` / `max` / `step` e `inputmode`.
+- **`<label>` externo**: da nombre accesible a los controles.
+
+---
+
 ## Camino a la v1
-- **`0.6.0`**: completar `misty-input` (`readonly`, `maxlength`, `pattern`, `min` / `max` / `step`, `inputmode`), que un `<label for>` externo dé nombre accesible al control, y añadir select y diálogo.
 - **`1.0.0-rc`**: definir la API pública, terminar la guía de uso por componente y la escala tipográfica, probarla en un proyecto real y completar la lista de teléfonos.
 - Para la 1.x: editor de gradientes, navbar, pestañas, toasts y Rust.
 
 ---
 
-## Fase 2 — Presentación, Temas y Fondos (Siguiente)
+## Fase 2 — Presentación, Temas y Fondos
 - ~~**Capturas en el README**~~ ✔ `pnpm build && pnpm screenshots` (Playwright) genera la bienvenida del laboratorio sobre cada fondo y una imagen por sección en `docs/images/`, además de la imagen para compartir el enlace (`apps/lab/public/og.png`). Los README de la raíz las enlazan con rutas relativas; los de los paquetes, con URL absoluta de GitHub para que también se vean en npm. Hay que regenerarlas tras cada cambio visual.
 - ~~**Rediseño del laboratorio**~~ ✔ Página pública en español e inglés: una bienvenida con una ventana de cristal que se arrastra sobre el nombre y, debajo, el laboratorio en tres capítulos (Fundamentos, Componentes y En contexto). El calibrador pasa a ser un panel flotante. Publicada en [GitHub Pages](https://taoreta-ed.github.io/misty/) con el workflow manual `deploy-lab.yml`.
 - ~~**Modo oscuro**~~ ✔ `src/themes/dark.json` bajo `[data-theme="dark"]`: cristal ahumado, rellenos y bordes en blanco con alfa, texto invertido y contraste verificado en ambos temas. El laboratorio incluye el selector de tema y una versión de día y otra de noche de sus seis fondos, incluidos dos cielos pintados (*Milky Way* y *8-bit Day / Night*). Ver [tokens.md](tokens.md#7-modo-oscuro).
@@ -77,8 +85,8 @@ Cambios respecto a la `0.4.0`. El detalle está en el changelog de [tokens](../p
 - Nuevos componentes:
   - Barra superior / navegación estilo ventana (`<misty-navbar>`).
   - Pestañas (`<misty-tabs>`).
-  - Diálogo / Modal flotante (`<misty-dialog>`).
-  - Select / Menú desplegable y notificaciones tipo Toast.
+  - ~~Diálogo / Modal flotante (`<misty-dialog>`)~~ ✔ y ~~Select (`<misty-select>`)~~ ✔ en la `0.6.0`.
+  - Menú desplegable y notificaciones tipo Toast.
 
 ---
 

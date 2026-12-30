@@ -38,6 +38,14 @@ La bienvenida del laboratorio sobre sus seis fondos y cada grupo de componentes.
 
 ![Controles de entrada](docs/images/04-controles-de-entrada-light.png)
 
+**Selección**
+
+![Selección](docs/images/07-seleccion-light.png)
+
+**Diálogo**
+
+![Diálogo](docs/images/08-dialogo-light.png)
+
 **Badges**
 
 ![Badges](docs/images/05-badges-light.png)
@@ -76,6 +84,14 @@ Los mismos fondos en versión nocturna. *8-bit Day* pasa a ser **8-bit Night**.
 **Controles de entrada**
 
 ![Controles de entrada (modo oscuro)](docs/images/04-controles-de-entrada-dark.png)
+
+**Selección**
+
+![Selección (modo oscuro)](docs/images/07-seleccion-dark.png)
+
+**Diálogo**
+
+![Diálogo (modo oscuro)](docs/images/08-dialogo-dark.png)
 
 **Badges**
 
