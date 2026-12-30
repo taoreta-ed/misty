@@ -169,9 +169,9 @@ pnpm version:packages minor   # or patch; bumps both packages
 # In both CHANGELOG.md files, replace "Sin publicar" with the new version
 pnpm build && pnpm test       # automated tests
 pnpm release:check            # build + contrast + dry run of what would be published
-git commit -am "release: v0.5.0"   # before publishing: pnpm requires a clean git tree
+git commit -am "release: v0.6.0"   # before publishing: pnpm requires a clean git tree
 pnpm release                  # publishes to npm (requires `npm login`)
-git tag v0.5.0 && git push origin main v0.5.0
+git tag v0.6.0 && git push origin main v0.6.0
 ```
 
 `pnpm publish` replaces `workspace:^` with the real version and, before packing (`prepack`), builds the tokens and generates the types.

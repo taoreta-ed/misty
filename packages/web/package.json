@@ -1,6 +1,6 @@
 {
   "name": "@misty-ds/web",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Misty Web Components (Lit): glass surface, button, input, select, toggle, checkbox, badge and dialog, plus ready-made page backdrops. Form-associated and framework-agnostic.",
   "license": "MIT",
   "keywords": [

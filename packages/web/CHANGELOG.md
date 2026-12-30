@@ -2,7 +2,7 @@
 
 Cambios de `@misty-ds/web`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto. Actualiza `@misty-ds/tokens` a la misma versión.
 
-## Sin publicar
+## 0.6.0
 
 ### Añadido
 - `<misty-select>`: campo con una lista de cristal propia, igual en todos los navegadores. Sin soporte para `popover`, usa el `<select>` del sistema.

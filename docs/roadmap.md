@@ -56,7 +56,7 @@ Cambios respecto a la `0.4.0`. El detalle está en el changelog de [tokens](../p
 
 ---
 
-## v0.6.0 — Select y diálogo (Sin publicar)
+## v0.6.0 — Select y diálogo
 Cambios respecto a la `0.5.0`. El detalle está en el [changelog de web](../packages/web/CHANGELOG.md):
 
 - **Select y diálogo**: `<misty-select>`, con lista de cristal propia (o la del sistema si el navegador no admite `popover`), y `<misty-dialog>`, que en el teléfono queda abajo y por encima del teclado.
