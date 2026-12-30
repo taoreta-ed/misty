@@ -77,12 +77,14 @@ export class MistyFormControl extends LitElement {
 
   /**
    * Points the inner control to the external labels, so its name follows their text. Browsers that cannot
-   * reference elements across the shadow boundary use the copy in `_accessibleName`.
+   * reference elements across the shadow boundary use the copy in `_accessibleName`, and so does a control inside
+   * its own label: the browser would read the label with everything in the control, and repeat the name.
    * @param {Element | null} control
    */
   _linkLabels(control) {
     if (control && 'ariaLabelledByElements' in control) {
-      control.ariaLabelledByElements = this._labels.length ? this._labels : null;
+      const linkable = this._labels.length > 0 && !this._labels.some((label) => label.contains(this));
+      control.ariaLabelledByElements = linkable ? this._labels : null;
     }
   }
 

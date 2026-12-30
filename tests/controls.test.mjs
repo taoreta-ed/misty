@@ -221,6 +221,18 @@ for (const engine of Object.keys(ENGINES)) {
           <label for="aria">Fuera</label><misty-input id="aria" aria-label="Propio"></misty-input>
           <label for="slot">Fuera</label><misty-checkbox id="slot">Contenido</misty-checkbox>`,
       );
+      /** Playwright works out the names itself; this is what the browser tells a screen reader. */
+      const announced = async () => {
+        const session = await page.context().newCDPSession(page);
+        const { nodes } = await session.send('Accessibility.getFullAXTree');
+        const own = nodes.filter((n) => ['textbox', 'switch', 'checkbox'].includes(n.role?.value) && !n.ignored);
+        return own.map((n) => n.name?.value.trim());
+      };
+      const expectNames = async (...names) => {
+        const all = await announced();
+        for (const name of names) assert.ok(all.includes(name), `${name}: ${all.join(' | ')}`);
+      };
+      if (engine === 'chromium') await expectNames('Correo', 'Sonido', 'Elegir fila', 'Dentro', 'Propio', 'Contenido');
       const named = (id, role, name) => page.locator(`#${id}`).getByRole(role, { name, exact: true }).count();
       assert.deepEqual(
         await Promise.all([
@@ -249,13 +261,7 @@ for (const engine of Object.keys(ENGINES)) {
       assert.deepEqual(await linked('i'), ['Email']);
       for (const id of ['i', 't']) await page.evaluate((i) => document.getElementById(i).focus(), id);
       await eventually(async () => assert.deepEqual([await named('i', 'textbox', 'Email'), await named('t', 'switch', 'Volumen')], [1, 1]));
-      if (engine === 'chromium') {
-        // Playwright works out the names itself; this is what the browser tells a screen reader.
-        const session = await page.context().newCDPSession(page);
-        const { nodes } = await session.send('Accessibility.getFullAXTree');
-        const names = nodes.filter((n) => ['textbox', 'switch', 'checkbox'].includes(n.role?.value)).map((n) => n.name?.value.trim());
-        for (const name of ['Email', 'Volumen', 'Elegir fila', 'Dentro', 'Propio', 'Contenido']) assert.ok(names.includes(name), `${name}: ${names}`);
-      }
+      if (engine === 'chromium') await expectNames('Email', 'Volumen');
     });
 
     test('dentro de un <fieldset disabled> se ve igual que con `disabled`', async () => {

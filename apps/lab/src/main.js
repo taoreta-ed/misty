@@ -97,6 +97,24 @@ function initFormDemo() {
   show(() => t('form.idle'));
 }
 
+/** Buttons with `data-opens` open that dialog. When it closes, its answer is shown next to them. */
+function initDialogDemo() {
+  const output = document.getElementById('dialog-output');
+  let answer = null;
+  const show = () => (output.textContent = answer === null ? t('dialog.idle') : `returnValue = ${JSON.stringify(answer)}`);
+
+  for (const button of document.querySelectorAll('[data-opens]')) {
+    const dialog = document.getElementById(button.dataset.opens);
+    button.addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('close', () => {
+      answer = dialog.returnValue;
+      show();
+    });
+  }
+  onLanguageChange(show);
+  show();
+}
+
 const { theme } = document.documentElement.dataset;
 
 initI18n({ around: keepPlace });
@@ -107,6 +125,7 @@ initSceneMenu();
 const panel = initPanel();
 initNav({ onLabChange: panel.setInLab });
 initFormDemo();
+initDialogDemo();
 initCopyButtons();
 
 const tints = initTints({ theme });
