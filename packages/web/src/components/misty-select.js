@@ -1,5 +1,6 @@
 import { html, css, nothing, isServer } from 'lit';
 import { MistyFormControl } from '../base/form-control.js';
+import { visibleArea } from '../base/viewport.js';
 import { reset, motion, glass, focusRing } from '../styles/shared.js';
 
 /** Space between the field and its list. It clears the focus ring. */
@@ -9,10 +10,14 @@ const MAX_HEIGHT = 320;
 const PAGE = 10;
 /** After this pause (ms), typing starts a new search. */
 const TYPING_PAUSE = 600;
+/** Without popovers, the list could be covered or cut off. The field is then a native select with the system's list. */
+const HAS_POPOVER = isServer || 'popover' in HTMLElement.prototype;
 
 /** Text as compared when typing to search: "alava" finds "Álava". */
 const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+
+const CHEVRON = html`<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" /></svg>`;
 
 let nativeMessage;
 
@@ -28,7 +33,7 @@ function nativeMissingMessage() {
 
 /**
  * Field to choose one of several options, which open in a floating glass list. The list is Misty's own, so it
- * looks and works the same in every browser and on phones.
+ * looks and works the same in every browser and on phones. Browsers without popovers open the system's list.
  * @element misty-select
  * @slot - `<option>` elements with `value`, `selected` and `disabled`, as in HTML
  * @fires {Event} input - when the user chooses another option
@@ -170,6 +175,51 @@ export class MistySelect extends MistyFormControl {
         cursor: not-allowed;
       }
 
+      .native {
+        grid-area: 1 / 1;
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        margin: 0;
+        padding-right: calc(var(--misty-space-3) + 16px + var(--misty-space-2));
+        border: 0;
+        border-radius: inherit;
+        background: transparent;
+        color: var(--misty-text-1);
+        font: inherit;
+        font-size: var(--_text);
+        text-overflow: ellipsis;
+      }
+
+      .native.empty {
+        color: var(--misty-text-3);
+      }
+
+      .native:disabled {
+        color: var(--misty-text-4);
+        opacity: 1;
+      }
+
+      .native option {
+        color: var(--misty-text-1);
+      }
+
+      .native option:disabled {
+        color: var(--misty-text-4);
+      }
+
+      .native + .icon {
+        grid-area: 1 / 1;
+        place-self: center end;
+        margin-right: var(--misty-space-3);
+        color: var(--misty-text-3);
+        pointer-events: none;
+      }
+
+      :host(:disabled) .native + .icon {
+        color: var(--misty-text-4);
+      }
+
       /* Every text, one per line and without height: the field is as wide as the longest one from the start, so
          choosing another option does not move what is next to it. */
       .sizer {
@@ -280,7 +330,9 @@ export class MistySelect extends MistyFormControl {
 
       @media (forced-colors: active) {
         :host(:disabled) .wrap { border-color: GrayText; }
-        .control[aria-disabled='true'] :is(.value, .icon) { color: GrayText; }
+        .control[aria-disabled='true'] :is(.value, .icon),
+        .native:disabled,
+        :host(:disabled) .native + .icon { color: GrayText; }
         .list { background: Canvas; border-color: CanvasText; }
         .option[aria-disabled='true'] { color: GrayText; }
         .option.active,
@@ -417,6 +469,10 @@ export class MistySelect extends MistyFormControl {
     super.updated(changed);
     // The visible label is referenced in the template.
     if (!this._labelledInside) this._linkLabels(this._control);
+    if (!HAS_POPOVER) {
+      const native = /** @type {HTMLSelectElement} */ (this._control);
+      native.selectedIndex = this._options.indexOf(this._chosen) + (this.placeholder ? 1 : 0);
+    }
     this._syncForm();
     if (this.isDisabled) this._close();
     if (this._open && changed.has('_active')) this._reveal();
@@ -461,55 +517,81 @@ export class MistySelect extends MistyFormControl {
     else super.click();
   }
 
-  /**
-   * A label around the field would read it as part of its own text, so there the copy in `aria-label` has to do.
-   * @param {Element | null} control
-   */
-  _linkLabels(control) {
-    if (control && this._labels.some((label) => label.contains(this))) control.removeAttribute('aria-labelledby');
-    else super._linkLabels(control);
-  }
-
   get _labelledInside() {
     return Boolean(this.label && !this.ariaLabel);
   }
 
   render() {
     const message = this.error || this.helper;
-    const chosen = this._chosen;
-    const off = this.isDisabled;
     return html`
-      <div class="field" @mousedown=${(e) => off && e.preventDefault() /* disabled, it does not take the focus */}>
+      <div class="field" @mousedown=${(e) => this.isDisabled && e.preventDefault() /* disabled, it does not take the focus */}>
         <div class="label" id="label" ?hidden=${!this.label}>
           ${this.label}${this.required ? html`<span class="required" aria-hidden="true">*</span>` : nothing}
         </div>
         <div class="wrap" part="field">
-          <div
-            class="control"
-            role="combobox"
-            tabindex=${off ? -1 : 0 /* without any, Chromium would not announce the value */}
-            aria-labelledby=${this._labelledInside ? 'label' : nothing}
-            aria-label=${this._accessibleName ?? nothing}
-            aria-haspopup="listbox"
-            aria-controls="list"
-            aria-expanded=${String(this._open)}
-            aria-activedescendant=${this._open && this._active ? this._idOf(this._active) : nothing}
-            aria-required=${String(this.required)}
-            aria-invalid=${this.error ? 'true' : 'false'}
-            aria-disabled=${String(off)}
-            aria-describedby=${message ? 'message' : nothing}
-            @pointerdown=${this._onPress}
-            @click=${this._onClick}
-            @keydown=${this._onKeyDown}
-            @blur=${this._close}
-          >
-            <span class="value ${chosen ? '' : 'empty'}">${chosen ? chosen.label : this.placeholder}</span>
-            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" /></svg>
-          </div>
+          ${HAS_POPOVER ? this._renderControl(message) : this._renderNative(message)}
           <div class="sizer" aria-hidden="true">${[this.placeholder, ...this._options.map(({ label }) => label)].join('\n')}</div>
         </div>
         <div class="message" id="message" ?hidden=${!message}>${message}</div>
       </div>
+      ${HAS_POPOVER ? this._renderList() : nothing}
+    `;
+  }
+
+  /** @param {string} message - help or error text, if there is any */
+  _renderControl(message) {
+    const chosen = this._chosen;
+    const off = this.isDisabled;
+    return html`
+      <div
+        class="control"
+        role="combobox"
+        tabindex=${off ? -1 : 0 /* without any, Chromium would not announce the value */}
+        aria-labelledby=${this._labelledInside ? 'label' : nothing}
+        aria-label=${this._accessibleName ?? nothing}
+        aria-haspopup="listbox"
+        aria-controls="list"
+        aria-expanded=${String(this._open)}
+        aria-activedescendant=${this._open && this._active ? this._idOf(this._active) : nothing}
+        aria-required=${String(this.required)}
+        aria-invalid=${this.error ? 'true' : 'false'}
+        aria-disabled=${String(off)}
+        aria-describedby=${message ? 'message' : nothing}
+        @pointerdown=${this._onPress}
+        @click=${this._onClick}
+        @keydown=${this._onKeyDown}
+        @blur=${this._close}
+      >
+        <span class="value ${chosen ? '' : 'empty'}">${chosen ? chosen.label : this.placeholder}</span>
+        ${CHEVRON}
+      </div>
+    `;
+  }
+
+  /** @param {string} message */
+  _renderNative(message) {
+    return html`
+      <select
+        class="control native ${this._chosen ? '' : 'empty'}"
+        ?disabled=${this.isDisabled}
+        ?required=${this.required}
+        aria-labelledby=${this._labelledInside ? 'label' : nothing}
+        aria-label=${this._accessibleName ?? nothing}
+        aria-invalid=${this.error ? 'true' : 'false'}
+        aria-describedby=${message ? 'message' : nothing}
+        @input=${(e) => e.stopPropagation()}
+        @change=${this._onNativeChange}
+      >
+        ${this.placeholder ? html`<option hidden disabled>${this.placeholder}</option>` : nothing}
+        ${this._options.map((option) => html`<option ?disabled=${option.disabled}>${option.label}</option>`)}
+      </select>
+      ${CHEVRON}
+    `;
+  }
+
+  _renderList() {
+    const chosen = this._chosen;
+    return html`
       <div
         class="list glass"
         id="list"
@@ -538,6 +620,11 @@ export class MistySelect extends MistyFormControl {
         )}
       </div>
     `;
+  }
+
+  _onNativeChange(e) {
+    e.stopPropagation();
+    this._pick(this._options[e.target.selectedIndex - (this.placeholder ? 1 : 0)]);
   }
 
   _idOf(option) {
@@ -610,10 +697,11 @@ export class MistySelect extends MistyFormControl {
     const list = this._list;
     const field = this.renderRoot.querySelector('.wrap').getBoundingClientRect();
     const { scrollMarginTop, scrollMarginRight, scrollMarginBottom, scrollMarginLeft, direction } = getComputedStyle(list);
-    const top = parseFloat(scrollMarginTop);
+    const area = visibleArea() ?? { top: 0, height: window.innerHeight };
+    const top = area.top + parseFloat(scrollMarginTop);
     const left = parseFloat(scrollMarginLeft);
     const right = document.documentElement.clientWidth - parseFloat(scrollMarginRight);
-    const bottom = window.innerHeight - parseFloat(scrollMarginBottom);
+    const bottom = area.top + area.height - parseFloat(scrollMarginBottom);
 
     list.style.minWidth = `${Math.min(field.width, right - left)}px`;
     list.style.maxWidth = `${right - left}px`;

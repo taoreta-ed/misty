@@ -1,4 +1,5 @@
 import { LitElement, html, css, isServer, nothing } from 'lit';
+import { visibleArea } from '../base/viewport.js';
 import { reset, motion, glass, focusRing } from '../styles/shared.js';
 
 /** Element with the focus, also inside the Shadow DOM of a component. */
@@ -88,9 +89,11 @@ export class MistyDialog extends LitElement {
         --_misty-nested-filter: initial;
         --_surface: var(--misty-surface-popup);
         --_shadow: 0 0 0 1px var(--misty-border-3), var(--misty-elevation-3);
+        /* The part of the window that the keyboard of a phone leaves free. See _fit(). */
+        inset: var(--_top, 0px) 0 calc(100% - var(--_top, 0px) - var(--_height, 100%));
         width: min(var(--_width), 100% - 2 * var(--_edge));
         max-width: none;
-        max-height: calc(100% - 2 * var(--_edge) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+        max-height: calc(var(--_height, 100%) - 2 * var(--_edge) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
         padding: 0;
         overflow: hidden;
         border-radius: var(--misty-radius-md);
@@ -108,6 +111,8 @@ export class MistyDialog extends LitElement {
       }
 
       dialog::backdrop {
+        /* Longer than the window: when Safari on iOS moves the view up for the keyboard, it shows what is below. */
+        inset: 0 0 -50vh;
         background: var(--misty-surface-1);
         -webkit-backdrop-filter: var(--misty-glass-effect-filter);
         backdrop-filter: var(--misty-glass-effect-filter);
@@ -355,15 +360,42 @@ export class MistyDialog extends LitElement {
     this.returnValue = '';
     dialog.showModal();
     lockPage(this);
+    this._fit();
+    for (const type of ['resize', 'scroll']) window.visualViewport?.addEventListener(type, this._fit);
     this._focusFirst();
     const body = this.renderRoot.querySelector('.body');
-    this._sizes = new ResizeObserver(() => (this._scrolls = body.scrollHeight > body.clientHeight));
+    this._sizes = new ResizeObserver((entries) => {
+      this._scrolls = body.scrollHeight > body.clientHeight;
+      if (entries.some(({ target }) => target === body)) this._revealField();
+    });
     for (const el of [body, body.firstElementChild]) this._sizes.observe(el);
+  }
+
+  /** Keeps the dialog in the part of the window that can be seen, above the keyboard. */
+  _fit = () => {
+    const area = visibleArea();
+    const { style } = this._dialog;
+    style.setProperty('--_top', area && `${area.top}px`);
+    style.setProperty('--_height', area && `${area.height}px`);
+  };
+
+  /** With less room, the field in use may be out of view in the body. Only the body scrolls, not the page. */
+  _revealField() {
+    const active = /** @type {Document | ShadowRoot} */ (this.getRootNode()).activeElement;
+    const child = [...this.children].find((el) => el.contains(active));
+    if (!child || child.slot) return;
+    const body = this.renderRoot.querySelector('.body');
+    const [field, view] = [active, body].map((el) => el.getBoundingClientRect());
+    const margin = 8; // for the focus ring
+    const [above, below] = [field.top - margin - view.top, field.bottom + margin - view.bottom];
+    if (above < 0) body.scrollTop += above;
+    else if (below > 0) body.scrollTop += Math.min(above, below);
   }
 
   /** Leaves the page as it was. */
   _release() {
     this._sizes?.disconnect();
+    for (const type of ['resize', 'scroll']) window.visualViewport?.removeEventListener(type, this._fit);
     unlockPage(this);
     const opener = /** @type {HTMLElement | undefined} */ (this._opener);
     this._opener = undefined;
