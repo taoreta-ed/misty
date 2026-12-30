@@ -138,7 +138,7 @@ export class MistyCheckbox extends MistyCheckable {
         class="control"
         role="checkbox"
         tabindex=${this.isDisabled ? -1 : 0}
-        aria-label=${this.ariaLabel ?? nothing}
+        aria-label=${this._accessibleName ?? nothing}
         aria-checked=${this.indeterminate ? 'mixed' : String(this.checked)}
         aria-disabled=${String(this.isDisabled)}
         aria-required=${String(this.required)}

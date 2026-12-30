@@ -24,6 +24,15 @@ const button: MistyButton = document.createElement('misty-button');
 button.variant = 'glass';
 button.href = '/x';
 button.focus();
+const select = document.createElement('misty-select');
+select.value = 'eu';
+const dialog = document.createElement('misty-dialog');
+dialog.size = 'sm';
+dialog.showModal();
+dialog.close(select.value);
+const field = document.createElement('misty-input');
+field.readOnly = field.validity.valid;
+field.maxLength = 10;
 document.querySelector('misty-backdrop')!.scene = 'pixel';
 const theme = initTheme({ storageKey: 'a', onChange: (name) => name === 'dark' });
 if (!theme.forced) theme.toggle();
@@ -35,6 +44,7 @@ import '@misty-ds/web/backdrop';
 import { initTheme } from '@misty-ds/tokens/theme';
 document.createElement('misty-button').variant = 'glas';
 document.createElement('misty-backdrop').scene = 'skyy';
+document.createElement('misty-dialog').size = 'xl';
 initTheme().theme = 'dark';
 `;
 
@@ -82,6 +92,7 @@ describe('paquetes', () => {
     const output = await check('bad.ts', MODES[0]);
     assert.match(output, /'"glas"'/);
     assert.match(output, /'"skyy"'/);
+    assert.match(output, /'"xl"'/);
     assert.match(output, /'theme' because it is a read-only property/);
   });
 
@@ -96,6 +107,6 @@ describe('paquetes', () => {
     const defined = modules.flatMap(({ exports = [] }) => exports).filter(({ kind }) => kind === 'custom-element-definition');
     assert.deepEqual(defined.map(({ name }) => name), ['misty-backdrop']);
     const tags = modules.flatMap(({ declarations = [] }) => declarations.map(({ tagName }) => tagName)).filter(Boolean);
-    assert.equal(tags.length, 7);
+    assert.equal(tags.length, 9);
   });
 });

@@ -38,6 +38,14 @@ La bienvenida del laboratorio sobre sus seis fondos y cada grupo de componentes.
 
 ![Controles de entrada](docs/images/04-controles-de-entrada-light.png)
 
+**Selección**
+
+![Selección](docs/images/07-seleccion-light.png)
+
+**Diálogo**
+
+![Diálogo](docs/images/08-dialogo-light.png)
+
 **Badges**
 
 ![Badges](docs/images/05-badges-light.png)
@@ -76,6 +84,14 @@ Los mismos fondos en versión nocturna. *8-bit Day* pasa a ser **8-bit Night**.
 **Controles de entrada**
 
 ![Controles de entrada (modo oscuro)](docs/images/04-controles-de-entrada-dark.png)
+
+**Selección**
+
+![Selección (modo oscuro)](docs/images/07-seleccion-dark.png)
+
+**Diálogo**
+
+![Diálogo (modo oscuro)](docs/images/08-dialogo-dark.png)
 
 **Badges**
 
@@ -153,9 +169,9 @@ pnpm version:packages minor   # o patch; sube la versión de ambos paquetes
 # En los dos CHANGELOG.md, cambia «Sin publicar» por la nueva versión
 pnpm build && pnpm test       # pruebas automáticas
 pnpm release:check            # build + contraste + simulación de lo que se publicaría
-git commit -am "release: v0.5.0"   # antes de publicar: pnpm exige un árbol de git limpio
+git commit -am "release: v0.6.0"   # antes de publicar: pnpm exige un árbol de git limpio
 pnpm release                  # publica en npm (requiere `npm login`)
-git tag v0.5.0 && git push origin main v0.5.0
+git tag v0.6.0 && git push origin main v0.6.0
 ```
 
 `pnpm publish` sustituye `workspace:^` por la versión real y, antes de empaquetar (`prepack`), compila los tokens y genera los tipos.

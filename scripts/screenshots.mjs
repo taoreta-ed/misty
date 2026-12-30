@@ -96,6 +96,16 @@ async function shootTheme(theme) {
     };
     await shoot(`${name}-${theme}.png`, { clip });
   }
+
+  // El diálogo se captura abierto y en una ventana pequeña: con `clip`, Chromium pinta en espejo la página
+  // desenfocada de detrás.
+  await page.setViewportSize({ width: 800, height: 560 });
+  await page.evaluate(() => {
+    document.getElementById('dialogo').scrollIntoView();
+    document.getElementById('dialog-form').showModal();
+  });
+  await page.waitForTimeout(100);
+  await shoot(`08-dialogo-${theme}.png`);
   return written;
 }
 

@@ -1,7 +1,7 @@
 /** Los controles de formulario se comportan como los nativos: envío, clic, reinicio, nombre accesible y foco. */
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { ENGINES, PARALLEL, mount, useLab } from './helpers.mjs';
+import { ENGINES, PARALLEL, eventually, mount, useLab } from './helpers.mjs';
 
 /** Keeps every submit of `#f` in `window.sent`, as the page sees it. */
 const recordSubmits = (page) =>
@@ -211,6 +211,59 @@ for (const engine of Object.keys(ENGINES)) {
       assert.equal(await named('i', 'textbox', 'Filtrar'), 1);
     });
 
+    test('un <label> externo da nombre al control que se enfoca', async () => {
+      const page = await mount(
+        openLab,
+        `<label for="i" id="l">Correo</label><misty-input id="i" helper="Ayuda"></misty-input>
+          <label>Sonido <misty-toggle id="t"></misty-toggle></label>
+          <misty-checkbox id="c"></misty-checkbox><label for="c">Elegir</label><label for="c">fila</label>
+          <label for="own">Fuera</label><misty-input id="own" label="Dentro"></misty-input>
+          <label for="aria">Fuera</label><misty-input id="aria" aria-label="Propio"></misty-input>
+          <label for="slot">Fuera</label><misty-checkbox id="slot">Contenido</misty-checkbox>`,
+      );
+      /** Playwright works out the names itself; this is what the browser tells a screen reader. */
+      const announced = async () => {
+        const session = await page.context().newCDPSession(page);
+        const { nodes } = await session.send('Accessibility.getFullAXTree');
+        const own = nodes.filter((n) => ['textbox', 'switch', 'checkbox'].includes(n.role?.value) && !n.ignored);
+        return own.map((n) => n.name?.value.trim());
+      };
+      const expectNames = async (...names) => {
+        const all = await announced();
+        for (const name of names) assert.ok(all.includes(name), `${name}: ${all.join(' | ')}`);
+      };
+      if (engine === 'chromium') await expectNames('Correo', 'Sonido', 'Elegir fila', 'Dentro', 'Propio', 'Contenido');
+      const named = (id, role, name) => page.locator(`#${id}`).getByRole(role, { name, exact: true }).count();
+      assert.deepEqual(
+        await Promise.all([
+          named('i', 'textbox', 'Correo'),
+          named('t', 'switch', 'Sonido'),
+          named('c', 'checkbox', 'Elegir fila'),
+          named('own', 'textbox', 'Dentro'),
+          named('aria', 'textbox', 'Propio'),
+          named('slot', 'checkbox', 'Contenido'),
+        ]),
+        [1, 1, 1, 1, 1, 1],
+      );
+      const linked = (id) =>
+        page.evaluate((i) => {
+          const control = document.getElementById(i).shadowRoot.querySelector('input, .control');
+          return (control.ariaLabelledByElements ?? []).map((el) => el.textContent.trim());
+        }, id);
+      assert.deepEqual(await Promise.all(['i', 'c', 'own', 'aria', 'slot'].map(linked)), [['Correo'], ['Elegir', 'fila'], [], [], []]);
+
+      // The name follows the text, and a label added later counts when the control gets the focus.
+      await page.evaluate(() => {
+        document.getElementById('l').textContent = 'Email';
+        document.getElementById('t').parentElement.replaceWith(document.getElementById('t'));
+        document.getElementById('t').insertAdjacentHTML('beforebegin', '<label for="t">Volumen</label>');
+      });
+      assert.deepEqual(await linked('i'), ['Email']);
+      for (const id of ['i', 't']) await page.evaluate((i) => document.getElementById(i).focus(), id);
+      await eventually(async () => assert.deepEqual([await named('i', 'textbox', 'Email'), await named('t', 'switch', 'Volumen')], [1, 1]));
+      if (engine === 'chromium') await expectNames('Email', 'Volumen');
+    });
+
     test('dentro de un <fieldset disabled> se ve igual que con `disabled`', async () => {
       const page = await mount(
         openLab,
@@ -279,6 +332,82 @@ for (const engine of Object.keys(ENGINES)) {
       });
       assert.deepEqual(conditions, ['(-webkit-touch-callout: none)']);
       assert.deepEqual(await measure(), [['16px', 36], ['20px', 36]]);
+    });
+
+    test('los límites del campo validan como en un <input> nativo', async () => {
+      const attributes = {
+        min3: 'minlength="3"',
+        max3: 'maxlength="3"',
+        pattern: 'pattern="[a-z]+"',
+        low: 'type="number" min="5"',
+        high: 'type="number" max="5"',
+        step: 'type="number" step="5"',
+        number: 'type="number"',
+      };
+      const markup = Object.entries(attributes)
+        .map(([id, list]) => `<misty-input id="${id}" ${list}></misty-input><input id="n-${id}" ${list}>`)
+        .join('');
+      const page = await mount(openLab, `<form id="f">${markup}</form>`);
+      const flags = (id) =>
+        page.evaluate((i) => {
+          const { validity } = document.getElementById(i);
+          return Object.keys(ValidityState.prototype).filter((key) => validity[key]);
+        }, id);
+      const typed = { min3: 'ab', max3: 'abcdef', pattern: 'A1', low: '3', high: '7', step: '7', number: '1e' };
+      const expected = {
+        min3: ['tooShort'], max3: ['valid'], pattern: ['patternMismatch'], low: ['rangeUnderflow'],
+        high: ['rangeOverflow'], step: ['stepMismatch'], number: ['badInput'],
+      };
+      for (const [id, text] of Object.entries(typed)) {
+        for (const target of [id, `n-${id}`]) await page.locator(`#${target}`).pressSequentially(text);
+        assert.deepEqual([await flags(id), await flags(`n-${id}`)], [expected[id], expected[id]], id);
+        assert.equal(await prop(page, id, 'validationMessage'), await prop(page, `n-${id}`, 'validationMessage'), id);
+      }
+      assert.equal(await prop(page, 'max3', 'value'), 'abc');
+      // As in a native field, the length only counts once the user edits.
+      await page.evaluate(() => Object.assign(document.getElementById('max3'), { value: 'abcdef' }).updateComplete);
+      assert.deepEqual(await flags('max3'), ['valid']);
+    });
+
+    test('los datos y la validez ya están al día en el evento `input`', async () => {
+      const page = await mount(openLab, '<form id="f"><misty-input id="i" name="i" required></misty-input></form>');
+      await page.evaluate(() => {
+        window.seen = [];
+        document.getElementById('i').addEventListener('input', (e) => {
+          window.seen.push([new FormData(document.getElementById('f')).get('i'), e.target.validity.valid]);
+        });
+      });
+      await page.locator('#i').pressSequentially('ab');
+      assert.deepEqual(await page.evaluate(() => window.seen), [['a', true], ['ab', true]]);
+    });
+
+    test('un campo `readonly` se enfoca y se envía, pero ni se edita ni se valida', async () => {
+      const page = await mount(
+        openLab,
+        `<form id="f"><misty-input id="i" name="i" value="fijo" pattern="[0-9]+" readonly></misty-input>
+          <misty-input id="r" name="r" required readonly></misty-input>
+          <misty-button id="b" type="submit">Enviar</misty-button></form>
+          <misty-input id="d" value="fijo" disabled></misty-input>`,
+      );
+      await recordSubmits(page);
+      await page.locator('#i').click();
+      await page.keyboard.type('x');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'i');
+      assert.equal(await prop(page, 'i', 'value'), 'fijo');
+      await page.click('#b');
+      assert.deepEqual((await sent(page)).map(({ data }) => data), [[['i', 'fijo'], ['r', '']]]);
+      const color = (id) =>
+        page.evaluate((i) => getComputedStyle(document.getElementById(i).shadowRoot.querySelector('input')).color, id);
+      assert.notEqual(await color('i'), await color('d'));
+      await page.evaluate(() => Object.assign(document.getElementById('i'), { readOnly: false }).updateComplete);
+      assert.equal(await page.evaluate(() => document.getElementById('f').checkValidity()), false);
+    });
+
+    test('`inputmode` llega al elemento que abre el teclado', async () => {
+      const page = await mount(openLab, '<misty-input id="i" inputmode="numeric"></misty-input><misty-input id="n"></misty-input>');
+      const inner = (id) =>
+        page.evaluate((i) => document.getElementById(i).shadowRoot.querySelector('input').getAttribute('inputmode'), id);
+      assert.deepEqual([await inner('i'), await inner('n')], ['numeric', null]);
     });
 
     test('`required` y `error` bloquean el envío hasta resolverse', async () => {

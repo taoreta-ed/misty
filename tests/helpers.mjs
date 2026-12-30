@@ -89,6 +89,16 @@ export async function mount(openLab, markup, options) {
   return page;
 }
 
+/** Leaves this much of the window in view, as the on-screen keyboard of a phone does. No desktop browser has one. */
+export function keyboard(page, { height, offsetTop = 0, scale = 1 }) {
+  return page.evaluate((view) => {
+    for (const [name, value] of Object.entries(view)) {
+      Object.defineProperty(window.visualViewport, name, { value, configurable: true });
+    }
+    window.visualViewport.dispatchEvent(new Event('resize'));
+  }, { height, offsetTop, scale });
+}
+
 /** Color of some pixels of the window, as `rgb(r, g, b)`. */
 export async function pixels(page, points) {
   const shot = (await page.screenshot({ scale: 'css' })).toString('base64');

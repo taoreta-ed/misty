@@ -38,6 +38,14 @@ The lab's welcome screen on its six backgrounds, and each group of components. R
 
 ![Input controls](docs/images/04-controles-de-entrada-light.png)
 
+**Select**
+
+![Select](docs/images/07-seleccion-light.png)
+
+**Dialog**
+
+![Dialog](docs/images/08-dialogo-light.png)
+
 **Badges**
 
 ![Badges](docs/images/05-badges-light.png)
@@ -76,6 +84,14 @@ Night versions of the same backgrounds. *8-bit Day* becomes **8-bit Night**.
 **Input controls**
 
 ![Input controls (dark mode)](docs/images/04-controles-de-entrada-dark.png)
+
+**Select**
+
+![Select (dark mode)](docs/images/07-seleccion-dark.png)
+
+**Dialog**
+
+![Dialog (dark mode)](docs/images/08-dialogo-dark.png)
 
 **Badges**
 
@@ -153,9 +169,9 @@ pnpm version:packages minor   # or patch; bumps both packages
 # In both CHANGELOG.md files, replace "Sin publicar" with the new version
 pnpm build && pnpm test       # automated tests
 pnpm release:check            # build + contrast + dry run of what would be published
-git commit -am "release: v0.5.0"   # before publishing: pnpm requires a clean git tree
+git commit -am "release: v0.6.0"   # before publishing: pnpm requires a clean git tree
 pnpm release                  # publishes to npm (requires `npm login`)
-git tag v0.5.0 && git push origin main v0.5.0
+git tag v0.6.0 && git push origin main v0.6.0
 ```
 
 `pnpm publish` replaces `workspace:^` with the real version and, before packing (`prepack`), builds the tokens and generates the types.

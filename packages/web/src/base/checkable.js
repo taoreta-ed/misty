@@ -63,8 +63,14 @@ export class MistyCheckable extends MistyFormControl {
     this._defaultChecked ??= this.hasAttribute('checked');
   }
 
+  /** The name can also come from the content. */
+  get _namesItself() {
+    return super._namesItself || Boolean(this.textContent?.trim());
+  }
+
   updated(changed) {
     super.updated(changed);
+    this._linkLabels(this.renderRoot.querySelector('.control'));
     if (['checked', 'value', 'required', 'missingMessage'].some((name) => changed.has(name))) {
       this.internals.setFormValue(this.checked ? this.value : null, String(this.checked));
       const anchor = this.renderRoot.querySelector('.control');

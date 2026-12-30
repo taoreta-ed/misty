@@ -2,6 +2,10 @@
 
 Cambios de `@misty-ds/tokens`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto.
 
+## 0.6.0
+
+Sin cambios. Acompaña a `@misty-ds/web` 0.6.0.
+
 ## 0.5.0
 
 ### Añadido

@@ -1,6 +1,6 @@
 # @misty-ds/web
 
-Web Components del sistema de diseño **Misty**, hechos con [Lit](https://lit.dev): `misty-surface`, `misty-button`, `misty-input`, `misty-toggle`, `misty-checkbox` y `misty-badge`, más el fondo de página `misty-backdrop`. Son elementos estándar, así que funcionan en HTML plano, React, Vue, Svelte o Tauri. Los controles son *form-associated*.
+Web Components del sistema de diseño **Misty**, hechos con [Lit](https://lit.dev): `misty-surface`, `misty-button`, `misty-input`, `misty-select`, `misty-toggle`, `misty-checkbox`, `misty-badge` y `misty-dialog`, más el fondo de página `misty-backdrop`. Son elementos estándar, así que funcionan en HTML plano, React, Vue, Svelte o Tauri. Los controles son *form-associated*.
 
 ![Botones de Misty: primary, tinted, glass y ghost](https://raw.githubusercontent.com/taoreta-ed/misty/main/docs/images/03-botones-light.png)
 
@@ -29,6 +29,31 @@ Los mensajes de validación de los campos `required` son los nativos del navegad
 
 ```html
 <misty-checkbox label="Acepto los términos" required missing-message="Acepta los términos para continuar."></misty-checkbox>
+```
+
+## Select y diálogo
+
+> Disponibles desde la `0.6.0`.
+
+```html
+<misty-button id="abrir">Nuevo proyecto…</misty-button>
+
+<misty-dialog id="nuevo" heading="Nuevo proyecto" close-label="Cerrar">
+  <form method="dialog" id="datos">
+    <misty-input name="nombre" label="Nombre" required autofocus></misty-input>
+    <misty-select name="region" label="Región" placeholder="Elige una región">
+      <option value="eu">Europa</option>
+      <option value="as">Asia</option>
+    </misty-select>
+  </form>
+  <misty-button slot="footer" type="submit" form="datos" value="crear">Crear proyecto</misty-button>
+</misty-dialog>
+```
+
+```js
+const dialog = document.querySelector('#nuevo');
+document.querySelector('#abrir').addEventListener('click', () => dialog.showModal());
+dialog.addEventListener('close', () => console.log(dialog.returnValue)); // 'crear', o '' si se descarta
 ```
 
 ## Enlaces y fondo
