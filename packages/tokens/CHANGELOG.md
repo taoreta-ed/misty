@@ -2,7 +2,7 @@
 
 Cambios de `@misty-ds/tokens`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto.
 
-## Sin publicar
+## 0.7.0
 
 ### Añadido
 - El acento se cambia con `--misty-accent-1…10`: los textos de acento ahora también los siguen. Ver [la receta](https://github.com/taoreta-ed/misty/blob/main/docs/tokens.md#cambiar-el-acento). Los valores no cambian.

@@ -2,7 +2,7 @@
 
 Cambios de `@misty-ds/web`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto. Actualiza `@misty-ds/tokens` a la misma versión.
 
-## Sin publicar
+## 0.7.0
 
 La API pública queda definida y vigilada por una prueba: [qué es estable](https://github.com/taoreta-ed/misty/blob/main/docs/api.md).
 
