@@ -18,15 +18,8 @@ const COMPONENTS = {
   'misty-dialog': MistyDialog,
 };
 
-/** Defines every Misty custom element (idempotent). */
-export function registerMistyComponents() {
-  for (const [tag, ctor] of Object.entries(COMPONENTS)) {
-    if (!customElements.get(tag)) customElements.define(tag, ctor);
-  }
+for (const [tag, ctor] of Object.entries(COMPONENTS)) {
+  if (!customElements.get(tag)) customElements.define(tag, ctor);
 }
 
-registerMistyComponents();
-
 export { MistySurface, MistyButton, MistyInput, MistyToggle, MistyCheckbox, MistyBadge, MistySelect, MistyDialog };
-export { MistyFormControl } from './base/form-control.js';
-export { MistyCheckable } from './base/checkable.js';

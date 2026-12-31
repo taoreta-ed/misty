@@ -6,15 +6,28 @@
  * None of it is versioned: it runs in `prepack`.
  */
 import { execFileSync } from 'node:child_process';
-import { appendFile, readFile, rm, writeFile } from 'node:fs/promises';
+import { appendFile, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
 
 const root = new URL('../', import.meta.url);
 const file = (path) => fileURLToPath(new URL(path, root));
 const run = (bin, ...args) => execFileSync(file(`node_modules/.bin/${bin}`), args, { cwd: file('.'), stdio: 'inherit' });
 
+/** TypeScript does not know that members starting with `_` are private: without this, editors suggest them. */
+async function removePrivate(path) {
+  const text = await readFile(path, 'utf8');
+  const source = ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true);
+  const isPrivate = (member) => member.name?.getText(source).startsWith('_');
+  const members = source.statements.filter(ts.isClassDeclaration).flatMap(({ members }) => members.filter(isPrivate));
+  // From the end, so the positions of the rest stay valid. The full start includes the comment of the member.
+  const result = members.reduceRight((rest, member) => rest.slice(0, member.getFullStart()) + rest.slice(member.end), text);
+  await writeFile(path, result);
+}
+
 await rm(file('types'), { recursive: true, force: true });
 run('tsc', '-p', 'tsconfig.json');
+for (const path of await readdir(file('types'), { recursive: true })) if (path.endsWith('.d.ts')) await removePrivate(file(`types/${path}`));
 run('cem', 'analyze', '--config', 'custom-elements-manifest.config.mjs');
 
 const manifest = JSON.parse(await readFile(file('custom-elements.json'), 'utf8'));

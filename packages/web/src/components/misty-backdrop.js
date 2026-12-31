@@ -15,8 +15,6 @@ const EDGES = {
   neutral: { light: { top: '#F1F5F9', bottom: '#E2E8F0' }, dark: { top: '#111827', bottom: '#0B1120' } },
 };
 
-const DEFAULT_SCENE = 'milkyway';
-
 /** This element and everything that contains it, across shadow roots. */
 function* ancestors(el) {
   for (let node = el; node; node = node.parentNode ?? node.host) if (node instanceof Element) yield node;
@@ -221,7 +219,7 @@ export class MistyBackdrop extends LitElement {
      * Which background to show
      * @type {'milkyway' | 'pixel' | 'sky' | 'meadow' | 'grid' | 'neutral'}
      */
-    this.scene = DEFAULT_SCENE;
+    this.scene = 'milkyway';
     /**
      * Fills its positioned container instead of the window and leaves the page colors alone
      * @type {boolean}
@@ -260,7 +258,7 @@ export class MistyBackdrop extends LitElement {
 
   /** An unknown name falls back to the default scene. */
   get _scene() {
-    return Object.hasOwn(EDGES, this.scene ?? '') ? this.scene : DEFAULT_SCENE;
+    return Object.hasOwn(EDGES, this.scene ?? '') ? this.scene : 'milkyway';
   }
 
   _readTheme() {

@@ -21,6 +21,7 @@ export class MistyInput extends MistyFormControl {
     helper: {},
     error: { reflect: true },
     type: {},
+    required: { type: Boolean, reflect: true },
     autocomplete: {},
     readOnly: { type: Boolean, attribute: 'readonly', reflect: true },
     minLength: { type: Number, attribute: 'minlength' },
@@ -180,6 +181,8 @@ export class MistyInput extends MistyFormControl {
      * @type {'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number' | (string & {})}
      */
     this.type = 'text';
+    /** @type {boolean} */
+    this.required = false;
     /**
      * Same as the native attribute
      * @type {string | null | undefined}
@@ -239,7 +242,7 @@ export class MistyInput extends MistyFormControl {
 
   updated(changed) {
     super.updated(changed);
-    this._linkLabels(this._input);
+    this.linkLabels(this._input);
     this._syncForm();
   }
 
@@ -298,7 +301,7 @@ export class MistyInput extends MistyFormControl {
             max=${this.max ?? nothing}
             step=${this.step ?? nothing}
             inputmode=${this.inputMode || nothing}
-            aria-label=${this._accessibleName ?? nothing}
+            aria-label=${this.accessibleName ?? nothing}
             aria-invalid=${invalid ? 'true' : 'false'}
             aria-describedby=${message ? 'message' : nothing}
             @input=${this._onInput}

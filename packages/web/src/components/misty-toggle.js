@@ -10,6 +10,7 @@ import { reset, motion, focusRing } from '../styles/shared.js';
  * @fires {Event} change - when the user flips it
  */
 export class MistyToggle extends MistyCheckable {
+  /** @protected */
   static toggleKeys = [' ', 'Enter'];
 
   /** @type {import('lit').CSSResultGroup} */
@@ -111,7 +112,7 @@ export class MistyToggle extends MistyCheckable {
         class="control"
         role="switch"
         tabindex=${this.isDisabled ? -1 : 0}
-        aria-label=${this._accessibleName ?? nothing}
+        aria-label=${this.accessibleName ?? nothing}
         aria-checked=${String(this.checked)}
         aria-disabled=${String(this.isDisabled)}
         aria-required=${String(this.required)}

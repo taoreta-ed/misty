@@ -17,6 +17,8 @@ function labelText(label, control) {
  * Uses ElementInternals so controls take part in <form> submission, reset,
  * validation and `disabled` propagation from a parent <fieldset>, even though
  * their native elements live inside Shadow DOM.
+ *
+ * Members that start with `_` are private. The protected ones are for subclasses.
  * @attr {string} aria-label - accessible name, for controls without a visible label
  */
 export class MistyFormControl extends LitElement {
@@ -26,7 +28,6 @@ export class MistyFormControl extends LitElement {
   static properties = {
     name: { reflect: true },
     disabled: { type: Boolean, reflect: true },
-    required: { type: Boolean, reflect: true },
     // Takes over the native property: the element that gets the focus needs the name, not the host.
     ariaLabel: { attribute: 'aria-label', reflect: true },
     _formDisabled: { state: true },
@@ -34,7 +35,10 @@ export class MistyFormControl extends LitElement {
 
   constructor() {
     super();
-    /** @type {ElementInternals} */
+    /**
+     * @protected
+     * @type {ElementInternals}
+     */
     this.internals = this.attachInternals();
     /**
      * Key in the form data
@@ -43,8 +47,6 @@ export class MistyFormControl extends LitElement {
     this.name = '';
     /** @type {boolean} */
     this.disabled = false;
-    /** @type {boolean} */
-    this.required = false;
     this._formDisabled = false;
     /**
      * External <label> elements that name the control
@@ -53,7 +55,7 @@ export class MistyFormControl extends LitElement {
     this._labels = [];
     // Nothing tells when a <label> is added or edited later.
     this.addEventListener('focusin', () => {
-      if (!this._namesItself) this.requestUpdate();
+      if (!this.namesItself) this.requestUpdate();
     });
   }
 
@@ -65,30 +67,40 @@ export class MistyFormControl extends LitElement {
     }
   }
 
-  /** Whether the control has a name of its own. An external <label> then only activates it. */
-  get _namesItself() {
+  /**
+   * Whether the control has a name of its own. An external <label> then only activates it.
+   * @protected
+   */
+  get namesItself() {
     return Boolean(this.ariaLabel || /** @type {any} */ (this).label);
   }
 
-  /** `aria-label` for the inner control: the one on the host or, without it, the text of the external labels. */
-  get _accessibleName() {
+  /**
+   * `aria-label` for the inner control: the one on the host or, without it, the text of the external labels.
+   * @protected
+   */
+  get accessibleName() {
     return this.ariaLabel || this._labels.map((label) => labelText(label, this)).join(' ') || undefined;
   }
 
   /**
    * Points the inner control to the external labels, so its name follows their text. Browsers that cannot
-   * reference elements across the shadow boundary use the copy in `_accessibleName`, and so does a control inside
+   * reference elements across the shadow boundary use the copy in `accessibleName`, and so does a control inside
    * its own label: the browser would read the label with everything in the control, and repeat the name.
+   * @protected
    * @param {Element | null} control
    */
-  _linkLabels(control) {
+  linkLabels(control) {
     if (control && 'ariaLabelledByElements' in control) {
       const linkable = this._labels.length > 0 && !this._labels.some((label) => label.contains(this));
       control.ariaLabelledByElements = linkable ? this._labels : null;
     }
   }
 
-  /** True when disabled directly or through a disabled <fieldset>. */
+  /**
+   * True when disabled directly or through a disabled <fieldset>. From outside, use `matches(':disabled')`.
+   * @protected
+   */
   get isDisabled() {
     return this.disabled || this._formDisabled;
   }
@@ -121,7 +133,7 @@ export class MistyFormControl extends LitElement {
     super.willUpdate(changed);
     if (isServer) return;
     if (changed.has('disabled')) this.toggleAttribute('disabled', Boolean(this.disabled));
-    this._labels = this._namesItself ? [] : /** @type {HTMLLabelElement[]} */ ([...(this.internals.labels ?? [])]);
+    this._labels = this.namesItself ? [] : /** @type {HTMLLabelElement[]} */ ([...(this.internals.labels ?? [])]);
   }
 
   formDisabledCallback(disabled) {
@@ -130,6 +142,7 @@ export class MistyFormControl extends LitElement {
 
   /**
    * Dispatches a native-like event that crosses the shadow boundary.
+   * @protected
    * @param {string} type
    */
   emit(type) {

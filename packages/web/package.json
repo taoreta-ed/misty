@@ -33,6 +33,10 @@
       "types": "./types/backdrop.d.ts",
       "default": "./src/backdrop.js"
     },
+    "./base": {
+      "types": "./types/base.d.ts",
+      "default": "./src/base.js"
+    },
     "./components/*.js": {
       "types": "./types/components/*.d.ts",
       "default": "./src/components/*.js"
