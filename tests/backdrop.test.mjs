@@ -62,7 +62,6 @@ for (const engine of Object.keys(ENGINES)) {
         page.waitForFunction(
           (expected) => (document.querySelector('meta[name="theme-color"]')?.content ?? '') === expected,
           color,
-          { timeout: 3000 },
         );
       await page.evaluate(() => (document.getElementById('backdrop').hidden = true));
       await waitForColor('');

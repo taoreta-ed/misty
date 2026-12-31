@@ -127,7 +127,10 @@ export class MistyCheckbox extends MistyCheckable {
     this.indeterminate = false;
   }
 
-  /** Clicking an indeterminate checkbox resolves it, like the native element. */
+  /**
+   * Clicking an indeterminate checkbox resolves it, like the native element.
+   * @protected
+   */
   onUserToggle() {
     this.indeterminate = false;
   }
@@ -138,7 +141,7 @@ export class MistyCheckbox extends MistyCheckable {
         class="control"
         role="checkbox"
         tabindex=${this.isDisabled ? -1 : 0}
-        aria-label=${this._accessibleName ?? nothing}
+        aria-label=${this.accessibleName ?? nothing}
         aria-checked=${this.indeterminate ? 'mixed' : String(this.checked)}
         aria-disabled=${String(this.isDisabled)}
         aria-required=${String(this.required)}

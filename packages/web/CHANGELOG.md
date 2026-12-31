@@ -2,6 +2,30 @@
 
 Cambios de `@misty-ds/web`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto. Actualiza `@misty-ds/tokens` a la misma versión.
 
+## Sin publicar
+
+La API pública queda definida y vigilada por una prueba: [qué es estable](https://github.com/taoreta-ed/misty/blob/main/docs/api.md).
+
+### Cambiado
+**Rompe la API.** Qué cambiar al actualizar:
+
+| Antes | Ahora |
+| :--- | :--- |
+| `<misty-badge variant="danger">` | `<misty-badge tone="danger">` |
+| `<misty-badge appearance="plain">` | `<misty-badge variant="plain">` |
+| `import { MistyFormControl, MistyCheckable } from '@misty-ds/web'` | `… from '@misty-ds/web/base'` |
+| `registerMistyComponents()` | Bórralo: importar `@misty-ds/web` ya registra los componentes |
+| `control.isDisabled` | `control.matches(':disabled')` |
+
+En una subclase, `_accessibleName`, `_linkLabels()` y `_namesItself` pierden el `_`.
+
+### Añadido
+- `@misty-ds/web/base`: clases base y estilos compartidos para crear controles propios. Es experimental.
+
+### Quitado
+- `required` en `misty-button`, que no hacía nada.
+- Los miembros internos ya no aparecen en los tipos, en `custom-elements.json` ni en el autocompletado. `internals`, `isDisabled` y `emit()` son `protected`.
+
 ## 0.6.0
 
 ### Añadido

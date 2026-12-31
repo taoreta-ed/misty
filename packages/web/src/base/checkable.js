@@ -23,6 +23,7 @@ export class MistyCheckable extends MistyFormControl {
   /** @type {import('lit').PropertyDeclarations} */
   static properties = {
     checked: { type: Boolean, reflect: true },
+    required: { type: Boolean, reflect: true },
     label: {},
     value: {},
     // No default in the constructor: subclasses may override it with a getter.
@@ -31,6 +32,7 @@ export class MistyCheckable extends MistyFormControl {
 
   /**
    * Keys that toggle the control. Switches also accept Enter.
+   * @protected
    * @type {string[]}
    */
   static toggleKeys = [' '];
@@ -39,6 +41,8 @@ export class MistyCheckable extends MistyFormControl {
     super();
     /** @type {boolean} */
     this.checked = false;
+    /** @type {boolean} */
+    this.required = false;
     /** @type {string} */
     this.label = '';
     /**
@@ -63,14 +67,17 @@ export class MistyCheckable extends MistyFormControl {
     this._defaultChecked ??= this.hasAttribute('checked');
   }
 
-  /** The name can also come from the content. */
-  get _namesItself() {
-    return super._namesItself || Boolean(this.textContent?.trim());
+  /**
+   * The name can also come from the content.
+   * @protected
+   */
+  get namesItself() {
+    return super.namesItself || Boolean(this.textContent?.trim());
   }
 
   updated(changed) {
     super.updated(changed);
-    this._linkLabels(this.renderRoot.querySelector('.control'));
+    this.linkLabels(this.renderRoot.querySelector('.control'));
     if (['checked', 'value', 'required', 'missingMessage'].some((name) => changed.has(name))) {
       this.internals.setFormValue(this.checked ? this.value : null, String(this.checked));
       const anchor = this.renderRoot.querySelector('.control');
@@ -95,16 +102,27 @@ export class MistyCheckable extends MistyFormControl {
   toggle() {
     if (this.isDisabled) return;
     this.checked = !this.checked;
-    this.onUserToggle?.();
+    this.onUserToggle();
     this.emit('input');
     this.emit('change');
   }
+
+  /**
+   * Runs when the user flips the control, before the events.
+   * @protected
+   */
+  onUserToggle() {}
 
   /** @param {FocusOptions} [options] */
   focus(options) {
     this.renderRoot.querySelector('.control')?.focus(options);
   }
 
+  /**
+   * For the `keydown` of the element that gets the focus.
+   * @protected
+   * @param {KeyboardEvent} e
+   */
   handleKeyDown(e) {
     if (this.constructor.toggleKeys.includes(e.key)) {
       e.preventDefault();

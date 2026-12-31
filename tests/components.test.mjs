@@ -73,19 +73,45 @@ for (const engine of Object.keys(ENGINES)) {
     });
 
     test('en claro, el punto del badge sigue al color base que cambie la página', async () => {
-      const variants = ['accent', 'success', 'warning', 'danger', 'info'];
-      const page = await mount(openLab, variants.map((v) => `<misty-badge dot variant="${v}">x</misty-badge>`).join(''));
+      const tones = ['accent', 'success', 'warning', 'danger', 'info'];
+      const page = await mount(openLab, tones.map((v) => `<misty-badge dot tone="${v}">x</misty-badge>`).join(''));
       const dots = await page.evaluate((names) => {
         for (const name of names) document.documentElement.style.setProperty(`--misty-${name}-6`, 'rgb(1, 2, 3)');
         return [...document.querySelectorAll('[style*="z-index: 99"] misty-badge')].map(
           (el) => getComputedStyle(el.shadowRoot.querySelector('.dot')).backgroundColor,
         );
-      }, variants);
-      assert.deepEqual(dots, variants.map(() => 'rgb(1, 2, 3)'));
+      }, tones);
+      assert.deepEqual(dots, tones.map(() => 'rgb(1, 2, 3)'));
+    });
+
+    test('cambiar --misty-accent-1…10 cambia todo lo que lleva el acento, en ambos temas y en contenedores', async () => {
+      const tokens = ['6', 'text', 'text-on-backdrop', 'icon', 'light-2'].map((name) => `--misty-accent-${name}`);
+      const page = await mount(openLab, '<div data-theme="light"><i></i></div><div data-theme="dark"><i></i></div><i></i>');
+      const colors = await page.evaluate((names) => {
+        // La receta de docs/tokens.md.
+        const steps = Array.from({ length: 10 }, (_, i) => `--misty-accent-${i + 1}: rgb(1, 2, 3);`);
+        const style = document.createElement('style');
+        style.textContent = `:root, [data-theme] { ${steps.join(' ')} }`;
+        document.head.append(style);
+        const read = () =>
+          [...document.querySelectorAll('[style*="z-index: 99"] i')].flatMap((el) =>
+            names.map((name) => {
+              el.style.color = `var(${name})`;
+              const [r, g, b] = getComputedStyle(el).color.match(/[\d.]+/g).map(Number);
+              return (getComputedStyle(el).color.startsWith('color(') ? [r, g, b].map((v) => Math.round(v * 255)) : [r, g, b]).join();
+            }),
+          );
+        return ['light', 'dark'].flatMap((theme) => {
+          document.documentElement.dataset.theme = theme;
+          return read();
+        });
+      }, [...tokens, '--misty-focus-ring']);
+      assert.equal(colors.length, 36);
+      assert.deepEqual([...new Set(colors)], ['1,2,3']);
     });
 
     test('los badges siempre van en mayúsculas', async () => {
-      const page = await mount(openLab, '<misty-badge>Listo</misty-badge><misty-badge appearance="plain">Listo</misty-badge>');
+      const page = await mount(openLab, '<misty-badge>Listo</misty-badge><misty-badge variant="plain">Listo</misty-badge>');
       const cases = await page.evaluate(() =>
         [...document.querySelectorAll('[style*="z-index: 99"] misty-badge')].map((el) => getComputedStyle(el).textTransform),
       );

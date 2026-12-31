@@ -21,8 +21,11 @@ export function assertColor(actual, hex, message) {
   assert.ok(a.every((v, i) => Math.abs(v - b[i]) <= 2), `${message}: ${actual}, se esperaba ${rgb(hex)}`);
 }
 
-/** Repeats a check until it passes. After `timeout` ms, the last failure counts. */
-export async function eventually(check, timeout = 3000) {
+/**
+ * Repeats a check until it passes. After `timeout` ms, the last failure counts. It is long because in CI WebKit can
+ * take several seconds to paint a frame, and some observers only run then. A check that passes does not wait for it.
+ */
+export async function eventually(check, timeout = 15000) {
   const end = Date.now() + timeout;
   for (;;) {
     try {

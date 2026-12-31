@@ -1,0 +1,305 @@
+# Entradas
+
+@misty-ds/tokens/css
+@misty-ds/tokens/fonts
+@misty-ds/tokens/json
+@misty-ds/tokens/json/dark
+@misty-ds/tokens/package.json
+@misty-ds/tokens/palette: generatePalette
+@misty-ds/tokens/theme: initTheme, themeScript
+@misty-ds/web/backdrop: MistyBackdrop
+@misty-ds/web/base: MistyCheckable, MistyFormControl, focusRing, glass, motion, reset
+@misty-ds/web/components/*
+@misty-ds/web/components/*.js
+@misty-ds/web/custom-elements.json
+@misty-ds/web/html-custom-data.json
+@misty-ds/web/package.json
+@misty-ds/web: MistyBadge, MistyButton, MistyCheckbox, MistyDialog, MistyInput, MistySelect, MistySurface, MistyToggle
+
+# Componentes
+
+<misty-backdrop>
+  atributo contained: boolean = false · reflejado
+  atributo scene: 'milkyway' | 'pixel' | 'sky' | 'meadow' | 'grid' | 'neutral' = 'milkyway' · reflejado
+  part scene
+
+<misty-badge>
+  atributo dot: boolean = false · reflejado
+  atributo tone: 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' = 'neutral' · reflejado
+  atributo variant: 'tinted' | 'plain' = 'tinted' · reflejado
+  slot (por defecto)
+
+<misty-button>
+  atributo aria-label (ariaLabel): string · reflejado
+  atributo disabled: boolean = false · reflejado
+  atributo download: string | null | undefined = undefined · reflejado
+  atributo href: string | null | undefined = undefined · reflejado
+  atributo name: string = '' · reflejado
+  atributo rel: string | null | undefined = undefined · reflejado
+  atributo size: 'sm' | 'md' | 'lg' = 'md' · reflejado
+  atributo target: string | null | undefined = undefined · reflejado
+  atributo type: 'button' | 'submit' | 'reset' = 'button' · reflejado
+  atributo value: string = ''
+  atributo variant: 'primary' | 'tinted' | 'glass' | 'ghost' = 'primary' · reflejado
+  propiedad form · solo lectura
+  propiedad validationMessage · solo lectura
+  propiedad validity · solo lectura
+  método checkValidity()
+  método click()
+  método focus(options?: FocusOptions)
+  método reportValidity()
+  slot (por defecto)
+  part button
+
+<misty-checkbox>
+  atributo aria-label (ariaLabel): string · reflejado
+  atributo checked: boolean = false · reflejado
+  atributo disabled: boolean = false · reflejado
+  atributo indeterminate: boolean = false · reflejado
+  atributo label: string = ''
+  atributo missing-message (missingMessage): string
+  atributo name: string = '' · reflejado
+  atributo required: boolean = false · reflejado
+  atributo value: string = 'on'
+  propiedad form · solo lectura
+  propiedad validationMessage · solo lectura
+  propiedad validity · solo lectura
+  método checkValidity()
+  método focus(options?: FocusOptions)
+  método reportValidity()
+  método toggle()
+  evento change
+  evento input
+  slot (por defecto)
+
+<misty-dialog>
+  atributo aria-label (ariaLabel): string · reflejado
+  atributo close-label (closeLabel): string = 'Close'
+  atributo heading: string = ''
+  atributo open: boolean = false · reflejado
+  atributo size: 'sm' | 'md' | 'lg' = 'md' · reflejado
+  propiedad returnValue: string = ''
+  método close(returnValue?: string)
+  método showModal()
+  evento cancel
+  evento close
+  slot (por defecto)
+  slot footer
+  part body
+  part close
+  part dialog
+  part footer
+  part heading
+
+<misty-input>
+  atributo aria-label (ariaLabel): string · reflejado
+  atributo autocomplete: string | null | undefined = undefined
+  atributo disabled: boolean = false · reflejado
+  atributo error: string | null = null · reflejado
+  atributo helper: string = ''
+  atributo inputmode (inputMode): 'none' | 'text' | 'decimal' | 'numeric' | 'tel' | 'search' | 'email' | 'url' | null | undefined = undefined · reflejado
+  atributo label: string = ''
+  atributo max: string | number | null | undefined = undefined
+  atributo maxlength (maxLength): number | null | undefined = undefined
+  atributo min: string | number | null | undefined = undefined
+  atributo minlength (minLength): number | null | undefined = undefined
+  atributo name: string = '' · reflejado
+  atributo pattern: string | null | undefined = undefined
+  atributo placeholder: string = ''
+  atributo readonly (readOnly): boolean = false · reflejado
+  atributo required: boolean = false · reflejado
+  atributo step: string | number | null | undefined = undefined
+  atributo type: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number' | (string & {}) = 'text'
+  atributo value: string = ''
+  propiedad form · solo lectura
+  propiedad validationMessage · solo lectura
+  propiedad validity · solo lectura
+  método checkValidity()
+  método reportValidity()
+  método select()
+  evento change
+  evento input
+  part field
+  part input
+
+<misty-select>
+  atributo aria-label (ariaLabel): string · reflejado
+  atributo disabled: boolean = false · reflejado
+  atributo error: string | null = null · reflejado
+  atributo helper: string = ''
+  atributo label: string = ''
+  atributo name: string = '' · reflejado
+  atributo placeholder: string = ''
+  atributo required: boolean = false · reflejado
+  atributo value: string
+  propiedad form · solo lectura
+  propiedad validationMessage · solo lectura
+  propiedad validity · solo lectura
+  método checkValidity()
+  método click()
+  método focus(options?: FocusOptions)
+  método reportValidity()
+  evento change
+  evento input
+  slot (por defecto)
+  part field
+  part list
+  part option
+
+<misty-surface>
+  atributo elevation: '1' | '2' | '3' = '2' · reflejado
+  atributo interactive: boolean = false · reflejado
+  atributo padding: 'none' | 'sm' | 'md' | 'lg' = 'md' · reflejado
+  slot (por defecto)
+  part surface
+
+<misty-toggle>
+  atributo aria-label (ariaLabel): string · reflejado
+  atributo checked: boolean = false · reflejado
+  atributo disabled: boolean = false · reflejado
+  atributo label: string = ''
+  atributo missing-message (missingMessage): string
+  atributo name: string = '' · reflejado
+  atributo required: boolean = false · reflejado
+  atributo value: string = 'on'
+  propiedad form · solo lectura
+  propiedad validationMessage · solo lectura
+  propiedad validity · solo lectura
+  método checkValidity()
+  método focus(options?: FocusOptions)
+  método reportValidity()
+  método toggle()
+  evento change
+  evento input
+  slot (por defecto)
+
+# @misty-ds/tokens/theme
+
+export function themeScript({ storageKey }?: {
+    storageKey?: string;
+}): string;
+export function initTheme({ storageKey, onChange, around }?: {
+    storageKey?: string;
+    onChange?: (theme: "light" | "dark") => void;
+    around?: (change: () => void) => void;
+}): Readonly<ThemeController>;
+export type ThemeController = {
+    theme: "light" | "dark";
+    forced: boolean;
+    set: (theme: "light" | "dark") => void;
+    toggle: () => void;
+    followSystem: () => void;
+};
+
+# Tokens (variable CSS · clave JSON)
+
+--misty-accent-1 · Accent1
+--misty-accent-10 · Accent10
+--misty-accent-2 · Accent2
+--misty-accent-3 · Accent3
+--misty-accent-4 · Accent4
+--misty-accent-5 · Accent5
+--misty-accent-6 · Accent6
+--misty-accent-7 · Accent7
+--misty-accent-8 · Accent8
+--misty-accent-9 · Accent9
+--misty-accent-icon · AccentIcon
+--misty-accent-light-1 · AccentLight1
+--misty-accent-light-2 · AccentLight2
+--misty-accent-light-3 · AccentLight3
+--misty-accent-light-4 · AccentLight4
+--misty-accent-text · AccentText
+--misty-accent-text-on-backdrop · AccentTextOnBackdrop
+--misty-badge-border-width · BadgeBorderWidth
+--misty-badge-outline · BadgeOutline
+--misty-border-1 · Border1
+--misty-border-2 · Border2
+--misty-border-3 · Border3
+--misty-border-4 · Border4
+--misty-border-control · BorderControl
+--misty-danger-6 · Danger6
+--misty-danger-icon · DangerIcon
+--misty-danger-light-1 · DangerLight1
+--misty-danger-light-2 · DangerLight2
+--misty-danger-light-3 · DangerLight3
+--misty-danger-light-4 · DangerLight4
+--misty-danger-text · DangerText
+--misty-elevation-1 · Elevation1
+--misty-elevation-2 · Elevation2
+--misty-elevation-3 · Elevation3
+--misty-fill-1 · Fill1
+--misty-fill-2 · Fill2
+--misty-fill-3 · Fill3
+--misty-fill-4 · Fill4
+--misty-focus-ring · FocusRing
+--misty-font-family-mono · FontFamilyMono
+--misty-font-family-sans · FontFamilySans
+--misty-font-size-2xs · FontSize2xs
+--misty-font-size-lg · FontSizeLg
+--misty-font-size-md · FontSizeMd
+--misty-font-size-sm · FontSizeSm
+--misty-font-size-xl · FontSizeXl
+--misty-font-size-xs · FontSizeXs
+--misty-font-weight-bold · FontWeightBold
+--misty-font-weight-medium · FontWeightMedium
+--misty-font-weight-regular · FontWeightRegular
+--misty-font-weight-semibold · FontWeightSemibold
+--misty-glass-blur · GlassBlur
+--misty-glass-edge · GlassEdge
+--misty-glass-effect-edge · GlassEffectEdge
+--misty-glass-effect-filter · GlassEffectFilter
+--misty-glass-effect-highlight · GlassEffectHighlight
+--misty-glass-effect-outline · GlassEffectOutline
+--misty-glass-nested · GlassNested
+--misty-glass-opacity · GlassOpacity
+--misty-glass-outline · GlassOutline
+--misty-glass-saturate · GlassSaturate
+--misty-glass-shadow-strength · GlassShadowStrength
+--misty-glass-specular · GlassSpecular
+--misty-glass-tint · GlassTint
+--misty-info-6 · Info6
+--misty-info-icon · InfoIcon
+--misty-info-light-1 · InfoLight1
+--misty-info-light-2 · InfoLight2
+--misty-info-light-3 · InfoLight3
+--misty-info-light-4 · InfoLight4
+--misty-info-text · InfoText
+--misty-motion-duration-fast · MotionDurationFast
+--misty-motion-duration-normal · MotionDurationNormal
+--misty-motion-easing-standard · MotionEasingStandard
+--misty-radius-lg · RadiusLg
+--misty-radius-md · RadiusMd
+--misty-radius-pill · RadiusPill
+--misty-radius-sm · RadiusSm
+--misty-space-1 · Space1
+--misty-space-2 · Space2
+--misty-space-3 · Space3
+--misty-space-4 · Space4
+--misty-space-5 · Space5
+--misty-space-6 · Space6
+--misty-space-8 · Space8
+--misty-success-6 · Success6
+--misty-success-icon · SuccessIcon
+--misty-success-light-1 · SuccessLight1
+--misty-success-light-2 · SuccessLight2
+--misty-success-light-3 · SuccessLight3
+--misty-success-light-4 · SuccessLight4
+--misty-success-text · SuccessText
+--misty-surface-1 · Surface1
+--misty-surface-2 · Surface2
+--misty-surface-3 · Surface3
+--misty-surface-field · SurfaceField
+--misty-surface-field-focus · SurfaceFieldFocus
+--misty-surface-popup · SurfacePopup
+--misty-text-1 · Text1
+--misty-text-2 · Text2
+--misty-text-3 · Text3
+--misty-text-4 · Text4
+--misty-text-on-accent · TextOnAccent
+--misty-warning-6 · Warning6
+--misty-warning-icon · WarningIcon
+--misty-warning-light-1 · WarningLight1
+--misty-warning-light-2 · WarningLight2
+--misty-warning-light-3 · WarningLight3
+--misty-warning-light-4 · WarningLight4
+--misty-warning-text · WarningText

@@ -50,6 +50,7 @@ export class MistySelect extends MistyFormControl {
     value: {},
     helper: {},
     error: { reflect: true },
+    required: { type: Boolean, reflect: true },
     _open: { state: true },
     _active: { state: true },
   };
@@ -365,6 +366,8 @@ export class MistySelect extends MistyFormControl {
      * @type {string | null}
      */
     this.error = null;
+    /** @type {boolean} */
+    this.required = false;
     /** @type {HTMLOptionElement[]} */
     this._options = [];
     /**
@@ -468,7 +471,7 @@ export class MistySelect extends MistyFormControl {
   updated(changed) {
     super.updated(changed);
     // The visible label is referenced in the template.
-    if (!this._labelledInside) this._linkLabels(this._control);
+    if (!this._labelledInside) this.linkLabels(this._control);
     if (!HAS_POPOVER) {
       const native = /** @type {HTMLSelectElement} */ (this._control);
       native.selectedIndex = this._options.indexOf(this._chosen) + (this.placeholder ? 1 : 0);
@@ -548,7 +551,7 @@ export class MistySelect extends MistyFormControl {
         role="combobox"
         tabindex=${off ? -1 : 0 /* without any, Chromium would not announce the value */}
         aria-labelledby=${this._labelledInside ? 'label' : nothing}
-        aria-label=${this._accessibleName ?? nothing}
+        aria-label=${this.accessibleName ?? nothing}
         aria-haspopup="listbox"
         aria-controls="list"
         aria-expanded=${String(this._open)}
@@ -576,7 +579,7 @@ export class MistySelect extends MistyFormControl {
         ?disabled=${this.isDisabled}
         ?required=${this.required}
         aria-labelledby=${this._labelledInside ? 'label' : nothing}
-        aria-label=${this._accessibleName ?? nothing}
+        aria-label=${this.accessibleName ?? nothing}
         aria-invalid=${this.error ? 'true' : 'false'}
         aria-describedby=${message ? 'message' : nothing}
         @input=${(e) => e.stopPropagation()}
@@ -598,7 +601,7 @@ export class MistySelect extends MistyFormControl {
         part="list"
         role="listbox"
         popover="auto"
-        aria-label=${this.ariaLabel || this.label || this._accessibleName || nothing}
+        aria-label=${this.ariaLabel || this.label || this.accessibleName || nothing}
         @beforetoggle=${this._onToggle}
         @mousedown=${(e) => e.preventDefault() /* the focus stays in the field */}
         @pointermove=${this._onPoint}

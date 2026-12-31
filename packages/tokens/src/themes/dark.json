@@ -91,12 +91,12 @@
       }
     },
     "text": {
-      "$value": "{color.iris.3}",
+      "$value": "{accent.3}",
       "$type": "color",
       "$description": "Accent-colored text on dark/tinted backgrounds"
     },
     "text-on-backdrop": {
-      "$value": "{color.iris.3}",
+      "$value": "{accent.3}",
       "$type": "color",
       "$description": "Accent-colored text directly on the page backdrop, without glass behind it"
     },

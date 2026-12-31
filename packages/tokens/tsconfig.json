@@ -11,5 +11,5 @@
     "rootDir": ".",
     "outDir": "types"
   },
-  "files": ["theme.js", "lib/palette.mjs"]
+  "files": ["theme.js", "palette.js"]
 }

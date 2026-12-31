@@ -32,8 +32,8 @@
     "./json": "./dist/json/tokens.json",
     "./json/dark": "./dist/json/tokens.dark.json",
     "./palette": {
-      "types": "./types/lib/palette.d.mts",
-      "default": "./lib/palette.mjs"
+      "types": "./types/palette.d.ts",
+      "default": "./palette.js"
     },
     "./theme": {
       "types": "./types/theme.d.ts",
@@ -42,13 +42,15 @@
     "./fonts": {
       "types": "./types/css.d.ts",
       "default": "./fonts.css"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
     "lib",
     "types",
     "theme.js",
+    "palette.js",
     "fonts.css",
     "CHANGELOG.md",
     "README.md"

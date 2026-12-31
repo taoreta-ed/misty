@@ -10,8 +10,8 @@ import { reset } from '../styles/shared.js';
 export class MistyBadge extends LitElement {
   /** @type {import('lit').PropertyDeclarations} */
   static properties = {
+    tone: { reflect: true },
     variant: { reflect: true },
-    appearance: { reflect: true },
     dot: { type: Boolean, reflect: true },
   };
 
@@ -46,11 +46,11 @@ export class MistyBadge extends LitElement {
         backdrop-filter: var(--misty-glass-effect-filter);
       }
 
-      :host([variant='accent']) { --_fg: var(--misty-accent-text); --_bg: var(--misty-accent-light-2); --_bd: var(--misty-accent-light-4); --_dot: var(--misty-accent-icon, var(--misty-accent-6)); }
-      :host([variant='success']) { --_fg: var(--misty-success-text); --_bg: var(--misty-success-light-2); --_bd: var(--misty-success-light-4); --_dot: var(--misty-success-icon, var(--misty-success-6)); }
-      :host([variant='warning']) { --_fg: var(--misty-warning-text); --_bg: var(--misty-warning-light-2); --_bd: var(--misty-warning-light-4); --_dot: var(--misty-warning-icon, var(--misty-warning-6)); }
-      :host([variant='danger']) { --_fg: var(--misty-danger-text); --_bg: var(--misty-danger-light-2); --_bd: var(--misty-danger-light-4); --_dot: var(--misty-danger-icon, var(--misty-danger-6)); }
-      :host([variant='info']) { --_fg: var(--misty-info-text); --_bg: var(--misty-info-light-2); --_bd: var(--misty-info-light-4); --_dot: var(--misty-info-icon, var(--misty-info-6)); }
+      :host([tone='accent']) { --_fg: var(--misty-accent-text); --_bg: var(--misty-accent-light-2); --_bd: var(--misty-accent-light-4); --_dot: var(--misty-accent-icon, var(--misty-accent-6)); }
+      :host([tone='success']) { --_fg: var(--misty-success-text); --_bg: var(--misty-success-light-2); --_bd: var(--misty-success-light-4); --_dot: var(--misty-success-icon, var(--misty-success-6)); }
+      :host([tone='warning']) { --_fg: var(--misty-warning-text); --_bg: var(--misty-warning-light-2); --_bd: var(--misty-warning-light-4); --_dot: var(--misty-warning-icon, var(--misty-warning-6)); }
+      :host([tone='danger']) { --_fg: var(--misty-danger-text); --_bg: var(--misty-danger-light-2); --_bd: var(--misty-danger-light-4); --_dot: var(--misty-danger-icon, var(--misty-danger-6)); }
+      :host([tone='info']) { --_fg: var(--misty-info-text); --_bg: var(--misty-info-light-2); --_bd: var(--misty-info-light-4); --_dot: var(--misty-info-icon, var(--misty-info-6)); }
 
       .dot {
         width: 5px;
@@ -60,8 +60,8 @@ export class MistyBadge extends LitElement {
       }
 
       /* plain: just colored text (+ optional dot). No fill, border or blur, no side padding
-         so it aligns with surrounding text. The neutral variant keeps text-2. */
-      :host([appearance='plain']) {
+         so it aligns with surrounding text. The neutral tone keeps text-2. */
+      :host([variant='plain']) {
         padding: 0;
         border: 0;
         background: none;
@@ -70,7 +70,7 @@ export class MistyBadge extends LitElement {
         gap: 6px;
       }
 
-      :host([appearance='plain']) .dot {
+      :host([variant='plain']) .dot {
         width: 6px;
         height: 6px;
       }
@@ -87,12 +87,12 @@ export class MistyBadge extends LitElement {
      * Status color
      * @type {'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info'}
      */
-    this.variant = 'neutral';
+    this.tone = 'neutral';
     /**
      * Tinted pill, or plain colored text without fill or border
      * @type {'tinted' | 'plain'}
      */
-    this.appearance = 'tinted';
+    this.variant = 'tinted';
     /**
      * Shows a leading status dot
      * @type {boolean}

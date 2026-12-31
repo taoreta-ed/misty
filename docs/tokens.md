@@ -4,7 +4,8 @@ Los tokens viven en `packages/tokens/src/` en formato **W3C DTCG** y se compilan
 
 ```text
 packages/tokens/
-├── lib/palette.mjs            # Generador de paletas OKLCH (compartido por el build y el lab)
+├── palette.js                 # Entrada pública del generador: generatePalette()
+├── lib/palette.mjs            # Generador de paletas OKLCH y utilidades de contraste para el build
 ├── scripts/build-palettes.mjs # Colores base → src/primitive/palette.json
 ├── scripts/check-contrast.mjs # Verificación WCAG de texto sobre cristal
 └── src/
@@ -51,8 +52,8 @@ Los componentes **solo** consumen tokens semánticos. A diferencia de Arco, dond
 | Campos | `--misty-surface-field`, `--misty-surface-field-focus` | `opacity + 8 %` en reposo, `+36 %` con foco |
 | Acento | `--misty-accent-1…10` | referencia a `iris-1…10` |
 | Tintes de acento | `--misty-accent-light-1…4` | accent-6 al 8 / 14 / 22 / 32 % |
-| Texto de acento | `--misty-accent-text` | iris-8 |
-| Texto de acento sobre el fondo | `--misty-accent-text-on-backdrop` | iris-9, para enlaces y etiquetas sin cristal detrás |
+| Texto de acento | `--misty-accent-text` | accent-8 |
+| Texto de acento sobre el fondo | `--misty-accent-text-on-backdrop` | accent-9, para enlaces y etiquetas sin cristal detrás |
 | Íconos y puntos | `--misty-{accent,success,warning,danger,info}-icon` | paso 6 de cada familia |
 | Estados | `--misty-{success,warning,danger,info}-6`, `-light-1…4`, `-text` | misma receta que el acento |
 | Foco | `--misty-focus-ring` | accent-8 al 80 % |
@@ -60,6 +61,21 @@ Los componentes **solo** consumen tokens semánticos. A diferencia de Arco, dond
 | Elevación | `--misty-elevation-1…3` | sombra de 2 capas; su alfa se escala con `--misty-glass-shadow-strength` |
 
 Las transparencias usan `color-mix(in srgb, <color> N%, transparent)`, así que **no hacen falta tripletes RGB**: si cambias un color de la paleta, todos sus tintes se recalculan solos.
+
+### Cambiar el acento
+
+Define `--misty-accent-1…10` después de importar los tokens. Los tintes, los textos, los íconos y el foco se recalculan solos, en ambos temas:
+
+```js
+import { generatePalette } from '@misty-ds/tokens/palette';
+
+const steps = generatePalette('#0F9D58').map((color, i) => `--misty-accent-${i + 1}: ${color};`);
+const css = `:root, [data-theme] { ${steps.join(' ')} }`; // en un <style> o en tu hoja de estilos
+```
+
+El selector incluye `[data-theme]` porque cada contenedor con tema propio vuelve a declarar los tokens. El contraste solo está verificado con el acento de Misty: con otro, comprueba el texto blanco sobre `accent-6`, y `accent-text` sobre el cristal en ambos temas.
+
+> Desde la `0.7.0`. Antes, los textos de acento no seguían a `--misty-accent-*`.
 
 ---
 
@@ -164,7 +180,7 @@ El tema claro se emite bajo `:root, [data-theme="light"]` y el oscuro bajo `[dat
 | `fill-1…4` | gray-10 al 4 / 7 / 11 / 16 % | blanco al 5 / 9 / 13 / 17 % |
 | `border-1…4` | gray-10 al 6 / 10 / 16 / 26 % | blanco al 8 / 12 / 18 / 28 % |
 | `accent-text` y textos de estado | pasos 8–9 | paso 3 |
-| `accent-text-on-backdrop` | iris-9 | iris-3 |
+| `accent-text-on-backdrop` | accent-9 | accent-3 |
 | `*-icon` | paso 6 | paso 4 |
 | `*-light-1…4` | paso 6 al 8 / 14 / 22 / 32 % | paso 6 al 14 / 22 / 32 / 44 % |
 | `border-control` | gray-10 al 55 % | blanco al 40 % |

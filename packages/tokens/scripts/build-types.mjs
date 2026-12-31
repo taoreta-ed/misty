@@ -1,4 +1,4 @@
-/** Generates types/ from the JSDoc of theme.js and lib/palette.mjs. Not versioned: it runs in `prepack`. */
+/** Generates types/ from the JSDoc of theme.js and palette.js. Not versioned: it runs in `prepack`. */
 import { execFileSync } from 'node:child_process';
 import { rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
