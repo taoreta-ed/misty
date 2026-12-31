@@ -65,8 +65,23 @@ Cambios respecto a la `0.5.0`. El detalle está en el [changelog de web](../pack
 
 ---
 
+## v0.7.0 — API pública
+Cambios respecto a la `0.6.0`. El detalle está en el changelog de [tokens](../packages/tokens/CHANGELOG.md) y de [web](../packages/web/CHANGELOG.md):
+
+- **[API pública](api.md)**: qué es estable, qué puede cambiar y qué es interno, con una prueba que avisa si algo cambia.
+- **Badge**: el color pasa a `tone` y la forma a `variant`, como en el botón.
+- **`@misty-ds/web/base`**: clases y estilos para crear controles propios (experimental).
+- **Acento**: se cambia con `--misty-accent-1…10`.
+
+---
+
 ## Camino a la v1
-- **`1.0.0-rc`**: definir la API pública, terminar la guía de uso por componente y la escala tipográfica, probarla en un proyecto real y completar la lista de teléfonos.
+1. **Con la `0.7.0`**: usarla en un proyecto real y completar la lista de teléfonos.
+2. **Mientras tanto**: guía de uso por componente y escala tipográfica, que solo añaden.
+3. **`1.0.0-rc.1`**: todo lo anterior junto. Se publica con `--tag next`, para que `latest` no apunte a ella.
+4. **`1.0.0`**: la misma, si la rc no descubre nada que obligue a romper la API.
+
+- Candidatos para la 1.x, porque solo añaden: `tone` en `misty-button`, `helper`, `error` y *parts* en toggle y checkbox, `setCustomValidity()` y tipos de JSX.
 - Para la 1.x: editor de gradientes, navbar, pestañas, toasts y Rust.
 
 ---

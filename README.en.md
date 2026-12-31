@@ -162,7 +162,7 @@ pnpm add link:../misty/packages/web link:../misty/packages/tokens
 
 ## Publishing a version
 
-The `@misty-ds/tokens` and `@misty-ds/web` packages are published to npm under the `misty-ds` organization, always with the same version. While on `0.x`, any *minor* version may break the API.
+The `@misty-ds/tokens` and `@misty-ds/web` packages are published to npm under the `misty-ds` organization, always with the same version. While on `0.x`, any *minor* version may break the API ([what is stable](docs/api.md)).
 
 ```bash
 pnpm version:packages minor   # or patch; bumps both packages
@@ -203,6 +203,7 @@ The detailed docs are in Spanish for now.
 - [Design principles](docs/design-principles.md): visual pillars, glass aesthetics and a *Do's & Don'ts* guide.
 - [Agnostic architecture](docs/architecture.md): how tokens, specs and adapters are separated (Web and future Rust support).
 - [Design tokens](docs/tokens.md): 10-step palettes, translucent semantic layers, glass parameters and the calibration flow.
+- [Public API](docs/api.md): what is stable, what may change and what is internal.
 - [Component spec](docs/components.md): anatomy, variants, states and accessibility contracts of the base components.
 - [Testing](docs/testing.md): automated tests, visual comparison and a checklist for phones.
 - [Roadmap](docs/roadmap.md): phased plan (typography, background generator and a native Rust target).

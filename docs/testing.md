@@ -19,11 +19,11 @@ Prueban el laboratorio ya compilado, así que ejecuta antes `pnpm build` (que ta
 | :--- | :--- |
 | `tests/theme.test.mjs` | El tema sigue al sistema, guarda la elección, no parpadea al cargar y pasa a oscuro si Chromium oscurece la página por su cuenta |
 | `tests/backdrop.test.mjs` | El fondo cubre la ventana, da color a la página y a las barras, y `contained` no afecta al resto |
-| `tests/components.test.mjs` | `misty-button` como botón y como enlace (teclado, deshabilitado, formularios), que se pueda personalizar desde fuera como antes, y badges siempre en mayúsculas |
+| `tests/components.test.mjs` | `misty-button` como botón y como enlace (teclado, deshabilitado, formularios), que se pueda personalizar desde fuera como antes, badges siempre en mayúsculas, y que el acento se cambie con `--misty-accent-*` |
 | `tests/controls.test.mjs` | Los controles de formulario se comportan como los nativos: envío con `Enter` y con el botón, `click()`, `<label>`, teclado, `reset`, validación, deshabilitar y volver a habilitar, `aria-label`, tamaño del texto del campo, y foco visible también en alto contraste |
 | `tests/select.test.mjs` | `misty-select` se comporta como un `<select>` nativo: opciones, formulario, teclado, nombre y estados, colocación de la lista, y el `<select>` del sistema en navegadores sin `popover` |
 | `tests/dialog.test.mjs` | `misty-dialog`: abrir y cerrar, `cancel` y `returnValue`, foco, `<form method="dialog">`, página de detrás inerte y quieta, contenido largo y teclado del teléfono (simulado) |
-| `tests/packages.test.mjs` | Lo que se publicaría en npm: contenido de los paquetes y tipos en un proyecto TypeScript estricto |
+| `tests/packages.test.mjs` | Lo que se publicaría en npm: contenido de los paquetes, tipos en un proyecto TypeScript estricto y que la [API pública](api.md#cómo-se-vigila) no cambie sin querer |
 
 Para ejecutar solo una parte: `node --test tests/theme.test.mjs`.
 

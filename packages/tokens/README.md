@@ -20,6 +20,10 @@ import '@misty-ds/tokens/fonts'; // Figtree + JetBrains Mono (opcional)
 | `@misty-ds/tokens/fonts` | Tipografías alojadas en el paquete (requiere un bundler que resuelva `@import` de paquetes) |
 | `@misty-ds/tokens/palette` | `generatePalette()`: genera una rampa de 10 pasos desde un color base |
 
+## Cambiar el acento
+
+Define `--misty-accent-1…10` en `:root, [data-theme]`, después de importar los tokens (desde la `0.7.0`). `generatePalette('#0F9D58')` devuelve los diez pasos ([receta](https://github.com/taoreta-ed/misty/blob/main/docs/tokens.md#cambiar-el-acento)).
+
 ## Modo oscuro
 
 Disponible desde la `0.3.0`, igual que `@misty-ds/tokens/json/dark`.
@@ -42,4 +46,4 @@ Para que no se vea un instante el tema equivocado al cargar, inserta también `t
 
 Los tokens no pintan el fondo de la página: usa uno oscuro detrás del cristal para conservar el contraste.
 
-Cambios de cada versión: [CHANGELOG.md](https://github.com/taoreta-ed/misty/blob/main/packages/tokens/CHANGELOG.md). Documentación completa: [github.com/taoreta-ed/misty](https://github.com/taoreta-ed/misty/blob/main/docs/tokens.md).
+Cambios de cada versión: [CHANGELOG.md](https://github.com/taoreta-ed/misty/blob/main/packages/tokens/CHANGELOG.md). Qué es estable: [API pública](https://github.com/taoreta-ed/misty/blob/main/docs/api.md). Documentación completa: [github.com/taoreta-ed/misty](https://github.com/taoreta-ed/misty/blob/main/docs/tokens.md).

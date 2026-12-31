@@ -2,6 +2,17 @@
 
 Cambios de `@misty-ds/tokens`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto.
 
+## Sin publicar
+
+### Añadido
+- El acento se cambia con `--misty-accent-1…10`: los textos de acento ahora también los siguen. Ver [la receta](https://github.com/taoreta-ed/misty/blob/main/docs/tokens.md#cambiar-el-acento). Los valores no cambian.
+
+### Cambiado
+- **La paleta de base, `--misty-color-*`, pasa a ser interna** y puede cambiar sin aviso. Sigue ahí, pero usa los tokens semánticos.
+
+### Quitado
+- **Rompe la API.** `@misty-ds/tokens/palette` solo exporta `generatePalette()`. Las utilidades de color y contraste (`hexToRgb`, `rgbToHex`, `relativeLuminance`, `contrastRatio` y `composite`) eran para el build.
+
 ## 0.6.0
 
 Sin cambios. Acompaña a `@misty-ds/web` 0.6.0.

@@ -13,6 +13,7 @@ Reglas comunes:
 - Un `<label>` externo (con `for` o alrededor del control) activa `misty-input`, `misty-select`, `misty-toggle` y `misty-checkbox` y les da nombre accesible. Si el control ya tiene `aria-label`, `label` o contenido propio, ese nombre manda.
 - Todos exponen `form`, `validity`, `validationMessage`, `checkValidity()`, `reportValidity()` y `focus()`, como los controles nativos.
 - Los eventos `input` y `change` atraviesan el Shadow DOM (`composed: true`).
+- Qué es estable y qué puede cambiar entre versiones: [api.md](api.md).
 - El paquete incluye tipos de TypeScript y datos para el autocompletado en HTML ([cómo activarlo](../packages/web/README.md#autocompletado)).
 
 ---
@@ -137,19 +138,21 @@ Etiqueta compacta tipo píldora en cristal tintado: 20 px de alto, texto en may�
 
 | Atributo | Valores |
 | :--- | :--- |
-| `variant` | `neutral` (por defecto) · `accent` · `info` · `success` · `warning` · `danger` |
-| `appearance` | `tinted` (por defecto): píldora con fondo y borde tintados · `plain`: solo el texto en color, sin fondo, borde ni relleno lateral |
+| `tone` | `neutral` (por defecto) · `accent` · `info` · `success` · `warning` · `danger` |
+| `variant` | `tinted` (por defecto): píldora con fondo y borde tintados · `plain`: solo el texto en color, sin fondo, borde ni relleno lateral |
 | `dot` | booleano: muestra un punto de estado |
 
 Receta de color: fondo `*-light-2`, borde `*-light-4` (en `neutral`, `fill-2` y `border-3`) de `--misty-badge-border-width` (2 px, más grueso y marcado que el de los botones, para que un badge no se confunda con una acción) y texto `*-text`. El punto usa `*-icon` (en `neutral`, `text-3`). El borde se controla con `--misty-badge-outline` (`1`/`0`). Al desactivarlo, el borde se vuelve transparente pero conserva su grosor, así que el badge no cambia de tamaño.
 
 ```html
-<misty-badge variant="success" dot>Listo</misty-badge>
+<misty-badge tone="success" dot>Listo</misty-badge>
 <!-- Solo texto en color -->
-<misty-badge variant="danger" appearance="plain">Error</misty-badge>
+<misty-badge tone="danger" variant="plain">Error</misty-badge>
 <!-- Texto en color con punto -->
-<misty-badge variant="warning" appearance="plain" dot>Calibrando</misty-badge>
+<misty-badge tone="warning" variant="plain" dot>Calibrando</misty-badge>
 ```
+
+> Hasta la `0.6.0`, `tone` se llamaba `variant` y `variant`, `appearance`.
 
 Usa `plain` dentro de tablas, listas o texto corrido, donde una píldora tintada recargaría la vista. El contraste del texto en color sobre cristal ya lo verifica `pnpm tokens:check`.
 
@@ -222,4 +225,37 @@ import '@misty-ds/web/backdrop';
 ---
 
 ## Extender el sistema
-Para crear un control nuevo, extiende `MistyFormControl` (o `MistyCheckable` si es binario), exportados desde `@misty-ds/web`, y reutiliza los estilos `reset`, `motion`, `glass` y `focusRing` de `src/styles/shared.js`.
+> **Experimental.** `@misty-ds/web/base` puede cambiar en una versión *minor*, también después de la `1.0`.
+
+Para crear un control nuevo, extiende `MistyFormControl` (o `MistyCheckable` si es binario) y reutiliza los estilos compartidos `reset`, `motion`, `glass` y `focusRing`:
+
+```js
+import { MistyCheckable, reset, motion, focusRing } from '@misty-ds/web/base';
+import { html, css } from 'lit';
+
+class MiEstrella extends MistyCheckable {
+  static styles = [reset, motion, focusRing, css`
+    .control { cursor: pointer; }
+    .control:focus-visible { outline: var(--_focus-ring); outline-offset: var(--_focus-gap); }
+  `];
+
+  render() {
+    return html`
+      <span class="control" role="checkbox" tabindex=${this.isDisabled ? -1 : 0}
+        aria-label=${this.accessibleName ?? this.label} aria-checked=${String(this.checked)}
+        @keydown=${this.handleKeyDown}>${this.checked ? '★' : '☆'}</span>
+    `;
+  }
+}
+customElements.define('mi-estrella', MiEstrella);
+```
+
+Lo que aportan las clases base a una subclase:
+
+| Miembro | Para qué |
+| :--- | :--- |
+| `internals` | El `ElementInternals` del control: valor en el formulario y validación |
+| `isDisabled` | Si está deshabilitado, por sí mismo o por un `<fieldset>` |
+| `accessibleName`, `linkLabels(control)`, `namesItself` | Nombre accesible desde `aria-label` o un `<label>` externo |
+| `emit(type)` | Envía un evento como los nativos |
+| `handleKeyDown`, `onUserToggle()`, `static toggleKeys` | Solo en `MistyCheckable`: teclado y aviso de que el usuario lo cambió. Pide un elemento con `class="control"` |

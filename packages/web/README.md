@@ -88,6 +88,12 @@ TypeScript reconoce los componentes sin configurar nada: `document.querySelector
 
 Otras herramientas pueden leer `custom-elements.json`. Los tipos de JSX (React, Solid…) no están incluidos.
 
+## Crear componentes propios
+
+> Disponible desde la `0.7.0`. **Experimental**: puede cambiar en una versión *minor*.
+
+`@misty-ds/web/base` exporta las clases `MistyFormControl` y `MistyCheckable` y los estilos compartidos, sin registrar ningún elemento. [Ejemplo](https://github.com/taoreta-ed/misty/blob/main/docs/components.md#extender-el-sistema).
+
 ## Registrar solo algunos componentes
 
 Para registrar solo algunos componentes, importa las clases y defínelas tú:
@@ -99,4 +105,4 @@ customElements.define('misty-button', MistyButton);
 
 El paquete se publica como módulos ES sin compilar e importa `lit` por nombre, así que necesitas un bundler (Vite, webpack, esbuild…) o un import map.
 
-Cambios de cada versión: [CHANGELOG.md](https://github.com/taoreta-ed/misty/blob/main/packages/web/CHANGELOG.md). Documentación completa: [github.com/taoreta-ed/misty](https://github.com/taoreta-ed/misty/blob/main/docs/components.md).
+Cambios de cada versión: [CHANGELOG.md](https://github.com/taoreta-ed/misty/blob/main/packages/web/CHANGELOG.md). Qué es estable: [API pública](https://github.com/taoreta-ed/misty/blob/main/docs/api.md). Documentación completa: [github.com/taoreta-ed/misty](https://github.com/taoreta-ed/misty/blob/main/docs/components.md).
