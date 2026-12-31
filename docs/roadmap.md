@@ -125,3 +125,29 @@ Notas surgidas al usar Misty en otro sitio y comentarios recibidos. Lo marcado e
 - [x] **`CHANGELOG.md` en cada paquete**.
 - [x] **Franjas blancas en el móvil (iOS)**: Safari recorta el fondo detrás de sus barras, así que la página toma ahí el color del borde más cercano de la escena. Comprobado en un iPhone; ver [testing.md](testing.md#registro).
 - [x] **Texto ilegible en Samsung Internet**: descartado. Con su modo oscuro activado, el navegador repinta la página y no permite evitarlo ni detectarlo; no se adaptarán los componentes. Ver [tokens.md](tokens.md#navegadores-que-oscurecen-la-página).
+
+---
+
+## Inspiración para animaciones
+Referencias para cuando Misty tenga animaciones propias. Son ideas, no trabajo planificado.
+
+### *CLI space loaders*, de [@benjix](https://x.com/benjix)
+Seis indicadores de carga para la terminal, dibujados con una matriz de puntos de colores sobre un cielo con estrellas dispersas. A la derecha de cada uno van el nombre y el porcentaje, que al terminar cambia a `✔ done` en verde. Descritos a partir de dos capturas, al 55 % y al final:
+
+| Escena | Al 55 % | Al terminar |
+|---|---|---|
+| Moon | Media luna iluminada, a mitad del recorrido | Luna llena con un halo de puntos, en el extremo derecho |
+| Eclipse | La luna, solo en contorno, empieza a tapar el sol | Disco negro con anillo blanco y una corona naranja que se dispersa |
+| Saturn | Planeta completo y anillos a medio dibujar | Anillos completos, que pasan por delante del planeta |
+| Black hole | Anillo de luz y disco todavía con huecos | Disco extendido a ambos lados |
+| Comet | A mitad del recorrido, con la cola azul detrás | Llega a la derecha con un destello |
+| Landing | Cohete inclinado sobre una línea de suelo a medio llenar | Cohete en pie, con luces en la pista |
+
+Qué se puede aprovechar:
+- **El progreso es la escena**: la fase de la luna o el recorrido del cometa dicen cuánto falta, sin barra aparte.
+- **Un final propio**: cada escena termina con un gesto distinto (halo, corona, destello), no solo al llegar al 100 %.
+- **Puntos en lugar de formas lisas**: combinaría con los fondos *Milky Way* y *8-bit Day / Night*.
+
+Qué habría que cuidar en Misty:
+- Animar solo dentro del componente, nunca detrás del cristal: obligaría a recalcular el desenfoque en cada fotograma. Por eso `<misty-backdrop>` es estático.
+- Con `prefers-reduced-motion`, mostrar la escena quieta con el porcentaje en texto.
