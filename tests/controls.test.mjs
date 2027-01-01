@@ -429,6 +429,38 @@ for (const engine of Object.keys(ENGINES)) {
       await page.click('#b');
       assert.equal(await count(page), 1);
     });
+
+    test('un `error` vacío es no tener error, también en el aspecto', async () => {
+      const page = await mount(
+        openLab,
+        `<misty-input id="i" error=""></misty-input><misty-select id="s" error=""><option>A</option></misty-select>`,
+      );
+      const look = (id) =>
+        page.evaluate(async (name) => {
+          const el = document.getElementById(name);
+          await el.updateComplete;
+          return [el.hasAttribute('error'), el.validity.valid, getComputedStyle(el.shadowRoot.querySelector('.wrap')).borderTopColor];
+        }, id);
+      for (const id of ['i', 's']) {
+        const clean = await look(id);
+        assert.deepEqual(clean.slice(0, 2), [false, true], id);
+        await page.evaluate((name) => (document.getElementById(name).error = 'Revísalo'), id);
+        const wrong = await look(id);
+        assert.deepEqual(wrong.slice(0, 2), [true, false], id);
+        assert.notEqual(wrong[2], clean[2], id);
+        await page.evaluate((name) => (document.getElementById(name).error = ''), id);
+        assert.deepEqual(await look(id), clean, id);
+      }
+    });
+
+    test('la casilla es cuadrada, para no confundirla con un botón de opción', async () => {
+      const page = await mount(openLab, '<misty-checkbox id="c"></misty-checkbox>');
+      const [radius, width] = await page.evaluate(() => {
+        const style = getComputedStyle(document.getElementById('c').shadowRoot.querySelector('.box'));
+        return [parseFloat(style.borderTopLeftRadius), parseFloat(style.width)];
+      });
+      assert.ok(radius > 0 && radius < width / 3, `radio de ${radius} en una caja de ${width}`);
+    });
   });
 }
 
@@ -456,6 +488,26 @@ describe('controles · alto contraste', PARALLEL, () => {
     });
   }
 
+  test('el contorno de los controles solo es marcado si el sistema pide más contraste', async () => {
+    const FIELDS = `${MARKUP}<misty-select id="l"><option>A</option></misty-select>`;
+    const alpha = async (options) => {
+      const page = await mount(openLab, FIELDS, options);
+      return page.evaluate(() =>
+        ['i', 'l', 'c', 't'].map((id) => {
+          const color = getComputedStyle(document.getElementById(id).shadowRoot.querySelector('.wrap, .box, .track')).borderTopColor;
+          return Number(color.match(/(?:^rgba.*,|\/) ?([\d.]+)\)$/)?.[1] ?? 1);
+        }),
+      );
+    };
+    for (const [colorScheme, line] of [['light', 0.1], ['dark', 0]]) {
+      const [input, select, checkbox, toggle] = await alpha({ colorScheme });
+      assert.deepEqual([input, select], [line, line], `campos, ${colorScheme}`);
+      assert.ok(checkbox > 0 && checkbox < 0.3 && toggle === checkbox, `borde suave, ${colorScheme}: ${checkbox} y ${toggle}`);
+    }
+    for (const value of await alpha({ contrast: 'more' })) assert.ok(value > 0.5, `más contraste: ${value}`);
+    for (const value of await alpha({ forcedColors: 'active' })) assert.equal(value, 1, 'colores forzados');
+  });
+
   test('se distingue si un control está marcado', async () => {
     const page = await mount(openLab, MARKUP, { forcedColors: 'active' });
     const background = (id, part) =>
@@ -467,5 +519,10 @@ describe('controles · alto contraste', PARALLEL, () => {
     assert.notEqual(await background('t1', '.thumb'), await background('t1', '.track'));
     assert.notEqual(await background('t', '.thumb'), await background('t', '.track'));
     assert.notEqual(await background('c', '.box'), await background('c1', '.box'));
+    for (const [id, part] of [['t1', '.track'], ['c1', '.box']]) {
+      const rest = await background(id, part);
+      await page.hover(`#${id}`);
+      assert.equal(await background(id, part), rest, `${id}, con el ratón encima`);
+    }
   });
 });

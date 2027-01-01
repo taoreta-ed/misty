@@ -43,18 +43,23 @@ export class MistyCheckbox extends MistyCheckable {
         flex: none;
         width: 18px;
         height: 18px;
-        border-radius: var(--misty-radius-sm);
+        /* 5px by default. In a box this small, radius-sm makes a circle, which reads as a radio button. */
+        border-radius: calc(var(--misty-radius-md) / 3);
         display: inline-grid;
         place-items: center;
         background: var(--misty-surface-field);
-        border: 1px solid var(--misty-border-control, var(--misty-border-4));
+        border: 1px solid var(--misty-border-3);
         -webkit-backdrop-filter: var(--misty-glass-effect-filter);
         backdrop-filter: var(--misty-glass-effect-filter);
         transition: var(--_transition);
       }
 
-      .control:hover:not([aria-disabled='true']) .box {
-        border-color: var(--misty-accent-6);
+      @media (prefers-contrast: more) {
+        .box { border-color: var(--misty-border-control); }
+      }
+
+      @media (hover: hover) {
+        .control:hover:not([aria-disabled='true']) .box { border-color: var(--misty-accent-6); }
       }
 
       svg {
@@ -79,10 +84,11 @@ export class MistyCheckbox extends MistyCheckable {
         border-color: var(--misty-accent-6);
       }
 
-      :host([checked]) .control:hover:not([aria-disabled='true']) .box,
-      :host([indeterminate]) .control:hover:not([aria-disabled='true']) .box {
-        background: var(--misty-accent-5);
-        border-color: var(--misty-accent-5);
+      @media (hover: hover) and (forced-colors: none) {
+        :host(:is([checked], [indeterminate])) .control:hover:not([aria-disabled='true']) .box {
+          background: color-mix(in srgb, var(--misty-accent-6), var(--misty-accent-7));
+          border-color: transparent;
+        }
       }
 
       :host([checked]:not([indeterminate])) .check {

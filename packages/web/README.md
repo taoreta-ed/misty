@@ -105,4 +105,4 @@ customElements.define('misty-button', MistyButton);
 
 El paquete se publica como módulos ES sin compilar e importa `lit` por nombre, así que necesitas un bundler (Vite, webpack, esbuild…) o un import map.
 
-Cambios de cada versión: [CHANGELOG.md](https://github.com/taoreta-ed/misty/blob/main/packages/web/CHANGELOG.md). Qué es estable: [API pública](https://github.com/taoreta-ed/misty/blob/main/docs/api.md). Documentación completa: [github.com/taoreta-ed/misty](https://github.com/taoreta-ed/misty/blob/main/docs/components.md).
+Cambios de cada versión: [CHANGELOG.md](https://github.com/taoreta-ed/misty/blob/main/packages/web/CHANGELOG.md). Qué es estable: [API pública](https://github.com/taoreta-ed/misty/blob/main/docs/api.md). Documentación completa: [componentes](https://github.com/taoreta-ed/misty/blob/main/docs/components.md) y [qué hacer y qué evitar](https://github.com/taoreta-ed/misty/blob/main/docs/design-principles.md#qué-hacer-y-qué-evitar).

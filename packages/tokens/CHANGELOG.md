@@ -2,6 +2,15 @@
 
 Cambios de `@misty-ds/tokens`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto.
 
+## Sin publicar
+
+### Añadido
+- `--misty-border-field`: línea de los campos y de los recuadros propios con `surface-field`. Muy suave en claro y transparente en oscuro.
+
+### Cambiado
+- En oscuro, `--misty-surface-field` y `--misty-surface-field-focus` son más claros que el panel y más densos. Afecta también a los recuadros propios que los usen.
+- `--misty-border-control` ya no se ve en reposo: los componentes solo lo usan con `prefers-contrast: more`.
+
 ## 0.7.0
 
 ### Añadido

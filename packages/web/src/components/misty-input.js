@@ -5,7 +5,7 @@ import { submitImplicitly } from '../base/submit.js';
 import { reset, motion, focusRing } from '../styles/shared.js';
 
 /**
- * Text field set slightly into the glass; its surface densifies on focus for legibility.
+ * Text field told apart from the panel by its fill, which gets denser on focus for legibility.
  * @element misty-input
  * @fires {Event} input - on every keystroke
  * @fires {Event} change - when the value is committed
@@ -67,13 +67,18 @@ export class MistyInput extends MistyFormControl {
         background: var(--misty-surface-field);
         -webkit-backdrop-filter: var(--misty-glass-effect-filter);
         backdrop-filter: var(--misty-glass-effect-filter);
-        border: 1px solid var(--misty-border-control, var(--misty-border-4));
-        box-shadow: inset 0 1px 2px var(--misty-fill-2);
+        /* Barely visible by day and absent by night: the fill tells the field apart. Focus, errors and high contrast mark it. */
+        --_line: var(--misty-border-field);
+        border: 1px solid var(--_line);
         transition: var(--_transition);
       }
 
-      .wrap:hover {
-        border-color: var(--misty-text-3);
+      @media (prefers-contrast: more) {
+        .wrap { border-color: var(--misty-border-control); }
+      }
+
+      @media (hover: hover) {
+        .wrap:hover { background: var(--misty-surface-field-focus); }
       }
 
       .wrap:focus-within {
@@ -93,18 +98,13 @@ export class MistyInput extends MistyFormControl {
 
       /* Flat, because it cannot be edited, but with the text as legible as in an editable field. */
       :host([readonly]) .wrap {
+        --_line: transparent;
         background: var(--misty-fill-1);
-        box-shadow: none;
-      }
-
-      :host([readonly]:not([error])) .wrap:not(:focus-within) {
-        border-color: var(--misty-border-2);
       }
 
       :host(:disabled) .wrap {
+        --_line: transparent;
         background: var(--misty-fill-1);
-        border-color: var(--misty-border-2);
-        box-shadow: none;
       }
 
       input {
@@ -238,6 +238,12 @@ export class MistyInput extends MistyFormControl {
 
   get _input() {
     return this.renderRoot.querySelector('input');
+  }
+
+  willUpdate(changed) {
+    // An empty message means no error, as in `setCustomValidity('')`. The attribute would keep the field red.
+    if (this.error === '') this.error = null;
+    super.willUpdate(changed);
   }
 
   updated(changed) {

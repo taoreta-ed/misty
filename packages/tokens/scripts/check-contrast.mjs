@@ -23,8 +23,16 @@ function evalPercent(expr) {
   return fn((lo, v, hi) => Math.min(hi, Math.max(lo, v)), Math.min, Math.max) / 100;
 }
 
-/** Parses `color-mix(in srgb, #rrggbb <pct>, transparent)` → { rgb, alpha } */
+/**
+ * Parses `color-mix(in srgb, #rrggbb <pct>, transparent)` → { rgb, alpha }
+ * The color can also be a mix of two, such as the lightened tint of the dark fields.
+ */
 function parseGlass(value) {
+  const mix = value.match(/^color-mix\(in srgb, color-mix\(in srgb, (#[0-9a-f]{6}) ([\d.]+)%, (#[0-9a-f]{6})\) (.+), transparent\)$/i);
+  if (mix) {
+    const [, over, percent, base, alpha] = mix;
+    return { rgb: composite(hexToRgb(over), percent / 100, hexToRgb(base)), alpha: evalPercent(alpha) };
+  }
   const m = value.match(/^color-mix\(in srgb, (#[0-9a-f]{6}) (.+), transparent\)$/i);
   if (!m) throw new Error(`Cannot parse surface: ${value}`);
   return { rgb: hexToRgb(m[1]), alpha: evalPercent(m[2]) };
@@ -78,7 +86,7 @@ const THEMES = [
   },
 ];
 
-const SURFACES = ['Surface1', 'Surface2', 'Surface3', 'SurfacePopup', 'SurfaceField'];
+const SURFACES = ['Surface1', 'Surface2', 'Surface3', 'SurfacePopup', 'SurfaceField', 'SurfaceFieldFocus'];
 
 const RULES = [
   { token: 'Text1', min: 4.5 },
@@ -106,9 +114,22 @@ const BADGE_MIN = 4.5;
 const ICONS = ['Accent', 'Success', 'Warning', 'Danger', 'Info'];
 const ICON_MIN = 3;
 
-/** Outlines a control needs to be found (WCAG 1.4.11). The focus ring also shows up directly on the backdrop. */
+/** White text on solid accent, as in a primary button. The hover color is between these two, so it is covered. */
+const ON_ACCENT = ['Accent6', 'Accent7'];
+
+/**
+ * Outlines that must stand out (WCAG 1.4.11). The focus ring also shows up directly on the backdrop.
+ * `BorderControl` only shows with `prefers-contrast: more`: at rest, controls are told apart by their fill.
+ */
 const OUTLINES = ['FocusRing', 'BorderControl'];
 const OUTLINE_MIN = 3;
+
+/**
+ * How much a field stands out from the panel it is on, by its fill or by its hairline. Far from 3:1 by design, but
+ * close to 1:1 it looks like loose text. Stars are left out: they are a few pixels, never what is behind a panel.
+ */
+const FIELD_PANELS = ['Surface1', 'Surface2', 'Surface3', 'SurfacePopup'];
+const FIELD_MIN = 1.05;
 
 /** e.g. "color-mix(in srgb, #5b5ce6 14%, transparent)" → { rgb, alpha } */
 const parseTint = (name, value) => {
@@ -123,6 +144,7 @@ for (const { name: theme, tokens, backdrops, bare, icons, wordmark } of THEMES) 
   let checks = 0;
   let failures = 0;
   let worst = { ratio: Infinity };
+  let faintest = { ratio: Infinity };
 
   const check = (label, fg, bg, min, where) => {
     checks++;
@@ -139,6 +161,8 @@ for (const { name: theme, tokens, backdrops, bare, icons, wordmark } of THEMES) 
     check(name, composite(rgb, alpha, bg), bg, OUTLINE_MIN, where);
   };
 
+  for (const name of ON_ACCENT) check('TextOnAccent', hexToRgb(tokens.TextOnAccent), hexToRgb(tokens[name]), 4.5, `on ${name}`);
+
   for (const [bdName, bdHex] of Object.entries(backdrops)) {
     const backdrop = hexToRgb(bdHex);
 
@@ -152,6 +176,20 @@ for (const { name: theme, tokens, backdrops, bare, icons, wordmark } of THEMES) 
 
       for (const { token, min } of RULES) check(token, hexToRgb(tokens[token]), glass, min, where);
       for (const name of OUTLINES) checkOutline(name, glass, where);
+
+      if (FIELD_PANELS.includes(surfaceName) && !bdName.includes('star')) {
+        const field = parseGlass(tokens.SurfaceField);
+        const fill = composite(field.rgb, field.alpha, glass);
+        const line = tokens.BorderField === 'transparent' ? null : parseTint('BorderField', tokens.BorderField);
+        const edge = line ? composite(line.rgb, line.alpha, fill) : fill;
+        const ratio = Math.max(contrastRatio(fill, glass), contrastRatio(edge, glass));
+        checks++;
+        if (ratio < faintest.ratio) faintest = { ratio, where };
+        if (ratio < FIELD_MIN) {
+          failures++;
+          console.log(`✘ [${theme}] ${'field vs panel'.padEnd(20)} ${where.padEnd(44)} ${ratio.toFixed(2)} < ${FIELD_MIN}`);
+        }
+      }
 
       // Badges: status text sits on its own translucent tint (light-2) over the glass.
       if (!BADGE_SURFACES.includes(surfaceName)) continue;
@@ -187,6 +225,7 @@ for (const { name: theme, tokens, backdrops, bare, icons, wordmark } of THEMES) 
   }
 
   console.log(`[${theme}] Worst case: ${worst.label} ${worst.where} → ${worst.ratio.toFixed(2)}:1`);
+  console.log(`[${theme}] Faintest field: ${faintest.where} → ${faintest.ratio.toFixed(2)}:1`);
   if (!failures) console.log(`✔ [${theme}] All ${checks} combinations pass WCAG AA.`);
   totalFailures += failures;
 }

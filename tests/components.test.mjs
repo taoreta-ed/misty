@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { ENGINES, PARALLEL, mount, useLab } from './helpers.mjs';
+import { contrastRatio } from '../packages/tokens/lib/palette.mjs';
+import { ENGINES, PARALLEL, eventually, mount, pixels, useLab } from './helpers.mjs';
 
 const inner = (page, id) =>
   page.evaluate((name) => {
@@ -55,6 +56,48 @@ for (const engine of Object.keys(ENGINES)) {
       assert.equal(await page.evaluate(() => window.sent), undefined);
       await page.click('#b');
       assert.equal(await page.evaluate(() => window.sent), 'guardar');
+    });
+
+    test('un botón no busca etiquetas externas: obliga a recorrer toda la página', async () => {
+      const page = await mount(openLab, '<div id="host"></div>');
+      const searches = await page.evaluate(async () => {
+        const { get } = Object.getOwnPropertyDescriptor(ElementInternals.prototype, 'labels');
+        let count = 0;
+        Object.defineProperty(ElementInternals.prototype, 'labels', { configurable: true, get() { count++; return get.call(this); } });
+        const searchesOf = async (tag) => {
+          count = 0;
+          const el = document.createElement(tag);
+          el.textContent = 'Guardar';
+          document.getElementById('host').append(el);
+          await el.updateComplete;
+          return count;
+        };
+        return { button: await searchesOf('misty-button'), input: await searchesOf('misty-input') };
+      });
+      assert.equal(searches.button, 0);
+      assert.ok(searches.input > 0, 'el campo sí las necesita');
+    });
+
+    test('el estado ARIA llega al botón que se enfoca, y se quita', async () => {
+      const page = await mount(
+        openLab,
+        `<misty-button id="a" aria-pressed="true">Negrita</misty-button>
+          <misty-button id="b" href="#x" aria-current="page" aria-pressed="true">Inicio</misty-button>`,
+      );
+      const aria = async (id) => {
+        const { attributes } = await inner(page, id);
+        return Object.entries(attributes).filter(([name]) => name.startsWith('aria-')).map((pair) => pair.join('='));
+      };
+      assert.deepEqual(await aria('a'), ['aria-pressed=true']);
+      assert.deepEqual(await aria('b'), ['aria-current=page'], 'un enlace no se queda pulsado');
+      await page.evaluate(async () => {
+        const button = document.getElementById('a');
+        button.removeAttribute('aria-pressed');
+        button.setAttribute('aria-haspopup', 'menu');
+        button.ariaExpanded = false;
+        await button.updateComplete;
+      });
+      assert.deepEqual(await aria('a'), ['aria-expanded=false', 'aria-haspopup=menu']);
     });
 
     test('una subclase puede cambiar el estilo con el selector `button`', async () => {
@@ -119,3 +162,48 @@ for (const engine of Object.keys(ENGINES)) {
     });
   });
 }
+
+describe('componentes · puntero', PARALLEL, () => {
+  const openLab = useLab('chromium');
+  const MARKUP = '<misty-button id="a">Guardar</misty-button>';
+  /** Color of an element next to its left edge, away from the text. */
+  const background = async (page, selector = '#a') => {
+    const { x, y, height } = await page.locator(selector).boundingBox();
+    return (await pixels(page, [[Math.round(x + 8), Math.round(y + height / 2)]]))[0];
+  };
+
+  for (const colorScheme of ['light', 'dark']) {
+    test(`con el ratón encima, el texto de \`primary\` se sigue leyendo (${colorScheme})`, async () => {
+      const page = await mount(openLab, MARKUP, { colorScheme });
+      const rest = await background(page);
+      await page.hover('#a');
+      const hover = await background(page);
+      assert.notEqual(hover, rest);
+      const ratio = contrastRatio([255, 255, 255], hover.match(/\d+/g).map(Number));
+      assert.ok(ratio >= 4.5, `${hover}: ${ratio.toFixed(2)}:1`);
+    });
+  }
+
+  test('en una pantalla táctil, tocar algo no lo deja como si tuviera el ratón encima', async () => {
+    const touch = { hasTouch: true, isMobile: true, colorScheme: 'dark' };
+    const page = await mount(
+      openLab,
+      `${MARKUP}<misty-surface id="s" interactive>Tarjeta</misty-surface><misty-dialog id="d" heading="Título" close-label="Cerrar"></misty-dialog>`,
+      touch,
+    );
+    const released = async (selector) => {
+      const rest = await background(page, selector);
+      await page.tap(selector);
+      // It changes for a moment, while the browser shows the tap.
+      await eventually(async () => assert.equal(await background(page, selector), rest, selector), 3000);
+    };
+    await released('#a');
+    await released('#s');
+    await page.evaluate(() => {
+      const dialog = document.getElementById('d');
+      dialog.addEventListener('cancel', (event) => event.preventDefault()); // stays open after the tap
+      dialog.showModal();
+    });
+    await released('#d .close');
+  });
+});

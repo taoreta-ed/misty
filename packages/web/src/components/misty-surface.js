@@ -55,9 +55,11 @@ export class MistySurface extends LitElement {
       }
 
       /* No vertical jump: the layer just becomes denser and casts a deeper shadow. */
-      :host([interactive]:hover) {
-        --_surface: var(--misty-surface-3);
-        --_shadow: var(--misty-elevation-3);
+      @media (hover: hover) {
+        :host([interactive]:hover) {
+          --_surface: var(--misty-surface-3);
+          --_shadow: var(--misty-elevation-3);
+        }
       }
 
       :host([interactive]) {
