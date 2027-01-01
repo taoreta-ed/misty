@@ -129,6 +129,8 @@ Notas surgidas al usar Misty en otro sitio y comentarios recibidos. Lo marcado e
   - Mejor breve o a saltos que continuo: una estrella fugaz de vez en cuando en *Milky Way*, o las nubes de *8-bit Day* avanzando un píxel cada medio segundo.
   - Opcional en `<misty-backdrop>`, con forma de pausarlo y sin salirse de los colores verificados en `check-contrast.mjs`.
   - Antes de decidir, medir la fluidez con y sin animación, también en teléfonos.
+- [ ] **Ejemplos visuales de qué hacer y qué evitar**: una sección en el laboratorio con cada [regla](design-principles.md#qué-hacer-y-qué-evitar) y sus dos versiones, la mala y la buena, hechas con componentes de verdad para que sigan al tema.
+  - De ahí salen también las imágenes para los docs, que hoy solo tienen dos ejemplos: los planes de precio y los iconos de línea.
 - [ ] **Quitar el sol del fondo *8-bit Day***: es el disco amarillo de `painted-sky.js`; la versión de noche no tiene. Hay que regenerar las capturas.
 - [x] **Campos sin borde marcado**: `misty-input` y `misty-select` se separan por relleno; en claro, con una línea muy suave (`border-field`), y en oscuro, sin ella y más claros que el panel. El contorno marcado vuelve con `prefers-contrast: more`. En la `0.8.0`.
 - [x] **Casilla cuadrada**: radio de 5 px y borde suave (`border-3`), también en el toggle. En la `0.8.0`.
