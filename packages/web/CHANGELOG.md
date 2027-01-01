@@ -2,7 +2,7 @@
 
 Cambios de `@misty-ds/web`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto. Actualiza `@misty-ds/tokens` a la misma versión.
 
-## Sin publicar
+## 0.8.0
 
 ### Cambiado
 - **Cambia el aspecto de los controles.** `misty-input` y `misty-select` ya no tienen un borde marcado en reposo: se separan del panel por su relleno y, en claro, por una línea muy suave. La casilla es cuadrada, para no confundirla con un botón de opción, y su borde y el del toggle son más suaves. Con `prefers-contrast: more` vuelve el contorno marcado.
