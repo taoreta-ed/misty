@@ -2,7 +2,7 @@
 
 Cambios de `@misty-ds/tokens`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto.
 
-## Sin publicar
+## 0.8.0
 
 ### Añadido
 - `--misty-border-field`: línea de los campos y de los recuadros propios con `surface-field`. Muy suave en claro y transparente en oscuro.

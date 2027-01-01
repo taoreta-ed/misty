@@ -75,8 +75,17 @@ Cambios respecto a la `0.6.0`. El detalle está en el changelog de [tokens](../p
 
 ---
 
+## v0.8.0 — Bordes suaves y reglas de uso
+Cambios respecto a la `0.7.0`. El detalle está en el changelog de [tokens](../packages/tokens/CHANGELOG.md) y de [web](../packages/web/CHANGELOG.md):
+
+- **Controles sin bordes marcados**: los campos se separan por su relleno, y la casilla, ahora cuadrada, y el toggle llevan un borde suave. El contorno marcado vuelve con `prefers-contrast: more`.
+- **[Qué hacer y qué evitar](design-principles.md#qué-hacer-y-qué-evitar)**: reglas de uso por tema y por componente, sacadas de 15 páginas de prueba.
+- **`misty-button`**: pasa su estado ARIA a los lectores de pantalla y se crea más rápido cuando hay cientos.
+
+---
+
 ## Camino a la v1
-1. **Con la `0.7.0`**: usarla en un proyecto real y completar la lista de teléfonos.
+1. **Con la `0.8.0`**: usarla en un proyecto real y completar la lista de teléfonos.
 2. **Mientras tanto**: guía de uso por componente y escala tipográfica, que solo añaden.
 3. **`1.0.0-rc.1`**: todo lo anterior junto. Se publica con `--tag next`, para que `latest` no apunte a ella.
 4. **`1.0.0`**: la misma, si la rc no descubre nada que obligue a romper la API.
@@ -114,18 +123,18 @@ Cambios respecto a la `0.6.0`. El detalle está en el changelog de [tokens](../p
 ---
 
 ## Pendientes por revisar
-Notas surgidas al usar Misty en otro sitio y comentarios recibidos. Lo marcado está en la `0.4.0`.
+Notas surgidas al usar Misty en otro sitio y comentarios recibidos. Lo marcado está en la `0.4.0`, salvo que indique otra versión.
 
 - [ ] **Darle vida a la web**: animaciones y elementos que se muevan en la página del laboratorio, respetando `prefers-reduced-motion`. También detrás del cristal, con cuidado: cada cambio ahí recalcula el desenfoque de todos los paneles visibles.
   - Mejor breve o a saltos que continuo: una estrella fugaz de vez en cuando en *Milky Way*, o las nubes de *8-bit Day* avanzando un píxel cada medio segundo.
   - Opcional en `<misty-backdrop>`, con forma de pausarlo y sin salirse de los colores verificados en `check-contrast.mjs`.
   - Antes de decidir, medir la fluidez con y sin animación, también en teléfonos.
 - [ ] **Quitar el sol del fondo *8-bit Day***: es el disco amarillo de `painted-sky.js`; la versión de noche no tiene. Hay que regenerar las capturas.
-- [x] **Campos sin borde marcado**: `misty-input` y `misty-select` se separan por relleno; en claro, con una línea muy suave (`border-field`), y en oscuro, sin ella y más claros que el panel. El contorno marcado vuelve con `prefers-contrast: more`. Sin publicar.
-- [x] **Casilla cuadrada**: radio de 5 px y borde suave (`border-3`), también en el toggle. Sin publicar.
-- [x] **Contraste de `primary` en hover**: ahora oscurece en lugar de aclarar, y en pantallas táctiles ya no se queda así después de tocar. Lo vigila `check-contrast.mjs`. Sin publicar.
-- [x] **`error = ''` deja el campo en rojo**: corregido en `misty-input` y `misty-select`. Sin publicar.
-- [x] **Estado de `misty-button` para lectores de pantalla**: `aria-pressed`, `aria-expanded`, `aria-haspopup` y `aria-current` llegan al botón interno. Sin publicar.
+- [x] **Campos sin borde marcado**: `misty-input` y `misty-select` se separan por relleno; en claro, con una línea muy suave (`border-field`), y en oscuro, sin ella y más claros que el panel. El contorno marcado vuelve con `prefers-contrast: more`. En la `0.8.0`.
+- [x] **Casilla cuadrada**: radio de 5 px y borde suave (`border-3`), también en el toggle. En la `0.8.0`.
+- [x] **Contraste de `primary` en hover**: ahora oscurece en lugar de aclarar, y en pantallas táctiles ya no se queda así después de tocar. Lo vigila `check-contrast.mjs`. En la `0.8.0`.
+- [x] **`error = ''` deja el campo en rojo**: corregido en `misty-input` y `misty-select`. En la `0.8.0`.
+- [x] **Estado de `misty-button` para lectores de pantalla**: `aria-pressed`, `aria-expanded`, `aria-haspopup` y `aria-current` llegan al botón interno. En la `0.8.0`.
 - [ ] **Variante de peligro en `misty-button`**: aprobada; la cubre el `tone` previsto para la 1.x. Hoy se consigue [con unas líneas de CSS](components.md#dialog-misty-dialog).
 - [ ] **Tamaños de título**: 28, 36 y 48 px, aprobados. La escala termina en 20 px.
 - [ ] **Nivel de cristal para barras fijas**: aprobado como opción, más denso y con más desenfoque. `elevation="3"` sigue siendo lo normal.
