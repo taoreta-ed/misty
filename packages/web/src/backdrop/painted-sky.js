@@ -262,9 +262,18 @@ function paintPixelArt(canvas, width, height, theme) {
   canvas.style.width = `${w * PIXEL}px`;
   canvas.style.height = `${h * PIXEL}px`;
   const ctx = canvas.getContext('2d');
+  // There are tens of thousands of dots: written to one image, they take a tenth of the time of a fillRect each.
+  const image = ctx.createImageData(w, h);
+  /** @type {Record<string, number[]>} */
+  const channels = {};
   const dot = (x, y, color) => {
-    ctx.fillStyle = color;
-    ctx.fillRect(x, y, 1, 1);
+    if (x < 0 || y < 0 || x >= w || y >= h) return;
+    const [r, g, b] = (channels[color] ??= [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)));
+    const at = (y * w + x) * 4;
+    image.data[at] = r;
+    image.data[at + 1] = g;
+    image.data[at + 2] = b;
+    image.data[at + 3] = 255;
   };
 
   // Sky: a limited palette blended with ordered (Bayer) dithering.
@@ -278,6 +287,7 @@ function paintPixelArt(canvas, width, height, theme) {
   }
 
   details({ w, h, random, dot });
+  ctx.putImageData(image, 0, 0);
 
   // Two mountain ranges drawn as stepped silhouettes.
   const range = (color, baseHeight, roughness) => {

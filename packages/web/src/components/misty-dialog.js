@@ -162,9 +162,11 @@ export class MistyDialog extends LitElement {
         transition: var(--_transition);
       }
 
-      .close:hover {
-        background: var(--misty-fill-2);
-        color: var(--misty-text-1);
+      @media (hover: hover) {
+        .close:hover {
+          background: var(--misty-fill-2);
+          color: var(--misty-text-1);
+        }
       }
 
       .close:active {

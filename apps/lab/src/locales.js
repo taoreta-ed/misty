@@ -172,7 +172,7 @@ export const LOCALES = {
     'button.ghost': 'Secondary',
 
     'control.title': 'Input controls',
-    'control.intro': 'Sunken fields that become more opaque on focus, and controls you can use from the keyboard.',
+    'control.intro': 'Fields set apart by their fill, which becomes more opaque on focus, and controls you can use from the keyboard.',
     'control.name': 'Project name',
     'control.namePlaceholder': 'e.g. Misty Desktop Shell',
     'control.nameHelper': 'The glass becomes more opaque on focus.',

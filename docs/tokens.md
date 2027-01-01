@@ -47,9 +47,10 @@ Los componentes **solo** consumen tokens semánticos. A diferencia de Arco, dond
 | Texto sobre acento | `--misty-text-on-accent` | blanco |
 | Rellenos | `--misty-fill-1…4` | gray-10 al 4 / 7 / 11 / 16 % |
 | Bordes | `--misty-border-1…4` | gray-10 al 6 / 10 / 16 / 26 % |
-| Borde de controles | `--misty-border-control` | gray-10 al 55 %; delimita campos, casillas y toggles (los `border-1…4` solo decoran) |
+| Borde de campos | `--misty-border-field` | `border-2`; también para los recuadros propios con `surface-field` |
+| Borde de controles | `--misty-border-control` | gray-10 al 55 %; contorno de campos, casillas y toggles con `prefers-contrast: more` (los `border-1…4` solo decoran) |
 | Superficies | `--misty-surface-1/2/3/popup` | tinte del cristal a `opacity − 10 %`, `opacity`, `+14 %`, `+30 %` |
-| Campos | `--misty-surface-field`, `--misty-surface-field-focus` | `opacity + 8 %` en reposo, `+36 %` con foco |
+| Campos | `--misty-surface-field`, `--misty-surface-field-focus` | `opacity + 8 %` en reposo, `+36 %` con foco. También para recuadros propios, como un área de texto |
 | Acento | `--misty-accent-1…10` | referencia a `iris-1…10` |
 | Tintes de acento | `--misty-accent-light-1…4` | accent-6 al 8 / 14 / 22 / 32 % |
 | Texto de acento | `--misty-accent-text` | accent-8 |
@@ -125,7 +126,7 @@ Si no se cargan, los tokens caen a la fuente del sistema. Escala de tamaños: `2
 
 | Token CSS | Valor |
 | :--- | :--- |
-| `--misty-space-1 / 2 / 3 / 4 / 5 / 6 / 8` | `4 / 8 / 12 / 16 / 20 / 24 / 32px` |
+| `--misty-space-1 / 2 / 3 / 4 / 5 / 6 / 8` | `4 / 8 / 12 / 16 / 20 / 24 / 32px`. No hay `space-7` |
 | `--misty-motion-duration-fast / normal` | `120ms` / `220ms` |
 | `--misty-motion-easing-standard` | `cubic-bezier(0.2, 0, 0, 1)` |
 
@@ -133,7 +134,7 @@ Si no se cargan, los tokens caen a la fuente del sistema. Escala de tamaños: `2
 
 ## 4. Contraste garantizado
 
-`pnpm tokens:check` compone cada superficie translúcida sobre fondos representativos (en claro, blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. También comprueba el texto de cada badge sobre su propio tinte (`*-light-2`, o `fill-2` en el neutro) encima del cristal. Cada tema se mide contra sus propios fondos; nueve en el claro y once en el oscuro, y además se comprueban `text-1`, `text-2` y `accent-text-on-backdrop` directamente sobre el fondo, sin cristal. En oscuro, los tokens `*-icon` deben alcanzar 3:1. En claro no se exige: el verde y el naranja rondan 2:1 y el punto del badge es decorativo, porque su texto ya comunica el estado. `focus-ring` y `border-control` deben alcanzar 3:1 sobre cristal en ambos temas, y `focus-ring` también directamente sobre el fondo. El nombre grande de la bienvenida cuenta como un fondo más: se verifica el texto de la ventana y de la barra superior encima de sus letras. Se ejecuta automáticamente dentro de `pnpm build`.
+`pnpm tokens:check` compone cada superficie translúcida sobre fondos representativos (en claro, blanco, neutro y el punto más saturado de cada escena del lab) y verifica que `text-1…3`, `accent-text` y los textos de estado alcanzan **WCAG AA (≥ 4.5:1)**. También comprueba el texto de cada badge sobre su propio tinte (`*-light-2`, o `fill-2` en el neutro) encima del cristal. Cada tema se mide contra sus propios fondos; nueve en el claro y once en el oscuro, y además se comprueban `text-1`, `text-2` y `accent-text-on-backdrop` directamente sobre el fondo, sin cristal. En oscuro, los tokens `*-icon` deben alcanzar 3:1. En claro no se exige: el verde y el naranja rondan 2:1 y el punto del badge es decorativo, porque su texto ya comunica el estado. Cada campo debe distinguirse del panel que tiene detrás, por su relleno o por su borde: muy por debajo de 3:1, pero nunca cerca de 1:1. El texto blanco sobre acento sólido se comprueba en `accent-6` y `accent-7`, los extremos entre los que se mueve un botón `primary`. `focus-ring` y `border-control` deben alcanzar 3:1 sobre cristal en ambos temas, y `focus-ring` también directamente sobre el fondo. El nombre grande de la bienvenida cuenta como un fondo más: se verifica el texto de la ventana y de la barra superior encima de sus letras. Se ejecuta automáticamente dentro de `pnpm build`.
 
 ---
 
@@ -156,7 +157,7 @@ Los radios se definen en `packages/tokens/src/primitive/dimension.json`. Uso en 
 | `<misty-surface>` | Contenedor | `--misty-radius-md` |
 | `<misty-button>` | Botón | `--misty-radius-lg` |
 | `<misty-input>` | Campo | `--misty-radius-sm` |
-| `<misty-checkbox>` | Casilla | `--misty-radius-sm` |
+| `<misty-checkbox>` | Casilla | un tercio de `--misty-radius-md` (5 px) |
 | `<misty-badge>` | Etiqueta | `--misty-radius-pill` |
 | `<misty-toggle>` | Pista / perilla | `--misty-radius-pill` / `50%` |
 
@@ -183,6 +184,8 @@ El tema claro se emite bajo `:root, [data-theme="light"]` y el oscuro bajo `[dat
 | `accent-text-on-backdrop` | accent-9 | accent-3 |
 | `*-icon` | paso 6 | paso 4 |
 | `*-light-1…4` | paso 6 al 8 / 14 / 22 / 32 % | paso 6 al 14 / 22 / 32 / 44 % |
+| `surface-field`, `surface-field-focus` | tinte del cristal a `opacity + 8 %` y `+36 %` | tinte aclarado con gray-5 (al 26 y 28 %), a `opacity + 36 %` y `+45 %` |
+| `border-field` | `border-2` | transparente |
 | `border-control` | gray-10 al 55 % | blanco al 40 % |
 | `focus-ring` | accent-8 al 80 % | accent-4 al 90 % |
 | `glass-effect-outline` | gray-10 al 6 % (si `glass.outline` es `1`) | blanco al 10 % (si `glass.outline` es `1`) |
@@ -192,6 +195,7 @@ Notas:
 
 - **Se activa de forma explícita** con `data-theme="dark"` en `<html>` o en cualquier contenedor. Actualizar el paquete no cambia el aspecto de una aplicación existente.
 - **El bloque oscuro repite todos los tokens que dependen del tema**, no solo los sobrescritos. Una variable como `--misty-surface-2` resuelve sus `var()` donde se declara; sin repetirla, un contenedor oscuro heredaría el cristal ya calculado en claro.
+- **En oscuro, el campo es más claro que el panel**, porque no tiene borde que lo separe. No es un velo blanco: dejaría pasar los fondos claros y el texto de ejemplo bajaría de 4.5:1.
 - Cada bloque declara su `color-scheme`, así que los controles nativos y las barras de desplazamiento también cambian.
 - **El fondo lo pone la aplicación.** El tinte ahumado es más claro que un fondo nocturno, de modo que una capa más densa se ve más elevada. Sobre fondos claros el tema oscuro no garantiza el contraste.
 

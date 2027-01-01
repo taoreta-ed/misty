@@ -8,6 +8,10 @@ import { reset, motion, focusRing } from '../styles/shared.js';
  * @element misty-button
  * @slot - label, with an optional icon
  * @csspart button - the native button or link
+ * @attr {'true' | 'false' | 'mixed'} aria-pressed - whether it is on, in a button that stays pressed. Ignored with `href`.
+ * @attr {'true' | 'false'} aria-expanded - whether what it opens is open
+ * @attr {'true' | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog'} aria-haspopup - what it opens
+ * @attr {'page' | 'step' | 'location' | 'date' | 'time' | 'true'} aria-current - marks it as the current one of its group
  */
 export class MistyButton extends MistyFormControl {
   /** @type {import('lit').PropertyDeclarations} */
@@ -20,6 +24,11 @@ export class MistyButton extends MistyFormControl {
     target: { reflect: true },
     rel: { reflect: true },
     download: { reflect: true },
+    // They take over the native properties, like `ariaLabel`: screen readers announce the inner element.
+    ariaPressed: { attribute: 'aria-pressed', reflect: true },
+    ariaExpanded: { attribute: 'aria-expanded', reflect: true },
+    ariaHasPopup: { attribute: 'aria-haspopup', reflect: true },
+    ariaCurrent: { attribute: 'aria-current', reflect: true },
   };
 
   /** @type {import('lit').CSSResultGroup} */
@@ -75,7 +84,10 @@ export class MistyButton extends MistyFormControl {
         --_ripple: color-mix(in srgb, white 28%, transparent);
         --_shadow: var(--misty-elevation-1);
       }
-      :host([variant='primary']) :is(button, a):hover:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-accent-5); }
+      /* Between two steps that keep white text over 4.5:1. Hover only where there is a pointer: a tap leaves it on. */
+      @media (hover: hover) {
+        :host([variant='primary']) :is(button, a):hover:not(:disabled, [aria-disabled='true']) { --_bg: color-mix(in srgb, var(--misty-accent-6), var(--misty-accent-7)); }
+      }
       :host([variant='primary']) :is(button, a):active:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-accent-7); --_shadow: none; }
 
       /* tinted — translucent accent glass */
@@ -88,7 +100,9 @@ export class MistyButton extends MistyFormControl {
         -webkit-backdrop-filter: var(--misty-glass-effect-filter);
         backdrop-filter: var(--misty-glass-effect-filter);
       }
-      :host([variant='tinted']) :is(button, a):hover:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-accent-light-3); --_bd: var(--misty-accent-light-4); }
+      @media (hover: hover) {
+        :host([variant='tinted']) :is(button, a):hover:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-accent-light-3); --_bd: var(--misty-accent-light-4); }
+      }
       :host([variant='tinted']) :is(button, a):active:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-accent-light-4); }
 
       /* glass — neutral frosted */
@@ -101,7 +115,9 @@ export class MistyButton extends MistyFormControl {
         -webkit-backdrop-filter: var(--misty-glass-effect-filter);
         backdrop-filter: var(--misty-glass-effect-filter);
       }
-      :host([variant='glass']) :is(button, a):hover:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-surface-3); --_shadow: 0 0 0 1px var(--misty-border-3); }
+      @media (hover: hover) {
+        :host([variant='glass']) :is(button, a):hover:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-surface-3); --_shadow: 0 0 0 1px var(--misty-border-3); }
+      }
       :host([variant='glass']) :is(button, a):active:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-surface-2); }
 
       /* ghost — invisible until hovered */
@@ -112,7 +128,9 @@ export class MistyButton extends MistyFormControl {
         --_ripple: var(--misty-fill-3);
         --_shadow: none;
       }
-      :host([variant='ghost']) :is(button, a):hover:not(:disabled, [aria-disabled='true']) { --_fg: var(--misty-text-1); --_bg: var(--misty-fill-2); }
+      @media (hover: hover) {
+        :host([variant='ghost']) :is(button, a):hover:not(:disabled, [aria-disabled='true']) { --_fg: var(--misty-text-1); --_bg: var(--misty-fill-2); }
+      }
       :host([variant='ghost']) :is(button, a):active:not(:disabled, [aria-disabled='true']) { --_bg: var(--misty-fill-3); }
 
       :is(button, a):focus-visible {
@@ -200,6 +218,14 @@ export class MistyButton extends MistyFormControl {
     this.download = undefined;
   }
 
+  /**
+   * Its content names it. Looking for external labels makes the browser go through the whole page.
+   * @protected
+   */
+  get namesItself() {
+    return true;
+  }
+
   /** @param {FocusOptions} [options] */
   focus(options) {
     this.renderRoot.querySelector('button, a')?.focus(options);
@@ -222,6 +248,10 @@ export class MistyButton extends MistyFormControl {
         part="button"
         type="button"
         aria-label=${this.ariaLabel ?? nothing}
+        aria-pressed=${this.ariaPressed ?? nothing}
+        aria-expanded=${this.ariaExpanded ?? nothing}
+        aria-haspopup=${this.ariaHasPopup ?? nothing}
+        aria-current=${this.ariaCurrent ?? nothing}
         ?disabled=${this.isDisabled}
         @pointerdown=${this._ripple}
         @click=${this._onClick}
@@ -243,6 +273,9 @@ export class MistyButton extends MistyFormControl {
         download=${this.download ?? nothing}
         role=${off ? 'link' : nothing}
         aria-label=${this.ariaLabel ?? nothing}
+        aria-expanded=${this.ariaExpanded ?? nothing}
+        aria-haspopup=${this.ariaHasPopup ?? nothing}
+        aria-current=${this.ariaCurrent ?? nothing}
         aria-disabled=${off ? 'true' : nothing}
         @pointerdown=${this._ripple}
         @click=${this._onLinkClick}

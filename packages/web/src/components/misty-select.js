@@ -99,13 +99,18 @@ export class MistySelect extends MistyFormControl {
         background: var(--misty-surface-field);
         -webkit-backdrop-filter: var(--misty-glass-effect-filter);
         backdrop-filter: var(--misty-glass-effect-filter);
-        border: 1px solid var(--misty-border-control, var(--misty-border-4));
-        box-shadow: inset 0 1px 2px var(--misty-fill-2);
+        /* Barely visible by day and absent by night: the fill tells the field apart. Focus, errors and high contrast mark it. */
+        --_line: var(--misty-border-field);
+        border: 1px solid var(--_line);
         transition: var(--_transition);
       }
 
-      .wrap:hover {
-        border-color: var(--misty-text-3);
+      @media (prefers-contrast: more) {
+        .wrap { border-color: var(--misty-border-control); }
+      }
+
+      @media (hover: hover) {
+        .wrap:hover { background: var(--misty-surface-field-focus); }
       }
 
       .wrap:focus-within {
@@ -124,9 +129,8 @@ export class MistySelect extends MistyFormControl {
       }
 
       :host(:disabled) .wrap {
+        --_line: transparent;
         background: var(--misty-fill-1);
-        border-color: var(--misty-border-2);
-        box-shadow: none;
       }
 
       .control {
@@ -463,6 +467,8 @@ export class MistySelect extends MistyFormControl {
   }
 
   willUpdate(changed) {
+    // Same as in misty-input: an empty message means no error.
+    if (this.error === '') this.error = null;
     super.willUpdate(changed);
     this._readOptions();
     if (this._open && !this._options.includes(this._active)) this._active = this._chosen;

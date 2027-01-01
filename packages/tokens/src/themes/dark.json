@@ -55,7 +55,20 @@
     "control": {
       "$value": "color-mix(in srgb, {color.white} 40%, transparent)"
     },
+    "field": {
+      "$value": "transparent",
+      "$description": "No line: the fill of the field is already lighter than any panel"
+    },
     "$description": "Translucent white strokes"
+  },
+  "surface": {
+    "field": {
+      "$value": "color-mix(in srgb, color-mix(in srgb, {color.gray.5} 26%, {glass.tint}) clamp(0%, calc({glass.opacity} * 100% + 36%), 100%), transparent)"
+    },
+    "field-focus": {
+      "$value": "color-mix(in srgb, color-mix(in srgb, {color.gray.5} 28%, {glass.tint}) clamp(0%, calc({glass.opacity} * 100% + 45%), 100%), transparent)"
+    },
+    "$description": "Fields have no border at rest in this theme, so their fill has to be lighter than the panel. It is the glass tint, lightened with a cool gray, and dense: a plain white veil would let bright backdrops through and lose the placeholder"
   },
   "glass-effect": {
     "outline": {

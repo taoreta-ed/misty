@@ -45,14 +45,18 @@ export class MistyToggle extends MistyCheckable {
         height: 22px;
         border-radius: var(--misty-radius-pill);
         background: var(--misty-fill-3);
-        border: 1px solid var(--misty-border-control, var(--misty-border-4));
+        border: 1px solid var(--misty-border-3);
         -webkit-backdrop-filter: var(--misty-glass-effect-filter);
         backdrop-filter: var(--misty-glass-effect-filter);
         transition: var(--_transition);
       }
 
-      .control:hover:not([aria-disabled='true']) .track {
-        background: var(--misty-fill-4);
+      @media (prefers-contrast: more) {
+        .track { border-color: var(--misty-border-control); }
+      }
+
+      @media (hover: hover) {
+        .control:hover:not([aria-disabled='true']) .track { background: var(--misty-fill-4); }
       }
 
       .thumb {
@@ -72,8 +76,10 @@ export class MistyToggle extends MistyCheckable {
         border-color: transparent;
       }
 
-      :host([checked]) .control:hover:not([aria-disabled='true']) .track {
-        background: var(--misty-accent-5);
+      @media (hover: hover) and (forced-colors: none) {
+        :host([checked]) .control:hover:not([aria-disabled='true']) .track {
+          background: color-mix(in srgb, var(--misty-accent-6), var(--misty-accent-7));
+        }
       }
 
       :host([checked]) .thumb {

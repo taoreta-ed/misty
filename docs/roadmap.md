@@ -92,6 +92,7 @@ Cambios respecto a la `0.6.0`. El detalle está en el changelog de [tokens](../p
 - ~~**Modo oscuro**~~ ✔ `src/themes/dark.json` bajo `[data-theme="dark"]`: cristal ahumado, rellenos y bordes en blanco con alfa, texto invertido y contraste verificado en ambos temas. El laboratorio incluye el selector de tema y una versión de día y otra de noche de sus seis fondos, incluidos dos cielos pintados (*Milky Way* y *8-bit Day / Night*). Ver [tokens.md](tokens.md#7-modo-oscuro).
 - **Fondos y editor de gradientes**: herramienta en el laboratorio para crear, personalizar y exportar fondos (gradientes, mallas suaves, auroras) en armonía con el acento activo, inspirados en *Misty Sky* y *Frosted Meadow*. Los fondos prediseñados ya se pueden usar con `<misty-backdrop>`; falta el editor.
 - **Reglas de construcción y uso**: ficha por componente con cuándo usarlo y cuándo no, combinaciones recomendadas y ejemplos correctos e incorrectos, acompañada de sus capturas; en `docs/` y en el laboratorio. Incluye la guía para crear componentes nuevos a partir de `MistyFormControl` y `MistyCheckable`.
+  - En `docs/` ✔: reglas por tema en [design-principles.md](design-principles.md#qué-hacer-y-qué-evitar) y por componente en [components.md](components.md), sacadas de 15 páginas de prueba. Falta la versión visual en el laboratorio y la guía de componentes nuevos.
 
 ---
 
@@ -115,6 +116,20 @@ Cambios respecto a la `0.6.0`. El detalle está en el changelog de [tokens](../p
 ## Pendientes por revisar
 Notas surgidas al usar Misty en otro sitio y comentarios recibidos. Lo marcado está en la `0.4.0`.
 
+- [ ] **Darle vida a la web**: animaciones y elementos que se muevan en la página del laboratorio, respetando `prefers-reduced-motion`. También detrás del cristal, con cuidado: cada cambio ahí recalcula el desenfoque de todos los paneles visibles.
+  - Mejor breve o a saltos que continuo: una estrella fugaz de vez en cuando en *Milky Way*, o las nubes de *8-bit Day* avanzando un píxel cada medio segundo.
+  - Opcional en `<misty-backdrop>`, con forma de pausarlo y sin salirse de los colores verificados en `check-contrast.mjs`.
+  - Antes de decidir, medir la fluidez con y sin animación, también en teléfonos.
+- [ ] **Quitar el sol del fondo *8-bit Day***: es el disco amarillo de `painted-sky.js`; la versión de noche no tiene. Hay que regenerar las capturas.
+- [x] **Campos sin borde marcado**: `misty-input` y `misty-select` se separan por relleno; en claro, con una línea muy suave (`border-field`), y en oscuro, sin ella y más claros que el panel. El contorno marcado vuelve con `prefers-contrast: more`. Sin publicar.
+- [x] **Casilla cuadrada**: radio de 5 px y borde suave (`border-3`), también en el toggle. Sin publicar.
+- [x] **Contraste de `primary` en hover**: ahora oscurece en lugar de aclarar, y en pantallas táctiles ya no se queda así después de tocar. Lo vigila `check-contrast.mjs`. Sin publicar.
+- [x] **`error = ''` deja el campo en rojo**: corregido en `misty-input` y `misty-select`. Sin publicar.
+- [x] **Estado de `misty-button` para lectores de pantalla**: `aria-pressed`, `aria-expanded`, `aria-haspopup` y `aria-current` llegan al botón interno. Sin publicar.
+- [ ] **Variante de peligro en `misty-button`**: aprobada; la cubre el `tone` previsto para la 1.x. Hoy se consigue [con unas líneas de CSS](components.md#dialog-misty-dialog).
+- [ ] **Tamaños de título**: 28, 36 y 48 px, aprobados. La escala termina en 20 px.
+- [ ] **Nivel de cristal para barras fijas**: aprobado como opción, más denso y con más desenfoque. `elevation="3"` sigue siendo lo normal.
+- [ ] **Botón de solo icono**: hoy sale una píldora ancha; falta una forma cuadrada, de 36 px y de 44 al tacto.
 - [x] **Publicar los fondos**: `<misty-backdrop scene="milkyway">`, en `@misty-ds/web/backdrop`. Ver [components.md](components.md#backdrop-misty-backdrop).
 - [x] **Enlaces con aspecto de botón**: atributo `href` en `misty-button`.
 - [x] **Utilidad para el tema**: `initTheme()` y `themeScript()` en `@misty-ds/tokens/theme`. Ver [tokens.md](tokens.md#utilidad-para-el-tema).

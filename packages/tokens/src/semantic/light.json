@@ -53,11 +53,15 @@
     },
     "control": {
       "$value": "color-mix(in srgb, {color.gray.10} 55%, transparent)",
-      "$description": "Outline of form controls. Reaches 3:1 on glass (WCAG 1.4.11), unlike 1-4, which only decorate"
+      "$description": "Outline of form controls with prefers-contrast: more. Reaches 3:1 on glass (WCAG 1.4.11), unlike 1-4, which only decorate"
+    },
+    "field": {
+      "$value": "{border.2}",
+      "$description": "Hairline around fields and boxes with surface-field. White on a pale panel, as in a dialog, would disappear without it"
     }
   },
   "surface": {
-    "$description": "Frosted glass layers. 1 = grouping anchor, 2 = cards, 3 = floating panels, popup = menus/dialogs, field = text inputs",
+    "$description": "Frosted glass layers. 1 = grouping anchor, 2 = cards, 3 = floating panels, popup = menus/dialogs, field = text inputs and option boxes",
     "1": {
       "$value": "color-mix(in srgb, {glass.tint} clamp(0%, calc({glass.opacity} * 100% - 10%), 100%), transparent)"
     },

@@ -426,7 +426,6 @@
   padding: 14px 16px;
   border-radius: var(--misty-radius-sm);
   background: var(--misty-fill-1);
-  border: 1px solid var(--misty-border-1);
   font-family: var(--misty-font-family-mono);
   font-size: var(--misty-font-size-xs);
   color: var(--misty-text-2);

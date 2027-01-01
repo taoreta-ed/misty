@@ -30,7 +30,11 @@
   slot (por defecto)
 
 <misty-button>
+  atributo aria-current (ariaCurrent): 'page' | 'step' | 'location' | 'date' | 'time' | 'true' · reflejado
+  atributo aria-expanded (ariaExpanded): 'true' | 'false' · reflejado
+  atributo aria-haspopup (ariaHasPopup): 'true' | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog' · reflejado
   atributo aria-label (ariaLabel): string · reflejado
+  atributo aria-pressed (ariaPressed): 'true' | 'false' | 'mixed' · reflejado
   atributo disabled: boolean = false · reflejado
   atributo download: string | null | undefined = undefined · reflejado
   atributo href: string | null | undefined = undefined · reflejado
@@ -217,6 +221,7 @@ export type ThemeController = {
 --misty-border-3 · Border3
 --misty-border-4 · Border4
 --misty-border-control · BorderControl
+--misty-border-field · BorderField
 --misty-danger-6 · Danger6
 --misty-danger-icon · DangerIcon
 --misty-danger-light-1 · DangerLight1

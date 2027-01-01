@@ -34,14 +34,65 @@ Misty busca una interfaz luminosa, serena y legible: superficies translúcidas c
 
 ## Qué hacer y qué evitar
 
+Reglas generales, por tema. Las de cada componente están en su ficha de [components.md](components.md).
+
+### Fondo y cristal
+
+| Hacer | Evitar |
+| :--- | :--- |
+| `elevation="1"` para agrupar y `3` para lo que flota (cabeceras fijas, paneles). | Apilar más de dos niveles de cristal sin cambiar de elevación. |
+| Sin cristal detrás, usar solo `text-1`, `text-2` y `accent-text-on-backdrop`. | Poner `text-3` directamente sobre el fondo: puede bajar de 4.5:1. |
+| Usar un fondo oscuro detrás del cristal con `data-theme="dark"`. | Poner el tema oscuro sobre fondos claros o con grandes zonas brillantes. |
+
+### Jerarquía
+
+| Hacer | Evitar |
+| :--- | :--- |
+| Una sola acción `primary` a la vez en pantalla, contando lo que está fijo; `tinted`, `glass` o `ghost` para el resto. Un diálogo abierto cuenta aparte. | Varias acciones sólidas compitiendo entre sí, como una de la página y otra de una barra fija. |
+
+### Color y estados
+
 | Hacer | Evitar |
 | :--- | :--- |
 | Usar `fill-*` y `accent-light-*` para hover, selección y fondos de color. | Usar colores hex fijos o grises opacos dentro de componentes. |
-| Una sola acción `primary` por vista; `tinted`, `glass` o `ghost` para el resto. | Varias acciones sólidas compitiendo entre sí. |
-| `elevation="1"` para agrupar y `3` para lo que flota (cabeceras fijas, paneles). | Apilar más de dos niveles de cristal sin cambiar de elevación. |
+| Usar badges para estados y categorías cortas; siempre van en mayúsculas. | Poner en un badge nombres cuya grafía importa («Node.js») o etiquetas que escribe la gente: van como texto normal, sobre `fill-2`. |
+| Quitar relieve a lo que no está disponible (`fill-1` de fondo, `text-2` en el texto) y decir el motivo. | Bajar la opacidad de toda la tarjeta: el precio y el motivo dejan de leerse. |
+
+### Formularios
+
+| Hacer | Evitar |
+| :--- | :--- |
 | Reunir los campos de un mismo formulario en una sola superficie. | Repartirlos en varias tarjetas, como si fueran formularios distintos. |
-| En el teléfono, poner las acciones de un diálogo abajo, cerca del pulgar. | Obligar a estirar el dedo hasta el centro o arriba de la pantalla. |
+| Separar por relleno los recuadros propios, como un área de texto o una tarjeta de opción: `surface-field` con `border-field`, una línea que en claro apenas se ve y en oscuro desaparece. | Rodear cada uno con un contorno gris. La línea de color queda para la selección, el foco y el error. |
+
+### Teléfono
+
+| Hacer | Evitar |
+| :--- | :--- |
+| Poner las acciones de un diálogo abajo, cerca del pulgar. | Obligar a estirar el dedo hasta el centro o arriba de la pantalla. |
+| Dar 44 px de alto a los botones que se tocan ([cómo](components.md#button-misty-button)). | Usar `size="sm"` (28 px) en el teléfono. |
+
+### Iconos
+
+Misty no incluye iconos. Los que mejor encajan con el cristal son de línea, finos y redondeados:
+
+![Iconos de línea en un menú y en los controles de un reproductor](images/uso/iconos.png)
+
+```html
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1Z" />
+</svg>
+```
+
+| Hacer | Evitar |
+| :--- | :--- |
+| Dibujarlos en una rejilla de 24, con trazo de 1.8 y puntas redondas, a 20 px y en el color del texto. | Mezclar grosores o estilos, o usar emojis. |
+| Reservar el relleno para reproducir y pausar, y para lo que está activo, como un favorito marcado. | Rellenar iconos sin motivo. |
+
+### Al modificar Misty
+
+| Hacer | Evitar |
+| :--- | :--- |
 | Cambiar el color base en `build-palettes.mjs` y regenerar. | Editar pasos sueltos de una paleta a mano. |
-| Usar badges para estados y categorías cortas; siempre van en mayúsculas. | Poner en un badge nombres cuya grafía importa («Node.js»). |
-| Usar un fondo oscuro detrás del cristal con `data-theme="dark"`. | Poner el tema oscuro sobre fondos claros o con grandes zonas brillantes. |
 | Ejecutar `pnpm tokens:check` tras tocar opacidades o colores de texto. | Bajar `glass.opacity` sin verificar el contraste. |

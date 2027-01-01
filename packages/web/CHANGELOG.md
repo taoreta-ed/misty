@@ -2,6 +2,25 @@
 
 Cambios de `@misty-ds/web`. Mientras la versión sea `0.x`, un cambio *minor* puede romper la API o el aspecto. Actualiza `@misty-ds/tokens` a la misma versión.
 
+## Sin publicar
+
+### Cambiado
+- **Cambia el aspecto de los controles.** `misty-input` y `misty-select` ya no tienen un borde marcado en reposo: se separan del panel por su relleno y, en claro, por una línea muy suave. La casilla es cuadrada, para no confundirla con un botón de opción, y su borde y el del toggle son más suaves. Con `prefers-contrast: more` vuelve el contorno marcado.
+- Con el ratón encima, `primary`, la casilla y el toggle marcados se oscurecen en lugar de aclararse. Si cambiabas ese color con `--misty-accent-5`, ahora depende de `--misty-accent-6` y `--misty-accent-7`.
+
+### Añadido
+- `misty-button` pasa `aria-pressed`, `aria-expanded`, `aria-haspopup` y `aria-current` al botón interno. Antes se quedaban en el elemento y los lectores de pantalla no los anunciaban.
+
+### Corregido
+- El texto de `primary` bajaba a 3.2:1 con el ratón encima. Ahora supera siempre 4.5:1.
+- En pantallas táctiles, los botones, los controles, las superficies `interactive` y el botón de cierre de `misty-dialog` se quedaban con el aspecto de «ratón encima» después de tocarlos.
+- Con colores forzados, la casilla y el toggle marcados perdían su relleno al pasar el ratón.
+- `error = ''` dejaba en rojo `misty-input` y `misty-select`, aunque ya fueran válidos.
+
+### Rendimiento
+- `misty-button` ya no recorre la página buscando etiquetas que no usa. Se nota al crear cientos de botones.
+- La escena `pixel` de `misty-backdrop` se dibuja mucho más rápido, con la misma imagen.
+
 ## 0.7.0
 
 La API pública queda definida y vigilada por una prueba: [qué es estable](https://github.com/taoreta-ed/misty/blob/main/docs/api.md).
